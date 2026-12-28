@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRS Form 1040-X (Rev. December 2025) — Interactive Learning Replica</title>
+  <style>
+/* ==========================================================================
+   IRS Form 1040-X (Rev. December 2025) — Exact Standalone HTML Replica
+   US Letter proportions: 816px × 1056px (8.5in × 11in at 96dpi)
+   ========================================================================== */
+:root {
+  --page-w: 816px;
+  --page-h: 1056px;
+  --pad-x: 42px;
+  --pad-top: 22px;
+  --pad-bottom: 18px;
+
+  --ink: #000000;
+  --field-tint: #ebf4fa;
+  --field-tint-focus: #dceef8;
+  --blocked-gray: #c5c9cc;
+  --rule-thin: 0.75px solid #000000;
+  --rule-med: 1px solid #000000;
+  --rule-heavy: 1.8px solid #000000;
+
+  --tag-w: 26px;
+  --col-w: 86px;
+
+  /* Phase 2 / 3 Color Coding */
+  --c-income: #1d6fb8;
+  --c-income-bg: rgba(29, 111, 184, 0.095);
+  --c-tax: #b91c1c;
+  --c-tax-bg: rgba(185, 28, 28, 0.09);
+  --c-payments: #15803d;
+  --c-payments-bg: rgba(21, 128, 61, 0.10);
+  --c-outcome: #7e22ce;
+  --c-outcome-bg: rgba(126, 34, 206, 0.10);
+  --c-dependents: #b45309;
+  --c-dependents-bg: rgba(180, 83, 9, 0.095);
+}
+
+body.no-field-tint {
+  --field-tint: #ffffff;
+  --field-tint-focus: #f4f9fd;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #e5e8ec;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 16px 48px;
+}
+
+.form-page {
+  width: var(--page-w);
+  min-height: var(--page-h);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-size: 8.6px;
+  line-height: 1.16;
+  scroll-margin-top: 20px;
+}
+
+.bold { font-weight: 700; }
+.flex-1 { flex: 1 1 auto; min-width: 0; }
+.ml-4 { margin-left: 4px; }
+.ml-6 { margin-left: 6px; }
+.ml-8 { margin-left: 8px; }
+.mr-4 { margin-right: 4px; }
+
+input[type="text"],
+input[type="email"],
+textarea {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0a2540;
+  background: var(--field-tint);
+  border: none;
+  outline: none;
+  font-size: 9.8px;
+  line-height: 1.1;
+  padding: 1px 3px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  background: var(--field-tint-focus);
+  box-shadow: inset 0 0 0 1px #5fa4d6;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 9.5px;
+  height: 9.5px;
+  min-width: 9.5px;
+  margin: 0 3px 0 0;
+  border: 0.9px solid #000000;
+  background: var(--field-tint);
+  border-radius: 0;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: -1.5px;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #000000;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.cb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.inline-input {
+  height: 13px;
+  padding: 0 3px;
+  vertical-align: middle;
+}
+
+.cell-input {
+  width: 100%;
+  height: 16px;
+  font-size: 10.2px;
+  padding: 1px 4px;
+}
+
+.field-caption {
+  font-size: 7.5px;
+  line-height: 1.1;
+  padding: 2px 3px 1px;
+}
+
+.dot-leader {
+  flex: 1 1 auto;
+  min-width: 8px;
+  height: 1px;
+  margin: 0 4px 2.5px;
+  align-self: flex-end;
+  border-bottom: 1.1px dotted #000;
+}
+
+/* ==========================================================================
+   PAGE 1 HEADER
+   ========================================================================== */
+.x-header {
+  display: grid;
+  grid-template-columns: 112px 1fr 118px;
+  align-items: stretch;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 3px;
+}
+
+.x-form-id {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-right: var(--rule-med);
+  padding-right: 6px;
+}
+
+.x-form-top {
+  display: flex;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.x-form-word {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 8.5px;
+  margin-right: 2px;
+  margin-bottom: 2px;
+}
+
+.x-form-num {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.x-rev {
+  font-size: 7px;
+  margin-top: 2px;
+}
+
+.x-title-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+.x-dept { font-size: 7.6px; }
+.x-main-title { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
+.x-sub { font-size: 7.8px; font-weight: 600; margin-top: 1px; }
+
+.x-omb {
+  border-left: var(--rule-med);
+  padding-left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7.6px;
+}
+
+/* You must banner */
+.x-youmust {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: var(--rule-med);
+  font-size: 8.8px;
+  line-height: 1.25;
+}
+
+.x-youmust-lbl {
+  font-weight: 800;
+  white-space: nowrap;
+  font-size: 9.5px;
+}
+
+.x-youmust ul {
+  margin: 0;
+  padding-left: 12px;
+}
+
+/* Year row */
+.x-year-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 19px;
+  border-bottom: var(--rule-med);
+  font-size: 8.6px;
+  font-weight: 700;
+}
+
+.w-cal-yr { width: 108px; }
+.w-fis-yr { width: 168px; flex: 1; }
+
+/* Identity + Right PEC Panel */
+.x-identity {
+  display: grid;
+  grid-template-columns: 1fr 164px;
+  border-bottom: var(--rule-med);
+}
+
+.x-id-left {
+  border-right: var(--rule-thin);
+}
+
+.x-id-row {
+  display: grid;
+  border-bottom: var(--rule-thin);
+}
+
+.x-id-row:last-child { border-bottom: none; }
+.x-id-row-name { grid-template-columns: 1.3fr 1fr; }
+.x-id-row-street { grid-template-columns: 1fr 56px; }
+.x-id-row-city { grid-template-columns: 1fr 62px 76px; }
+.x-id-row-foreign { grid-template-columns: 1.15fr 1.15fr 0.9fr; }
+
+.x-id-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 29px;
+  border-right: var(--rule-thin);
+}
+
+.x-id-cell:last-child { border-right: none; }
+
+.x-id-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.x-ssn-cell {
+  min-height: 29px;
+  border-bottom: var(--rule-thin);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ssn-box {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  background: var(--field-tint);
+  width: 100%;
+}
+
+.ssn-part {
+  height: 100%;
+  text-align: center;
+  font-size: 9.8px;
+  letter-spacing: 0.08em;
+  padding: 0 2px;
+  background: transparent;
+}
+
+.ssn-3 { width: 35%; }
+.ssn-2 { width: 25%; }
+.ssn-4 { width: 40%; }
+.ssn-sep { width: 0; height: 11px; border-left: 1px dashed #333; flex-shrink: 0; }
+
+.x-pec-box {
+  flex: 1;
+  padding: 3px 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.x-pec-title { font-size: 8px; font-weight: 700; }
+.x-pec-text { font-size: 7.2px; line-height: 1.16; margin-top: 2px; }
+.x-pec-cbs { display: flex; justify-content: space-around; padding-top: 3px; font-size: 8.5px; }
+
+/* Amended return filing status */
+.x-fs-section {
+  border-bottom: var(--rule-heavy);
+  padding: 3px 0 4px;
+  font-size: 8.4px;
+  line-height: 1.24;
+}
+
+.x-fs-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 0 2px;
+  font-size: 8.6px;
+}
+
+.x-fs-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   3-COLUMN GRID (Columns A, B, C)
+   ========================================================================== */
+.x-grid-head {
+  display: grid;
+  grid-template-columns: 1fr var(--tag-w) var(--col-w) var(--col-w) var(--col-w);
+  border-bottom: var(--rule-med);
+  align-items: stretch;
+}
+
+.x-gh-desc {
+  padding: 3px 6px 3px 0;
+  font-size: 8.4px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.x-gh-col {
+  border-left: var(--rule-thin);
+  padding: 3px 3px;
+  text-align: center;
+  font-size: 7.4px;
+  line-height: 1.14;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.x-gh-col strong { font-size: 7.8px; }
+.x-gh-tag { border-left: var(--rule-thin); }
+
+.x-sec-banner {
+  display: grid;
+  grid-template-columns: 1fr var(--tag-w) var(--col-w) var(--col-w) var(--col-w);
+  background: #ffffff;
+  font-size: 9.8px;
+  font-weight: 800;
+}
+
+.x-sec-banner > div:first-child {
+  padding: 3px 0 1px;
+}
+
+.x-sec-banner .x-col-sep {
+  border-left: var(--rule-thin);
+}
+
+.x-row {
+  display: grid;
+  grid-template-columns: 1fr var(--tag-w) var(--col-w) var(--col-w) var(--col-w);
+  min-height: 19px;
+  border-bottom: 0.6px solid #cfd6dc;
+  align-items: stretch;
+  font-size: 8.5px;
+}
+
+.x-row-tall { min-height: 29px; }
+.x-row-last { border-bottom: var(--rule-med); }
+
+.x-row-main {
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 3px 2px 0;
+  min-width: 0;
+}
+
+.x-row-num {
+  width: 24px;
+  min-width: 24px;
+  font-weight: 700;
+  font-size: 8.4px;
+  text-align: right;
+  padding-right: 5px;
+  flex-shrink: 0;
+}
+
+.x-row-desc {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  line-height: 1.22;
+}
+
+.x-row-desc-wrap {
+  display: block;
+}
+
+.x-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 8px;
+  border-left: var(--rule-thin);
+  border-right: var(--rule-thin);
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+  background: #ffffff;
+}
+
+.x-cell {
+  border-right: var(--rule-thin);
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+  background: var(--field-tint);
+  display: flex;
+  align-items: stretch;
+}
+
+.x-cell:last-child { border-right: none; }
+
+.x-cell input {
+  width: 100%;
+  height: 100%;
+  text-align: right;
+  font-size: 9.2px;
+  padding: 0 3px;
+}
+
+.x-cell-gray {
+  background: var(--blocked-gray) !important;
+}
+
+.x-cell-blank {
+  background: #ffffff !important;
+  border-bottom: none;
+}
+
+.x-cb-row-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   PAGE 2: Part I Dependents, Part II Explanation, Sign Here, Paid Preparer
+   ========================================================================== */
+.p2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 2px;
+  font-size: 8.6px;
+}
+
+.p2-page-num { font-size: 13px; font-weight: 800; }
+
+.x-part-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: var(--rule-med);
+  min-height: 19px;
+  margin-top: 2px;
+}
+
+.x-part-tag {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9.5px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.x-part-title {
+  font-weight: 800;
+  font-size: 10.5px;
+}
+
+.x-dep-grid-head {
+  display: grid;
+  grid-template-columns: 1fr var(--tag-w) var(--col-w) var(--col-w) var(--col-w);
+  border-bottom: var(--rule-med);
+}
+
+.x-dep-intro {
+  padding: 3px 6px 3px 0;
+  font-size: 8.4px;
+  line-height: 1.24;
+}
+
+.x-line30-bar {
+  font-size: 8.5px;
+  padding: 2.5px 0;
+  border-bottom: var(--rule-med);
+}
+
+.x-dep-band {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  border-bottom: var(--rule-med);
+}
+
+.x-dep-margin {
+  padding: 3px 4px 2px 0;
+  font-size: 7.4px;
+  line-height: 1.16;
+}
+
+.x-dep-margin-title {
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 1px;
+}
+
+.x-dep-more { margin-top: 12px; }
+
+.dep-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.7px;
+  border-left: var(--rule-thin);
+}
+
+.dep-col-lbl { width: 78px; }
+.dep-table th {
+  font-size: 7.9px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px;
+  border-bottom: var(--rule-thin);
+  border-right: var(--rule-thin);
+}
+
+.dep-table th:last-child, .dep-table td:last-child { border-right: none; }
+.dep-table td {
+  border-bottom: var(--rule-thin);
+  border-right: var(--rule-thin);
+  padding: 0;
+  vertical-align: middle;
+}
+
+.dep-lbl { padding: 2px 3px !important; font-size: 7.4px; line-height: 1.1; }
+.dep-input { width: 100%; height: 16px; font-size: 8.8px; padding: 0 3px; }
+.dep-ssn { display: flex; align-items: center; height: 16px; background: var(--field-tint); }
+.dep-sub { display: flex; align-items: center; gap: 2px; padding: 1px 3px; font-size: 7.4px; }
+.dep-two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1px; padding: 1.5px 2px; font-size: 6.7px; line-height: 1.04; }
+.dep-stack { display: flex; align-items: flex-start; gap: 2px; cursor: pointer; }
+.dep-bottom-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 4px 3px 5px;
+  font-size: 7.6px;
+  line-height: 1.18;
+  border-left: var(--rule-thin);
+}
+
+/* Part II Explanation of Changes */
+.x-part2-desc {
+  font-size: 8.4px;
+  margin-left: 2px;
+  line-height: 1.18;
+}
+
+.x-part2-box {
+  flex: 1 1 auto;
+  min-height: 315px;
+  border-bottom: var(--rule-med);
+  display: flex;
+  flex-direction: column;
+}
+
+.x-part2-box textarea {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 310px;
+  resize: none;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  background: var(--field-tint);
+}
+
+/* Sign Here & Paid Preparer */
+.x-bottom-band {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  border-bottom: var(--rule-med);
+}
+
+.x-bottom-margin {
+  padding: 4px 5px 2px 0;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.06;
+}
+
+.x-sign-body { border-left: var(--rule-thin); }
+
+.x-jurat {
+  padding: 2px 4px 3px;
+  font-size: 7.35px;
+  line-height: 1.18;
+  border-bottom: var(--rule-thin);
+}
+
+.x-sign-row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.6fr 1fr 182px;
+  border-bottom: var(--rule-thin);
+  min-height: 30px;
+}
+
+.x-sign-row-last {
+  grid-template-columns: 1.5fr 2.1fr;
+  border-bottom: none;
+  min-height: 22px;
+}
+
+.x-cell-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: var(--rule-thin);
+}
+
+.x-cell-box:last-child { border-right: none; }
+
+.ippin-wrap {
+  padding: 1px 3px 2px;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ippin-label { font-size: 6.7px; line-height: 1.05; }
+
+.digit-boxes {
+  display: inline-flex;
+  border: 0.8px solid #000;
+  height: 16px;
+  background: var(--field-tint);
+  margin-left: auto;
+}
+
+.digit-boxes input {
+  width: 16.5px;
+  height: 100%;
+  text-align: center;
+  padding: 0;
+  border-right: 0.6px solid #4a5560;
+  font-size: 9px;
+  font-weight: 600;
+  background: transparent;
+}
+
+.digit-boxes input:last-child { border-right: none; }
+
+.prep-row {
+  display: grid;
+  grid-template-columns: 1fr 176px;
+  border-bottom: var(--rule-thin);
+  min-height: 19px;
+}
+
+.prep-row-1 {
+  grid-template-columns: 1.25fr 1.5fr 0.55fr 0.6fr 84px;
+  min-height: 28px;
+}
+
+.prep-row-last { border-bottom: none; }
+
+.prep-firm-inline {
+  flex-direction: row;
+  align-items: center;
+  padding: 0 3px;
+  gap: 4px;
+}
+
+/* Footer */
+.form-footer {
+  margin-top: auto;
+  padding-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.5px;
+}
+
+.footer-form-num { font-size: 10.5px; font-weight: 800; }
+
+/* ==========================================================================
+   Color Guide Overlays & Source Pills (Phase 2/3)
+   ========================================================================== */
+body.color-guide-on .x-row[data-group="income"] { background: var(--c-income-bg); box-shadow: inset 3.5px 0 0 var(--c-income); }
+body.color-guide-on .x-row[data-group="tax"] { background: var(--c-tax-bg); box-shadow: inset 3.5px 0 0 var(--c-tax); }
+body.color-guide-on .x-row[data-group="payments"] { background: var(--c-payments-bg); box-shadow: inset 3.5px 0 0 var(--c-payments); }
+body.color-guide-on .x-row[data-group="outcome"] { background: var(--c-outcome-bg); box-shadow: inset 3.5px 0 0 var(--c-outcome); }
+body.color-guide-on .x-row[data-group="dependents"] { background: var(--c-dependents-bg); box-shadow: inset 3.5px 0 0 var(--c-dependents); }
+
+body.has-group-filter .x-row[data-group]:not(.is-group-match) { opacity: 0.24; }
+body.has-group-filter .x-row[data-group].is-group-match { opacity: 1; }
+
+.line-pills {
+  display: none;
+  align-items: center;
+  gap: 2.5px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+body.pills-on .line-pills { display: inline-flex; }
+
+.src-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5px 5px;
+  height: 11.5px;
+  border-radius: 999px;
+  font-size: 6.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border: 0.75px solid #94a3b8;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.src-pill[data-kind="f1040"] { background: #e0f2fe; border-color: #7dd3fc; color: #0c4a6e; }
+.src-pill[data-kind="calc"] { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+.src-pill[data-kind="sch"] { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.src-pill[data-kind="credit"] { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.src-pill[data-kind="tax"] { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+
+body.tooltips-on .x-row[data-line]:hover {
+  outline: 1.5px solid rgba(15, 23, 42, 0.5);
+  outline-offset: -1px;
+  cursor: help;
+}
+
+/* ==========================================================================
+   Floating Menu Button & Drawer (closed by default)
+   ========================================================================== */
+/* Floating Menu Button & Drawer (closed by default) */
+.fab-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
+body.has-group-filter .fab-dot { display: inline-block; }
+
+.active-filter-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 305;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+}
+
+body.has-group-filter .active-filter-banner { display: inline-flex; }
+
+.active-filter-clear {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.active-filter-clear:hover { background: rgba(255, 255, 255, 0.28); }
+
+body.tooltips-on [data-section]:hover {
+  outline: 1.5px dashed rgba(15, 118, 110, 0.55);
+  outline-offset: -1px;
+  cursor: help;
+}
+
+.fab-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 320;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #142132;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+.fab-btn:hover { background: #1e324a; }
+.fab-btn[aria-expanded="true"] { background: #2f7bb8; }
+.fab-icon { width: 15px; height: 15px; }
+
+.guide-drawer {
+  position: fixed;
+  top: 62px;
+  right: 16px;
+  z-index: 310;
+  width: 344px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+  padding: 12px 14px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  display: none;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.guide-drawer.is-open { display: flex; }
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.drawer-title-wrap { display: flex; align-items: center; gap: 7px; }
+.drawer-badge {
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #0f766e;
+  color: #fff;
+  border-radius: 4px;
+}
+.drawer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+.drawer-close {
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.drawer-section { display: flex; flex-direction: column; gap: 6px; }
+.drawer-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.drawer-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 11.4px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.drawer-btn:hover { background: #f1f5f9; }
+.drawer-btn[aria-pressed="true"] { background: #142132; border-color: #142132; color: #fff; }
+.drawer-btn-primary { background: #2f7bb8; border-color: #2f7bb8; color: #fff; }
+.drawer-btn-switch { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+
+.guide-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 10.6px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1e293b;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.guide-chip.active { background: var(--chip-color, #334155); border-color: var(--chip-color, #334155); color: #fff; }
+.guide-swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, #64748b); }
+.guide-chip.active .guide-swatch { background: #fff; }
+
+.guide-summary {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border-left: 3px solid #0f766e;
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.38;
+}
+
+.irm-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-size: 10.8px;
+  color: #78350f;
+  line-height: 1.36;
+}
+
+.irm-box strong { color: #451a03; }
+.irm-box ul { margin: 4px 0 0; padding-left: 14px; }
+
+/* Tooltip Card */
+.tax-tooltip {
+  position: fixed;
+  z-index: 500;
+  width: 330px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #1d6fb8;
+  border-radius: 9px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24);
+  padding: 11px 13px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.11s ease, transform 0.11s ease;
+}
+
+.tax-tooltip.visible { opacity: 1; transform: translateY(0); }
+.tt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.tt-line { font-weight: 800; font-size: 12.5px; color: #0f172a; }
+.tt-badge { padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.tt-desc { margin: 0 0 6px; color: #1e293b; }
+.tt-meta { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #334155; }
+.tt-tip { margin-top: 6px; padding: 5px 8px; background: #f1f5f9; border-left: 3px solid #64748b; border-radius: 4px; font-size: 11px; color: #334155; }
+
+@page { size: letter portrait; margin: 0; }
+@media print {
+  body { background: #ffffff; }
+  .fab-btn, .guide-drawer, .active-filter-banner, .tax-tooltip, .line-pills { display: none !important; }
+  .desk { padding: 0; gap: 0; }
+  .form-page { box-shadow: none; width: 8.5in; height: 11in; min-height: 11in; page-break-after: always; break-after: page; }
+  .form-page:last-child { page-break-after: auto; break-after: auto; }
+  body.color-guide-on .x-row[data-group] { background: transparent !important; box-shadow: none !important; opacity: 1 !important; }
+}
+  </style>
+</head>
+<body class="color-guide-on pills-on tooltips-on">
+  <!-- Floating Guide Button -->
+  <button type="button" id="fab-menu-btn" class="fab-btn" aria-expanded="false" aria-controls="guide-drawer" title="Open Form 1040-X Learning Guide &amp; Controls">
+    <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line>
+      <line x1="4" y1="12" x2="20" y2="12"></line>
+      <line x1="4" y1="18" x2="20" y2="18"></line>
+      <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle>
+      <circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+      <circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>Guide</span>
+    <span class="fab-dot" aria-hidden="true"></span>
+  </button>
+
+  <!-- Collapsible Floating Drawer -->
+  <aside id="guide-drawer" class="guide-drawer" aria-label="Form 1040-X Learning Guide Menu" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">Phase 3</span>
+        <span class="drawer-title">Form 1040-X Guide</span>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close guide menu">&times;</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Switch Form</div>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;">
+        <a href="index.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">1040</a>
+        <a href="schedule-1.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S1</a>
+        <a href="schedule-2.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S2</a>
+        <a href="schedule-3.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S3</a>
+        <a href="form-1040x.html" class="drawer-btn" style="background:#0f2d59;border-color:#0f2d59;color:#d1fae5;pointer-events:none;font-size:10px;padding:6px 3px;" aria-current="page">1040-X</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Navigate</div>
+      <div class="drawer-btn-grid">
+        <a href="#x-page-1" class="drawer-btn">Page 1</a>
+        <a href="#x-page-2" class="drawer-btn">Page 2</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Display Toggles</div>
+      <div class="drawer-btn-grid">
+        <button type="button" id="toggle-color-guide" class="drawer-btn" aria-pressed="true">Color Guide: On</button>
+        <button type="button" id="toggle-pills" class="drawer-btn" aria-pressed="true">Source Pills: On</button>
+        <button type="button" id="toggle-tooltips" class="drawer-btn" aria-pressed="true">Tooltips: On</button>
+        <button type="button" id="toggle-shading" class="drawer-btn" aria-pressed="true">Field Tint: On</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Sections</div>
+      <div class="guide-chips">
+        <button type="button" class="guide-chip" data-group="all" style="--chip-color:#0f172a">Show All</button>
+        <button type="button" class="guide-chip" data-group="income" style="--chip-color:#1d6fb8"><span class="guide-swatch"></span>Income &amp; Deductions (1–5)</button>
+        <button type="button" class="guide-chip" data-group="tax" style="--chip-color:#b91c1c"><span class="guide-swatch"></span>Tax Liability (6–11)</button>
+        <button type="button" class="guide-chip" data-group="payments" style="--chip-color:#15803d"><span class="guide-swatch"></span>Payments (12–17)</button>
+        <button type="button" class="guide-chip" data-group="outcome" style="--chip-color:#7e22ce"><span class="guide-swatch"></span>Refund / Owe (18–23)</button>
+        <button type="button" class="guide-chip" data-group="dependents" style="--chip-color:#b45309"><span class="guide-swatch"></span>Dependents (24–29)</button>
+      </div>
+    </div>
+
+    <div id="guide-summary" class="guide-summary"><strong>Columns A, B, C:</strong> A = Original or previously adjusted · B = Net change (+ or −) · C = Correct amount (A ± B = C). Hover any line for details.</div>
+
+    <div class="irm-box">
+      <strong>Phase 3 — IRM &amp; Reason Codes</strong>
+      <ul>
+        <li>Standard IRS amended return guidance lives in <strong>IRM 21.6.x</strong> / <strong>IRM 21.5.x</strong> (Amended Returns &amp; Adjustments).</li>
+        <li>Ready for your printed sheet — share photos or text of your exact reason codes &amp; IRM numbers to plug them right in!</li>
+      </ul>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-btn-grid">
+        <button type="button" id="clear-form" class="drawer-btn">Clear Form</button>
+        <button type="button" id="print-form" class="drawer-btn drawer-btn-primary">Print Form</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="active-filter-banner" class="active-filter-banner" role="status" aria-live="polite">
+    <span id="active-filter-text"></span>
+    <button type="button" id="active-filter-clear" class="active-filter-clear">&times; Clear</button>
+  </div>
+
+  <main class="desk">
+    <!-- =================================================================== -->
+    <!-- PAGE 1                                                              -->
+    <!-- =================================================================== -->
+    <article id="x-page-1" class="form-page" aria-label="IRS Form 1040-X Page 1">
+      <header class="x-header">
+        <div class="x-form-id">
+          <div class="x-form-top">
+            <span class="x-form-word">Form</span>
+            <span class="x-form-num">1040-X</span>
+          </div>
+          <div class="x-rev">(Rev. December 2025)</div>
+        </div>
+        <div class="x-title-block">
+          <div class="x-dept">Department of the Treasury—Internal Revenue Service</div>
+          <div class="x-main-title">Amended U.S. Individual Income Tax Return</div>
+          <div class="x-sub">Go to <em>www.irs.gov/Form1040X</em> for instructions and the latest information.</div>
+        </div>
+        <div class="x-omb">OMB No. 1545-0074</div>
+      </header>
+
+      <div class="x-youmust">
+        <span class="x-youmust-lbl">You must:</span>
+        <ul>
+          <li>Attach a completed Form 1040, 1040-SR, or 1040-NR, with your changes, for the return year entered below; and</li>
+          <li>Attach any supporting documents and new or changed forms and schedules and complete Part II. See instructions.</li>
+        </ul>
+      </div>
+
+      <div class="x-year-row">
+        <span>This return is for calendar year (enter year)</span>
+        <input type="text" class="inline-input w-cal-yr" maxlength="4" aria-label="Calendar year" />
+        <span>or fiscal year (enter month and year ended)</span>
+        <input type="text" class="inline-input w-fis-yr" aria-label="Fiscal year ended" />
+      </div>
+
+      <section class="x-identity" data-section="identity">
+        <div class="x-id-left">
+          <div class="x-id-row x-id-row-name">
+            <div class="x-id-cell"><div class="field-caption">Your first name and middle initial</div><input type="text" class="cell-input" aria-label="Your first name and middle initial" /></div>
+            <div class="x-id-cell"><div class="field-caption">Last name</div><input type="text" class="cell-input" aria-label="Last name" /></div>
+          </div>
+          <div class="x-id-row x-id-row-name">
+            <div class="x-id-cell"><div class="field-caption">If joint return, spouse’s first name and middle initial</div><input type="text" class="cell-input" aria-label="Spouse first name and middle initial" /></div>
+            <div class="x-id-cell"><div class="field-caption">Last name</div><input type="text" class="cell-input" aria-label="Spouse last name" /></div>
+          </div>
+          <div class="x-id-row x-id-row-street">
+            <div class="x-id-cell"><div class="field-caption">Home address (number and street). If you have a P.O. box, see instructions.</div><input type="text" class="cell-input" aria-label="Home address" /></div>
+            <div class="x-id-cell"><div class="field-caption">Apt. no.</div><input type="text" class="cell-input" aria-label="Apt no" /></div>
+          </div>
+          <div class="x-id-row x-id-row-city">
+            <div class="x-id-cell"><div class="field-caption">City, town, or post office. If you have a foreign address, also complete spaces below.</div><input type="text" class="cell-input" aria-label="City" /></div>
+            <div class="x-id-cell"><div class="field-caption">State</div><input type="text" class="cell-input" maxlength="2" aria-label="State" /></div>
+            <div class="x-id-cell"><div class="field-caption">ZIP code</div><input type="text" class="cell-input" aria-label="ZIP code" /></div>
+          </div>
+          <div class="x-id-row x-id-row-foreign">
+            <div class="x-id-cell"><div class="field-caption">Foreign country name</div><input type="text" class="cell-input" aria-label="Foreign country" /></div>
+            <div class="x-id-cell"><div class="field-caption">Foreign province/state/county</div><input type="text" class="cell-input" aria-label="Foreign province" /></div>
+            <div class="x-id-cell"><div class="field-caption">Foreign postal code</div><input type="text" class="cell-input" aria-label="Foreign postal code" /></div>
+          </div>
+        </div>
+        <div class="x-id-right">
+          <div class="x-ssn-cell">
+            <div class="field-caption bold">Your social security number</div>
+            <div class="ssn-box"><input type="text" class="ssn-part ssn-3" maxlength="3" inputmode="numeric" /><span class="ssn-sep"></span><input type="text" class="ssn-part ssn-2" maxlength="2" inputmode="numeric" /><span class="ssn-sep"></span><input type="text" class="ssn-part ssn-4" maxlength="4" inputmode="numeric" /></div>
+          </div>
+          <div class="x-ssn-cell">
+            <div class="field-caption bold">Spouse’s social security number</div>
+            <div class="ssn-box"><input type="text" class="ssn-part ssn-3" maxlength="3" inputmode="numeric" /><span class="ssn-sep"></span><input type="text" class="ssn-part ssn-2" maxlength="2" inputmode="numeric" /><span class="ssn-sep"></span><input type="text" class="ssn-part ssn-4" maxlength="4" inputmode="numeric" /></div>
+          </div>
+          <div class="x-pec-box">
+            <div>
+              <div class="x-pec-title">Presidential Election Campaign</div>
+              <div class="x-pec-text">Check here if you, or your spouse if filing jointly, didn’t previously want $3 to go to this fund, but now do. Checking a box below will not change your tax or refund.</div>
+            </div>
+            <div class="x-pec-cbs">
+              <label class="cb-label bold"><input type="checkbox" /> You</label>
+              <label class="cb-label bold"><input type="checkbox" /> Spouse</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="x-fs-section" data-section="filing-status">
+        <div><strong>Amended return filing status.</strong> You must check one box even if you are not changing your filing status. <strong>Caution:</strong> In general, you can’t change your filing status from married filing jointly to married filing separately after the return due date.</div>
+        <div class="x-fs-boxes">
+          <label class="cb-label"><input type="checkbox" name="x_fs" /> Single</label>
+          <label class="cb-label"><input type="checkbox" name="x_fs" /> Married filing jointly</label>
+          <label class="cb-label"><input type="checkbox" name="x_fs" /> Married filing separately (MFS)</label>
+          <label class="cb-label"><input type="checkbox" name="x_fs" /> Head of household (HOH)</label>
+          <label class="cb-label"><input type="checkbox" name="x_fs" /> Qualifying surviving spouse (QSS)</label>
+        </div>
+        <div>If you checked the MFS box, enter the name of your spouse unless you are amending a Form 1040-NR. If you checked the HOH or QSS box, enter the child’s name if the qualifying person is a child but not your dependent: <input type="text" class="inline-input" style="width:320px;" aria-label="MFS spouse or qualifying child name" /></div>
+      </section>
+
+      <!-- 3-Column Header -->
+      <div class="x-grid-head">
+        <div class="x-gh-desc">
+          <div>Enter on lines 1 through 23, columns A through C, the amounts for the return year entered above.</div>
+          <div>You must complete Part II on page 2 and explain any changes.</div>
+        </div>
+        <div class="x-gh-tag"></div>
+        <div class="x-gh-col"><strong>A. Original amount</strong>reported or as previously adjusted (see instructions)</div>
+        <div class="x-gh-col"><strong>B. Net change—</strong>amount of increase or (decrease)—explain in Part II</div>
+        <div class="x-gh-col"><strong>C. Correct<br />amount</strong></div>
+      </div>
+
+      <!-- Income and Deductions -->
+      <div class="x-sec-banner"><div>Income and Deductions</div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div></div>
+
+      <div class="x-row x-row-tall" data-line="1" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">1</div><div class="x-row-desc"><span>Adjusted gross income. If a net operating loss (NOL) carryback is included, check here</span><span class="dot-leader"></span><input type="checkbox" aria-label="NOL carryback checkbox" /></div></div>
+        <div class="x-tag">1</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="2" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">2</div><div class="x-row-desc"><span>Itemized deductions or standard deduction</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">2</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="3" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">3</div><div class="x-row-desc"><span>Subtract line 2 from line 1</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">3</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="4a" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">4a</div><div class="x-row-desc"><span>Qualified business income deduction</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">4a</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="4b" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">b</div><div class="x-row-desc"><span>Deductions for tips, overtime, car loan interest, and seniors from Schedule 1-A (Form 1040). Attach your Schedule 1-A</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">4b</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="5" data-group="income">
+        <div class="x-row-main"><div class="x-row-num">5</div><div class="x-row-desc"><span><strong>Taxable income.</strong> Subtract the total of lines 4a and 4b from line 3. If the result for column C is zero or less, enter -0- in column C</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">5</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+
+      <!-- Tax Liability -->
+      <div class="x-sec-banner"><div>Tax Liability</div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div></div>
+
+      <div class="x-row x-row-tall" data-line="6" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">6</div><div class="x-row-desc"><span><strong>Tax.</strong> Enter method(s) used to figure tax. See instructions:</span><input type="text" class="inline-input flex-1 ml-4" aria-label="Tax method" /></div></div>
+        <div class="x-tag">6</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="7" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">7</div><div class="x-row-desc"><span>Nonrefundable credits. If a general business credit carryback is included, check here</span><span class="dot-leader"></span><input type="checkbox" aria-label="GBC carryback checkbox" /></div></div>
+        <div class="x-tag">7</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="8" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">8</div><div class="x-row-desc"><span>Subtract line 7 from line 6. If the result is zero or less, enter -0-</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">8</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="9" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">9</div><div class="x-row-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">9</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div>
+      </div>
+      <div class="x-row" data-line="10" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">10</div><div class="x-row-desc"><span>Other taxes</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">10</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="11" data-group="tax">
+        <div class="x-row-main"><div class="x-row-num">11</div><div class="x-row-desc"><span><strong>Total tax.</strong> Add lines 8 and 10</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">11</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+
+      <!-- Payments -->
+      <div class="x-sec-banner"><div>Payments</div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div></div>
+
+      <div class="x-row x-row-tall" data-line="12" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">12</div><div class="x-row-desc"><span>Federal income tax withheld and excess social security and tier 1 RRTA tax withheld. <strong>(If changing, see instructions.)</strong></span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">12</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="13" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">13</div><div class="x-row-desc"><span>Estimated tax payments, including amount applied from prior year’s return</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">13</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="14" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">14</div><div class="x-row-desc"><span>Earned income credit (EIC)</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">14</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="15" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">15</div><div class="x-row-desc">
+          <span>Refundable credits from:</span>
+          <label class="cb-label ml-4"><input type="checkbox" /> Schedule 8812</label>
+          <span class="ml-4">Form(s)</span>
+          <label class="cb-label ml-4"><input type="checkbox" /> 2439</label>
+          <label class="cb-label ml-4"><input type="checkbox" /> 4136</label>
+          <div class="x-cb-row-inline">
+            <label class="cb-label"><input type="checkbox" /> 8863</label>
+            <label class="cb-label"><input type="checkbox" /> 8885</label>
+            <label class="cb-label"><input type="checkbox" /> 8962</label>
+            <span>or</span>
+            <label class="cb-label"><input type="checkbox" /> other (specify):</label>
+            <input type="text" class="inline-input flex-1" aria-label="Other refundable credit" />
+          </div>
+        </div></div>
+        <div class="x-tag">15</div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="16" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">16</div><div class="x-row-desc"><span>Total amount paid with request for extension of time to file, tax paid with original return, and additional tax paid after return was filed</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">16</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="17" data-group="payments">
+        <div class="x-row-main"><div class="x-row-num">17</div><div class="x-row-desc"><span><strong>Total payments.</strong> Add lines 12 through 15, column C, and line 16</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">17</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+
+      <!-- Refund or Amount You Owe -->
+      <div class="x-sec-banner"><div>Refund or Amount You Owe</div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div><div class="x-col-sep"></div></div>
+
+      <div class="x-row" data-line="18" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">18</div><div class="x-row-desc"><span>Overpayment, if any, as shown on original return or as previously adjusted by the IRS</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">18</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="19" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">19</div><div class="x-row-desc"><span>Subtract line 18 from line 17. (If less than zero, see instructions.)</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">19</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-tall" data-line="20" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">20</div><div class="x-row-desc"><span><strong>Amount you owe.</strong> If line 11, column C, is more than line 19, enter the difference. For details on how to pay, go to <em>www.irs.gov/Payments</em> or see instructions</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">20</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="21" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">21</div><div class="x-row-desc"><span>If line 11, column C, is less than line 19, enter the difference. This is the amount <strong>overpaid</strong> on this return</span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">21</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row" data-line="22" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">22</div><div class="x-row-desc"><span>Amount of line 21 you want <strong>refunded to you</strong></span><span class="dot-leader"></span></div></div>
+        <div class="x-tag">22</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+      <div class="x-row x-row-last" data-line="23" data-group="outcome">
+        <div class="x-row-main"><div class="x-row-num">23</div><div class="x-row-desc"><span>Amount of line 21 you want <strong>applied to your (enter year):</strong></span><input type="text" class="inline-input ml-4 mr-4" style="width:42px;" maxlength="4" /><strong>estimated tax</strong></div></div>
+        <div class="x-tag">23</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell"><input type="text" inputmode="decimal" /></div>
+      </div>
+
+      <footer class="form-footer">
+        <div class="bold">For Paperwork Reduction Act Notice, see separate instructions.</div>
+        <div>Cat. No. 11360L</div>
+        <div>Form <strong class="footer-form-num">1040-X</strong> (Rev. 12-2025) Created 2/19/26</div>
+      </footer>
+    </article>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2                                                              -->
+    <!-- =================================================================== -->
+    <article id="x-page-2" class="form-page" aria-label="IRS Form 1040-X Page 2">
+      <header class="p2-header">
+        <div>Form 1040-X (Rev. 12-2025)</div>
+        <div>Page <strong class="p2-page-num">2</strong></div>
+      </header>
+
+      <div class="x-part-bar">
+        <span class="x-part-tag">Part I</span>
+        <span class="x-part-title">Dependents</span>
+      </div>
+
+      <div class="x-dep-grid-head">
+        <div class="x-dep-intro">
+          Complete this part to change any information relating to your dependents.<br />
+          This would include a change in the number of dependents.<br />
+          Enter the information for the return year entered at the top of page 1.
+        </div>
+        <div class="x-gh-tag"></div>
+        <div class="x-gh-col"><strong>A. Original number of dependents</strong>reported or as previously adjusted</div>
+        <div class="x-gh-col"><strong>B. Net change—</strong>amount of increase or (decrease)</div>
+        <div class="x-gh-col"><strong>C. Correct<br />number</strong></div>
+      </div>
+
+      <div class="x-row" data-line="24" data-group="dependents"><div class="x-row-main"><div class="x-row-num">24</div><div class="x-row-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="x-tag">24</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div></div>
+      <div class="x-row" data-line="25" data-group="dependents"><div class="x-row-main"><div class="x-row-num">25</div><div class="x-row-desc"><span>Your dependent children who lived with you more than half of the year</span><span class="dot-leader"></span></div></div><div class="x-tag">25</div><div class="x-cell"><input type="text" inputmode="numeric" /></div><div class="x-cell"><input type="text" inputmode="numeric" /></div><div class="x-cell"><input type="text" inputmode="numeric" /></div></div>
+      <div class="x-row" data-line="26" data-group="dependents"><div class="x-row-main"><div class="x-row-num">26</div><div class="x-row-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="x-tag">26</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div></div>
+      <div class="x-row" data-line="27" data-group="dependents"><div class="x-row-main"><div class="x-row-num">27</div><div class="x-row-desc"><span>Other dependents</span><span class="dot-leader"></span></div></div><div class="x-tag">27</div><div class="x-cell"><input type="text" inputmode="numeric" /></div><div class="x-cell"><input type="text" inputmode="numeric" /></div><div class="x-cell"><input type="text" inputmode="numeric" /></div></div>
+      <div class="x-row" data-line="28" data-group="dependents"><div class="x-row-main"><div class="x-row-num">28</div><div class="x-row-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="x-tag">28</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div></div>
+      <div class="x-row x-row-last" data-line="29" data-group="dependents"><div class="x-row-main"><div class="x-row-num">29</div><div class="x-row-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="x-tag">29</div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div><div class="x-cell x-cell-gray"></div></div>
+
+      <div class="x-line30-bar"><strong>30</strong> &nbsp; List ALL dependents (children and others) claimed on this amended return.</div>
+
+      <section class="x-dep-band" data-section="dependents-table">
+        <div class="x-dep-margin">
+          <div class="x-dep-margin-title">Dependents</div>
+          <div>(see instructions)</div>
+          <div class="x-dep-more">If more<br />than four<br />dependents,<br />see instructions<br />and check<br />here &nbsp;<input type="checkbox" aria-label="More than four dependents" /></div>
+        </div>
+        <div>
+          <table class="dep-table" aria-label="Amended return dependents table">
+            <colgroup><col class="dep-col-lbl" /><col /><col /><col /><col /></colgroup>
+            <thead><tr><th></th><th>Dependent 1</th><th>Dependent 2</th><th>Dependent 3</th><th>Dependent 4</th></tr></thead>
+            <tbody>
+              <tr><td class="dep-lbl"><strong>(1)</strong> First name</td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td></tr>
+              <tr><td class="dep-lbl"><strong>(2)</strong> Last name</td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td></tr>
+              <tr><td class="dep-lbl"><strong>(3)</strong> SSN</td>
+                <td><div class="dep-ssn"><input class="ssn-part ssn-3" maxlength="3" /><span class="ssn-sep"></span><input class="ssn-part ssn-2" maxlength="2" /><span class="ssn-sep"></span><input class="ssn-part ssn-4" maxlength="4" /></div></td>
+                <td><div class="dep-ssn"><input class="ssn-part ssn-3" maxlength="3" /><span class="ssn-sep"></span><input class="ssn-part ssn-2" maxlength="2" /><span class="ssn-sep"></span><input class="ssn-part ssn-4" maxlength="4" /></div></td>
+                <td><div class="dep-ssn"><input class="ssn-part ssn-3" maxlength="3" /><span class="ssn-sep"></span><input class="ssn-part ssn-2" maxlength="2" /><span class="ssn-sep"></span><input class="ssn-part ssn-4" maxlength="4" /></div></td>
+                <td><div class="dep-ssn"><input class="ssn-part ssn-3" maxlength="3" /><span class="ssn-sep"></span><input class="ssn-part ssn-2" maxlength="2" /><span class="ssn-sep"></span><input class="ssn-part ssn-4" maxlength="4" /></div></td>
+              </tr>
+              <tr><td class="dep-lbl"><strong>(4)</strong> Relationship</td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td><td><input type="text" class="dep-input" /></td></tr>
+              <tr><td class="dep-lbl" style="font-size:6.8px;"><strong>(5)</strong> Check if lived with you more than half of return year entered at top of page 1</td>
+                <td><div class="dep-sub"><strong>(a)</strong> <input type="checkbox" /> Yes</div><div class="dep-sub"><strong>(b)</strong> <input type="checkbox" /> And in the U.S.</div></td>
+                <td><div class="dep-sub"><strong>(a)</strong> <input type="checkbox" /> Yes</div><div class="dep-sub"><strong>(b)</strong> <input type="checkbox" /> And in the U.S.</div></td>
+                <td><div class="dep-sub"><strong>(a)</strong> <input type="checkbox" /> Yes</div><div class="dep-sub"><strong>(b)</strong> <input type="checkbox" /> And in the U.S.</div></td>
+                <td><div class="dep-sub"><strong>(a)</strong> <input type="checkbox" /> Yes</div><div class="dep-sub"><strong>(b)</strong> <input type="checkbox" /> And in the U.S.</div></td>
+              </tr>
+              <tr><td class="dep-lbl"><strong>(6)</strong> Check if</td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Full-time student</span></label><label class="dep-stack"><input type="checkbox" /><span>Permanently and totally disabled</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Full-time student</span></label><label class="dep-stack"><input type="checkbox" /><span>Permanently and totally disabled</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Full-time student</span></label><label class="dep-stack"><input type="checkbox" /><span>Permanently and totally disabled</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Full-time student</span></label><label class="dep-stack"><input type="checkbox" /><span>Permanently and totally disabled</span></label></div></td>
+              </tr>
+              <tr><td class="dep-lbl"><strong>(7)</strong> Credits</td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Child tax credit</span></label><label class="dep-stack"><input type="checkbox" /><span>Credit for other dependents</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Child tax credit</span></label><label class="dep-stack"><input type="checkbox" /><span>Credit for other dependents</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Child tax credit</span></label><label class="dep-stack"><input type="checkbox" /><span>Credit for other dependents</span></label></div></td>
+                <td><div class="dep-two"><label class="dep-stack"><input type="checkbox" /><span>Child tax credit</span></label><label class="dep-stack"><input type="checkbox" /><span>Credit for other dependents</span></label></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="dep-bottom-note">
+            <input type="checkbox" aria-label="MFS or HOH lived apart" />
+            <span>Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of return year entered at top of page 1, or you are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not live in the same household as your spouse at the end of return year entered at top of page 1.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="x-part-bar">
+        <span class="x-part-tag">Part II</span>
+        <span class="x-part-title">Explanation of Changes.</span>
+        <span class="x-part2-desc">In the space provided below, tell us why you are filing Form 1040-X. You must complete Part II.</span>
+      </div>
+      <div class="x-part2-box" data-section="part-2">
+        <textarea aria-label="Part II Explanation of Changes" placeholder="Explain clearly each change in income, deductions, credits, filing status, or dependents and reference the line number(s) changed..."></textarea>
+      </div>
+
+      <!-- Sign Here -->
+      <section class="x-bottom-band" data-section="sign-here">
+        <div class="x-bottom-margin">Sign<br />Here</div>
+        <div class="x-sign-body">
+          <div class="x-jurat"><strong>Remember to keep a copy of this form for your records.</strong><br />Under penalties of perjury, I declare that I have filed an original return, and that I have examined this amended return, including accompanying schedules and statements, and to the best of my knowledge and belief, this amended return is true, correct, and complete. Declaration of preparer (other than taxpayer) is based on all information about which the preparer has any knowledge.</div>
+          <div class="x-sign-row">
+            <div class="x-cell-box"><div class="field-caption">Your signature</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Date</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Your occupation</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box ippin-wrap"><div class="ippin-label">If the IRS sent you an Identity Protection PIN, enter it here (see inst.)</div><div class="digit-boxes"><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /></div></div>
+          </div>
+          <div class="x-sign-row">
+            <div class="x-cell-box"><div class="field-caption">Spouse’s signature. If a joint return, <strong>both</strong> must sign.</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Date</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Spouse’s occupation</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box ippin-wrap"><div class="ippin-label">If the IRS sent your spouse an Identity Protection PIN, enter it here (see inst.)</div><div class="digit-boxes"><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /><input maxlength="1" /></div></div>
+          </div>
+          <div class="x-sign-row x-sign-row-last">
+            <div class="x-cell-box"><div class="field-caption">Phone no.</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Email address</div><input type="email" class="cell-input" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paid Preparer Use Only -->
+      <section class="x-bottom-band" data-section="paid-preparer">
+        <div class="x-bottom-margin" style="font-size:10px;">Paid<br />Preparer<br />Use Only</div>
+        <div class="x-sign-body">
+          <div class="prep-row prep-row-1">
+            <div class="x-cell-box"><div class="field-caption">Preparer’s name</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Preparer’s signature</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">Date</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box"><div class="field-caption">PTIN</div><input type="text" class="cell-input" /></div>
+            <div class="x-cell-box" style="padding:2px 3px;justify-content:flex-start;"><div class="field-caption" style="padding:0;">Check if:</div><label class="cb-label" style="font-size:7.6px;margin-top:2px;"><input type="checkbox" /> Self-employed</label></div>
+          </div>
+          <div class="prep-row">
+            <div class="x-cell-box prep-firm-inline"><span style="font-size:7.8px;white-space:nowrap;">Firm’s name</span><input type="text" class="inline-input flex-1" /></div>
+            <div class="x-cell-box prep-firm-inline"><span style="font-size:7.8px;white-space:nowrap;">Phone no.</span><input type="text" class="inline-input flex-1" /></div>
+          </div>
+          <div class="prep-row prep-row-last">
+            <div class="x-cell-box prep-firm-inline"><span style="font-size:7.8px;white-space:nowrap;">Firm’s address</span><input type="text" class="inline-input flex-1" /></div>
+            <div class="x-cell-box prep-firm-inline"><span style="font-size:7.8px;white-space:nowrap;">Firm’s EIN</span><input type="text" class="inline-input flex-1" /></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="form-footer">
+        <div>For forms and publications, visit <em>www.irs.gov/Forms.</em></div>
+        <div>Form <strong class="footer-form-num">1040-X</strong> (Rev. 12-2025)</div>
+      </footer>
+    </article>
+  </main>
+
+  <div id="tax-tooltip" class="tax-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-header">
+      <div id="tt-line" class="tt-line"></div>
+      <span id="tt-badge" class="tt-badge"></span>
+    </div>
+    <p id="tt-desc" class="tt-desc"></p>
+    <div class="tt-meta">
+      <div id="tt-flow"></div>
+      <div id="tt-forms"></div>
+    </div>
+    <div id="tt-tip" class="tt-tip"></div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+
+  const GROUPS = {
+    income: { label: "Income & Deductions", color: "#1d6fb8", summary: "Lines 1–5 compare Original (A), Net Change (B), and Correct (C) AGI, deductions, and taxable income." },
+    tax: { label: "Tax Liability", color: "#b91c1c", summary: "Lines 6–11 recalculate regular tax, nonrefundable credits, and other taxes to find the corrected Total Tax." },
+    payments: { label: "Payments", color: "#15803d", summary: "Lines 12–17 update withholding, estimated payments, EIC, refundable credits, and amounts paid with the original return." },
+    outcome: { label: "Refund / Amount Owe", color: "#7e22ce", summary: "Lines 18–23 subtract any prior overpayment (Line 18) from Total Payments (Line 17) to calculate additional tax owed (20) or additional refund (21–22)." },
+    dependents: { label: "Dependents", color: "#b45309", summary: "Lines 24–29 track changes in dependent counts; Line 30 lists ALL dependents claimed on the amended return." }
+  };
+
+  const LINE_PILLS = {
+    "1": [{ text: "1040 L11a", kind: "f1040" }],
+    "2": [{ text: "1040 L12e", kind: "f1040" }, { text: "Sch. A", kind: "sch" }],
+    "3": [{ text: "L1 − L2", kind: "calc" }],
+    "4a": [{ text: "1040 L13b", kind: "f1040" }],
+    "4b": [{ text: "Sch. 1-A", kind: "sch" }],
+    "5": [{ text: "1040 L15", kind: "f1040" }],
+    "6": [{ text: "1040 L16–17", kind: "tax" }],
+    "7": [{ text: "1040 L21", kind: "credit" }],
+    "8": [{ text: "L6 − L7", kind: "calc" }],
+    "10": [{ text: "1040 L23", kind: "tax" }],
+    "11": [{ text: "1040 L24c", kind: "tax" }],
+    "12": [{ text: "1040 L25d", kind: "f1040" }],
+    "13": [{ text: "1040 L26", kind: "f1040" }],
+    "14": [{ text: "1040 L27a", kind: "credit" }],
+    "15": [{ text: "8812 / 8863", kind: "credit" }],
+    "16": [{ text: "Paid w/ Orig.", kind: "calc" }],
+    "17": [{ text: "Total Paid", kind: "calc" }],
+    "18": [{ text: "Orig. Refund", kind: "f1040" }],
+    "19": [{ text: "L17 − L18", kind: "calc" }],
+    "20": [{ text: "Owe", kind: "tax" }],
+    "21": [{ text: "Overpaid", kind: "credit" }],
+    "22": [{ text: "From L21", kind: "calc" }],
+    "23": [{ text: "→ Next Yr L26", kind: "calc" }],
+    "25": [{ text: "Line 30", kind: "sch" }],
+    "27": [{ text: "Line 30", kind: "sch" }]
+  };
+
+  const LINE_INFO = {
+    "1": { title: "Line 1 — Adjusted Gross Income (AGI)", group: "income", desc: "Enter original/previously adjusted AGI in Column A, net increase or (decrease) in Column B, and corrected AGI in Column C.", flow: "Maps to Form 1040, Line 11a/11b. Subtract Line 2 → Line 3.", forms: "Form 1040 Line 11a", tip: "Check the NOL carryback box if amending due to a net operating loss carryback." },
+    "2": { title: "Line 2 — Itemized or Standard Deduction", group: "income", desc: "Compares original vs. corrected Standard Deduction or Itemized Deductions (Schedule A).", flow: "Maps to Form 1040, Line 12e. Subtracted from Line 1 → Line 3.", forms: "Form 1040 Line 12e, Schedule A", tip: "Always confirm Schedule A is attached when switching from standard to itemized." },
+    "3": { title: "Line 3 — Line 1 minus Line 2", group: "income", desc: "Income after standard or itemized deductions, before QBI and Schedule 1-A deductions.", flow: "Line 3 = Line 1 − Line 2.", forms: "Form 1040-X subtotal", tip: "Verify math across all three columns: A ± B = C." },
+    "4a": { title: "Line 4a — Qualified Business Income Deduction", group: "income", desc: "Section 199A QBI deduction (Form 8995 or 8995-A).", flow: "Maps to Form 1040, Line 13b.", forms: "Form 8995 / 8995-A", tip: "Remember to recalculate QBI if Schedule C profit changed on Line 1." },
+    "4b": { title: "Line 4b — Schedule 1-A Deductions", group: "income", desc: "Deductions for tips, overtime, car loan interest, and seniors from Schedule 1-A (Form 1040).", flow: "Subtracted along with Line 4a from Line 3 → Line 5.", forms: "Schedule 1-A", tip: "Attach the updated Schedule 1-A whenever changing Line 4b." },
+    "5": { title: "Line 5 — Taxable Income", group: "income", desc: "Corrected taxable income used to compute tax on Line 6. Minimum in Column C is $0.", flow: "Line 5 = Line 3 − (4a + 4b). Maps to Form 1040, Line 15.", forms: "Form 1040 Line 15", tip: "If taxable income changed, always recalculate Line 6 tax!" },
+    "6": { title: "Line 6 — Tax", group: "tax", desc: "Income tax calculated from Line 5. Enter the method used (e.g., Tax Table, QDCGTW, Schedule D).", flow: "Maps to Form 1040, Lines 16 & 17.", forms: "Tax Table / Schedule D / Sch. 2 Pt I", tip: "A missing tax method explanation is a common processing slowdown." },
+    "7": { title: "Line 7 — Nonrefundable Credits", group: "tax", desc: "Total nonrefundable credits (CTC/ODC + Schedule 3, Part I).", flow: "Maps to Form 1040, Line 21. Subtracted from Line 6 → Line 8.", forms: "Schedule 8812, Schedule 3 Pt I", tip: "Check the box if a general business credit carryback is included." },
+    "8": { title: "Line 8 — Tax After Nonrefundable Credits", group: "tax", desc: "Tax liability remaining after subtracting nonrefundable credits (minimum $0).", flow: "Line 8 = Line 6 − Line 7.", forms: "Form 1040 Line 22", tip: "Cannot be negative — enter -0- if credits exceed tax." },
+    "9": { title: "Line 9 — Reserved for Future Use", group: "tax", desc: "All three columns are shaded gray and left blank.", flow: "Not used on Rev. 12-2025.", forms: "None", tip: "Leave blank." },
+    "10": { title: "Line 10 — Other Taxes", group: "tax", desc: "Additional taxes including self-employment tax, early withdrawal penalty, Additional Medicare Tax, and NIIT.", flow: "Maps to Form 1040, Line 23 (Schedule 2, Part II).", forms: "Schedule 2 Pt II, Schedule SE", tip: "Remember to update SE tax whenever Schedule C changes." },
+    "11": { title: "Line 11 — Total Tax", group: "tax", desc: "Corrected total tax liability for the return year.", flow: "Line 11 = Line 8 + Line 10. Maps to Form 1040, Line 24c.", forms: "Form 1040 Line 24c", tip: "Compare Line 11, Col C against Line 19 to determine Amount Owed vs. Overpaid." },
+    "12": { title: "Line 12 — Federal Income Tax Withheld", group: "payments", desc: "Total federal withholding from W-2, 1099, and excess SS/RRTA tax.", flow: "Maps to Form 1040, Line 25d.", forms: "W-2, 1099-R, W-2G", tip: "If increasing withholding, attach copies of the corrected/new W-2 or 1099!" },
+    "13": { title: "Line 13 — Estimated Tax Payments", group: "payments", desc: "Estimated payments made for the year plus any overpayment applied from the prior year's return.", flow: "Maps to Form 1040, Line 26.", forms: "Form 1040-ES", tip: "Confirm payments against the IRS account transcript." },
+    "14": { title: "Line 14 — Earned Income Credit (EIC)", group: "payments", desc: "Original, change, and corrected Earned Income Credit.", flow: "Maps to Form 1040, Line 27a.", forms: "Schedule EIC", tip: "Changes to income or dependents often change EIC eligibility." },
+    "15": { title: "Line 15 — Refundable Credits", group: "payments", desc: "Check every applicable source: Schedule 8812 (ACTC), Form 2439, 4136, 8863 (AOTC), 8885, 8962 (PTC), or other.", flow: "Maps to Form 1040, Lines 28–31.", forms: "Sch. 8812, 8863, 8962, etc.", tip: "Attach every newly added or changed credit form." },
+    "16": { title: "Line 16 — Tax Paid with Original Return / Extension", group: "payments", desc: "Total paid with Form 4868 extension, original return, and any subsequent tax payments.", flow: "Column C only — adds into Line 17.", forms: "Form 4868 / Transcript", tip: "Do NOT include interest or penalties paid separately." },
+    "17": { title: "Line 17 — Total Payments", group: "payments", desc: "Sum of Lines 12–15 (Column C) plus Line 16.", flow: "Line 17 = 12C + 13C + 14C + 15C + 16.", forms: "Form 1040-X subtotal", tip: "Now subtract Line 18 (prior overpayment) to get Line 19." },
+    "18": { title: "Line 18 — Overpayment Shown on Original Return", group: "outcome", desc: "Prior refund or amount applied to estimated tax from original return or as previously adjusted by the IRS.", flow: "Subtracted from Line 17 → Line 19.", forms: "Original Return / Transcript", tip: "Very common CSR error to check: taxpayers forget to subtract their original refund here!" },
+    "19": { title: "Line 19 — Net Payments Available", group: "outcome", desc: "Total payments (Line 17) minus prior overpayment already refunded/applied (Line 18).", flow: "Line 19 = Line 17 − Line 18.", forms: "Form 1040-X subtotal", tip: "Compare directly against Line 11, Column C." },
+    "20": { title: "Line 20 — Amount You Owe", group: "outcome", desc: "Additional tax owed when Line 11 (Col C) exceeds Line 19.", flow: "Line 20 = 11C − 19.", forms: "irs.gov/Payments", tip: "Paying as soon as possible limits ongoing interest and penalties." },
+    "21": { title: "Line 21 — Amount Overpaid", group: "outcome", desc: "Additional overpayment when Line 19 exceeds Line 11 (Col C).", flow: "Line 21 = 19 − 11C. Split between Lines 22 & 23.", forms: "Form 1040-X Refund", tip: "Should equal Line 22 + Line 23." },
+    "22": { title: "Line 22 — Refunded to You", group: "outcome", desc: "Portion of Line 21 the taxpayer wants refunded.", flow: "Part of Line 21.", forms: "Direct deposit / check", tip: "Check direct deposit availability for amended returns." },
+    "23": { title: "Line 23 — Applied to Estimated Tax", group: "outcome", desc: "Portion of Line 21 applied to the entered tax year's estimated tax.", flow: "Part of Line 21.", forms: "Estimated tax account", tip: "Confirm the exact year entered on Line 23." },
+    "24": { title: "Line 24 — Reserved for Future Use", group: "dependents", desc: "Intentionally shaded gray and unused on Form 1040-X (Rev. December 2025).", flow: "Not used.", forms: "None", tip: "Leave blank." },
+    "25": { title: "Line 25 — Dependent Children", group: "dependents", desc: "Original, net change, and corrected count of dependent children who lived with you more than half the year.", flow: "List full details on Line 30.", forms: "Part I Dependents", tip: "If adding/removing a child, also check CTC, EIC, and HOH filing status." },
+    "26": { title: "Line 26 — Reserved for Future Use", group: "dependents", desc: "Intentionally shaded gray and unused on Form 1040-X (Rev. December 2025).", flow: "Not used.", forms: "None", tip: "Leave blank." },
+    "27": { title: "Line 27 — Other Dependents", group: "dependents", desc: "Original, net change, and corrected count of other dependents.", flow: "List full details on Line 30.", forms: "Part I Dependents", tip: "List ALL dependents (not just newly added ones) on Line 30." },
+    "28": { title: "Line 28 — Reserved for Future Use", group: "dependents", desc: "Intentionally shaded gray and unused on Form 1040-X (Rev. December 2025).", flow: "Not used.", forms: "None", tip: "Leave blank." },
+    "29": { title: "Line 29 — Reserved for Future Use", group: "dependents", desc: "Intentionally shaded gray and unused on Form 1040-X (Rev. December 2025).", flow: "Not used.", forms: "None", tip: "Leave blank." }
+  };
+
+  const SECTION_INFO = {
+    identity: { title: "Taxpayer Identity & Address", group: "payments", desc: "Legal names, SSNs, current mailing address (use the most current address so IRS notices/refunds reach the taxpayer), and optional Presidential Election Campaign checkboxes.", flow: "Used to locate and update the taxpayer's account.", forms: "SSN / ITIN", tip: "If the taxpayer moved since filing the original return, enter the NEW address here." },
+    "filing-status": { title: "Amended Return Filing Status", group: "income", desc: "Must check one box even if filing status is NOT changing. Generally you cannot switch from MFJ to MFS after the original return due date.", flow: "Controls tax brackets, standard deduction, and credit eligibility.", forms: "Form 1040-X Instructions", tip: "Always verify the filing status box matches the attached corrected Form 1040." },
+    "dependents-table": { title: "Line 30 — All Dependents Claimed", group: "dependents", desc: "List ALL dependents (both unchanged and newly added) claimed on the amended return, including SSN, relationship, residency, student/disability, and CTC/ODC checkboxes.", flow: "Supports Lines 25 & 27 counts and credit eligibility.", forms: "Schedule 8812 / Schedule EIC", tip: "A very common mistake is listing ONLY the newly added dependent instead of ALL dependents." },
+    "part-2": { title: "Part II — Explanation of Changes", group: "outcome", desc: "Required narrative explaining WHY Form 1040-X is being filed. Clearly identify each line changed and the reason (e.g., 'Adding omitted W-2 from XYZ Corp').", flow: "Reviewed directly by IRS examiners / CSRs processing the amended return.", forms: "Required on every Form 1040-X", tip: "An incomplete or blank Part II is one of the top reasons an amended return gets delayed or returned." },
+    "sign-here": { title: "Sign Here & IP PIN", group: "payments", desc: "Both spouses must sign if amending a joint return. Includes optional 6-digit Identity Protection PIN boxes.", flow: "An unsigned Form 1040-X is NOT legally valid.", forms: "6-digit IRS IP PIN", tip: "Check that signature dates are present and both spouses signed for MFJ." },
+    "paid-preparer": { title: "Paid Preparer Use Only", group: "payments", desc: "Completed only by a paid tax preparer (name, signature, date, PTIN, firm name, address, phone, EIN).", flow: "Identifies paid preparer.", forms: "PTIN required", tip: "Leave blank if self-prepared." }
+  };
+
+  // Inject compact source pills
+  document.querySelectorAll(".x-row[data-line]").forEach((row) => {
+    const pills = LINE_PILLS[row.dataset.line];
+    if (!pills) return;
+    const desc = row.querySelector(".x-row-desc");
+    if (!desc) return;
+    const wrap = document.createElement("span");
+    wrap.className = "line-pills";
+    pills.forEach((p) => {
+      const el = document.createElement("span");
+      el.className = "src-pill";
+      el.dataset.kind = p.kind;
+      el.textContent = p.text;
+      wrap.appendChild(el);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(wrap, dot);
+    else desc.appendChild(wrap);
+  });
+
+  // Floating drawer controls
+  const fabBtn = document.getElementById("fab-menu-btn");
+  const drawer = document.getElementById("guide-drawer");
+  const drawerCloseBtn = document.getElementById("drawer-close-btn");
+  function setDrawerOpen(open) {
+    drawer.classList.toggle("is-open", open);
+    fabBtn.setAttribute("aria-expanded", String(open));
+    drawer.setAttribute("aria-hidden", String(!open));
+  }
+  fabBtn.addEventListener("click", (e) => { e.stopPropagation(); setDrawerOpen(!drawer.classList.contains("is-open")); });
+  drawerCloseBtn.addEventListener("click", () => setDrawerOpen(false));
+  drawer.addEventListener("click", (e) => e.stopPropagation());
+  drawer.querySelectorAll("a.drawer-btn").forEach((a) => a.addEventListener("click", () => { if ((a.getAttribute("href") || "").startsWith("#")) setDrawerOpen(false); }));
+  document.addEventListener("click", () => { if (drawer.classList.contains("is-open")) setDrawerOpen(false); });
+
+  // Display toggles
+  document.getElementById("toggle-color-guide").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("color-guide-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Color Guide: On" : "Color Guide: Off";
+  });
+  document.getElementById("toggle-pills").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("pills-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Source Pills: On" : "Source Pills: Off";
+  });
+  document.getElementById("toggle-tooltips").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("tooltips-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Tooltips: On" : "Tooltips: Off";
+    if (!on) hideTooltip();
+  });
+  document.getElementById("toggle-shading").addEventListener("click", (e) => {
+    const off = document.body.classList.toggle("no-field-tint");
+    e.currentTarget.setAttribute("aria-pressed", String(!off));
+    e.currentTarget.textContent = off ? "Field Tint: Off" : "Field Tint: On";
+  });
+  document.getElementById("clear-form").addEventListener("click", () => {
+    document.querySelectorAll("input, textarea").forEach((el) => {
+      if (el.type === "checkbox") el.checked = false; else el.value = "";
+    });
+  });
+  document.getElementById("print-form").addEventListener("click", () => window.print());
+
+  // Filing status mutual exclusion
+  const fsBoxes = document.querySelectorAll('input[name="x_fs"]');
+  fsBoxes.forEach((b) => b.addEventListener("change", () => {
+    if (b.checked) fsBoxes.forEach((o) => { if (o !== b) o.checked = false; });
+  }));
+
+  // SSN / IP PIN auto-advance
+  document.querySelectorAll(".ssn-box, .dep-ssn, .digit-boxes").forEach((g) => {
+    const ins = Array.from(g.querySelectorAll("input"));
+    ins.forEach((el, i) => {
+      el.addEventListener("input", () => { if (el.value.length >= el.maxLength && i < ins.length - 1) ins[i + 1].focus(); });
+      el.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !el.value && i > 0) ins[i - 1].focus(); });
+    });
+  });
+
+  // Group filtering
+  const chips = Array.from(document.querySelectorAll(".guide-chip"));
+  const summary = document.getElementById("guide-summary");
+  let activeGroup = null;
+  const filterBannerText = document.getElementById("active-filter-text");
+  const filterBannerClear = document.getElementById("active-filter-clear");
+
+  function applyGroup(key) {
+    activeGroup = key;
+    document.body.classList.toggle("has-group-filter", Boolean(key));
+    document.querySelectorAll(".x-row[data-group]").forEach((r) => r.classList.toggle("is-group-match", r.dataset.group === key));
+    chips.forEach((c) => c.classList.toggle("active", c.dataset.group === key));
+    if (key && GROUPS[key]) {
+      summary.innerHTML = `<strong>${GROUPS[key].label}:</strong> ${GROUPS[key].summary}`;
+      if (filterBannerText) filterBannerText.textContent = `Highlighting: ${GROUPS[key].label}`;
+    } else {
+      summary.innerHTML = `<strong>Columns A, B, C:</strong> A = Original or previously adjusted · B = Net change (+ or −) · C = Correct amount (A ± B = C).`;
+      if (filterBannerText) filterBannerText.textContent = "";
+    }
+  }
+  if (filterBannerClear) filterBannerClear.addEventListener("click", (e) => { e.stopPropagation(); applyGroup(null); });
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const k = c.dataset.group;
+    applyGroup(k === "all" || activeGroup === k ? null : k);
+  }));
+
+  // Tooltip engine
+  const tt = document.getElementById("tax-tooltip");
+  const ttLine = document.getElementById("tt-line");
+  const ttBadge = document.getElementById("tt-badge");
+  const ttDesc = document.getElementById("tt-desc");
+  const ttFlow = document.getElementById("tt-flow");
+  const ttForms = document.getElementById("tt-forms");
+  const ttTip = document.getElementById("tt-tip");
+
+  function posTooltip(x, y) {
+    const pad = 14, tw = tt.offsetWidth || 330, th = tt.offsetHeight || 160;
+    let l = x + 16, t = y + 14;
+    if (l + tw + pad > window.innerWidth) l = x - tw - 16;
+    if (l < pad) l = pad;
+    if (t + th + pad > window.innerHeight) t = Math.max(pad, y - th - 14);
+    tt.style.left = l + "px"; tt.style.top = t + "px";
+  }
+  function hideTooltip() { tt.classList.remove("visible"); }
+
+  document.addEventListener("mouseover", (e) => {
+    if (!document.body.classList.contains("tooltips-on")) return;
+    const row = e.target.closest && e.target.closest(".x-row[data-line]");
+    let info = row && LINE_INFO[row.dataset.line];
+    if (!info) {
+      const sec = e.target.closest && e.target.closest("[data-section]");
+      info = sec && SECTION_INFO[sec.dataset.section];
+    }
+    if (!info) return hideTooltip();
+    const grp = GROUPS[info.group] || { label: "1040-X", color: "#334155" };
+    ttLine.textContent = info.title;
+    ttBadge.textContent = grp.label;
+    ttBadge.style.background = grp.color;
+    tt.style.borderTopColor = grp.color;
+    ttDesc.textContent = info.desc;
+    ttFlow.innerHTML = `<strong>How it connects:</strong> ${info.flow}`;
+    ttForms.innerHTML = `<strong>Related form(s):</strong> ${info.forms}`;
+    ttTip.innerHTML = `<strong>CSR Tip:</strong> ${info.tip}`;
+    tt.classList.add("visible");
+    posTooltip(e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", (e) => { if (tt.classList.contains("visible")) posTooltip(e.clientX, e.clientY); });
+  document.addEventListener("mouseleave", hideTooltip);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      hideTooltip();
+      if (drawer.classList.contains("is-open")) return setDrawerOpen(false);
+      if (activeGroup) applyGroup(null);
+    }
+  });
+})();
+  </script>
+</body>
+</html>

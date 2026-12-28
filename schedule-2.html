@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule 2 (Form 1040) 2026 — Interactive Learning Replica</title>
+  <style>
+:root {
+  --page-w: 816px;
+  --page-h: 1056px;
+  --pad-x: 42px;
+  --pad-top: 22px;
+  --pad-bottom: 18px;
+
+  --ink: #000000;
+  --field-tint: #ebf4fa;
+  --field-tint-focus: #dceef8;
+  --blocked-gray: #c5c9cc;
+  --rule-thin: 0.75px solid #000000;
+  --rule-med: 1px solid #000000;
+  --rule-heavy: 1.8px solid #000000;
+
+  --inner-tag-w: 28px;
+  --inner-amt-w: 94px;
+  --tag-w: 28px;
+  --amt-w: 94px;
+
+  --c-p1: #b91c1c;
+  --c-p1-bg: rgba(185, 28, 28, 0.085);
+  --c-secA: #1d6fb8;
+  --c-secA-bg: rgba(29, 111, 184, 0.08);
+  --c-secB: #0f766e;
+  --c-secB-bg: rgba(15, 118, 110, 0.09);
+  --c-tot: #4338ca;
+  --c-tot-bg: rgba(67, 56, 202, 0.115);
+}
+
+body.no-field-tint { --field-tint: #ffffff; --field-tint-focus: #f4f9fd; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #e5e8ec;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 22px 16px 48px; }
+
+.form-page {
+  width: var(--page-w); min-height: var(--page-h);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex; flex-direction: column; position: relative;
+  font-size: 8.3px; line-height: 1.15; scroll-margin-top: 20px;
+}
+
+.bold { font-weight: 700; }
+.flex-1 { flex: 1 1 auto; min-width: 0; }
+.ml-4 { margin-left: 4px; }
+
+input[type="text"] {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0a2540; background: var(--field-tint); border: none; outline: none;
+  font-size: 9.2px; padding: 0 3px;
+}
+input[type="text"]:focus { background: var(--field-tint-focus); box-shadow: inset 0 0 0 1px #5fa4d6; }
+
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 9px; height: 9px; min-width: 9px; margin: 0 3px;
+  border: 0.9px solid #000000; background: var(--field-tint);
+  display: inline-grid; place-content: center; vertical-align: -1px; cursor: pointer;
+}
+input[type="checkbox"]:checked::before {
+  content: ""; width: 5.5px; height: 5.5px; background: #000000;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.inline-input { height: 12.5px; padding: 0 3px; vertical-align: middle; }
+.cell-input { width: 100%; height: 15.5px; font-size: 9.8px; padding: 1px 4px; }
+.field-caption { font-size: 7.5px; line-height: 1.1; padding: 2px 3px 1px; }
+.dot-leader { flex: 1 1 auto; min-width: 8px; height: 1px; margin: 0 4px 2.5px; align-self: flex-end; border-bottom: 1.1px dotted #000; }
+
+/* Header */
+.s2-header { display: grid; grid-template-columns: 118px 1fr 104px; align-items: stretch; border-bottom: var(--rule-heavy); padding-bottom: 3px; }
+.s2-id { border-right: var(--rule-med); padding-right: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.s2-id-top { font-size: 11.5px; font-weight: 800; line-height: 1.05; }
+.s2-id-sub { font-size: 7px; line-height: 1.15; margin-top: 4px; }
+.s2-title-block { text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+.s2-main-title { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.1; }
+.s2-attach { font-size: 7.8px; font-weight: 700; margin-top: 3px; line-height: 1.24; }
+.s2-right { border-left: var(--rule-med); padding-left: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.s2-omb { font-size: 7.4px; }
+.s2-year { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.s2-year-out { color: #fff; -webkit-text-stroke: 1.1px #000; }
+.s2-seq { font-size: 7px; line-height: 1.1; text-align: center; }
+.s2-seq strong { font-size: 10.5px; }
+
+.s2-id-row { display: grid; grid-template-columns: 1fr 164px; border-bottom: var(--rule-med); min-height: 28px; }
+.s2-id-cell { display: flex; flex-direction: column; justify-content: space-between; border-right: var(--rule-thin); }
+.s2-id-cell:last-child { border-right: none; }
+
+.s2-part-bar { display: flex; align-items: center; gap: 8px; border-bottom: var(--rule-med); min-height: 18px; margin-top: 1px; }
+.s2-part-tag { background: #000000; color: #ffffff; font-weight: 800; font-size: 9.2px; padding: 1.5px 9px; white-space: nowrap; }
+.s2-part-title { font-weight: 800; font-size: 10px; }
+.s2-sec-bar { font-size: 9.2px; font-weight: 800; padding: 2px 0; border-bottom: var(--rule-med); }
+
+/* Line Rows */
+.s2-row {
+  display: grid; grid-template-columns: 1fr var(--tag-w) var(--amt-w);
+  min-height: 17px; border-bottom: 0.6px solid #cfd6dc; align-items: stretch; font-size: 8.2px;
+}
+.s2-row.has-inner { grid-template-columns: 1fr var(--inner-tag-w) var(--inner-amt-w) var(--tag-w) var(--amt-w); }
+.s2-row-tall { min-height: 24px; }
+.s2-row-last { border-bottom: var(--rule-med); }
+
+.s2-main { display: flex; align-items: center; padding: 1.5px 4px 1.5px 0; min-width: 0; }
+.s2-num { width: 28px; min-width: 28px; font-weight: 700; font-size: 8.2px; padding-right: 4px; text-align: right; flex-shrink: 0; }
+.s2-desc { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; line-height: 1.16; }
+
+.s2-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; width: 100%; margin-top: 1.5px; font-size: 7.9px; }
+.s2-subopt { display: inline-flex; align-items: center; gap: 2px; }
+
+.s2-tag, .s2-itag {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 7.8px;
+  border-left: var(--rule-thin); border-right: var(--rule-thin); border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px; background: #ffffff;
+}
+.s2-tag.empty-tag, .s2-itag.empty-tag { border-bottom-color: transparent; border-left: none; border-right: none; }
+
+.s2-amt, .s2-iamt {
+  display: flex; align-items: center; border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px; background: var(--field-tint); padding: 0 2px;
+}
+.s2-amt input, .s2-iamt input { width: 100%; height: 100%; text-align: right; font-size: 9px; background: transparent; }
+.s2-amt.gray-amt { background: var(--blocked-gray); border-left: var(--rule-thin); border-bottom: none; }
+.s2-amt.blank-amt, .s2-iamt.blank-amt { background: #fff; border-bottom-color: transparent; }
+
+.p2-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: var(--rule-heavy); padding-bottom: 2px; font-size: 8.6px; }
+.p2-page-num { font-size: 13px; font-weight: 800; }
+.form-footer { margin-top: auto; padding-top: 5px; display: flex; justify-content: space-between; font-size: 7.5px; }
+.footer-form-num { font-weight: 800; }
+
+/* Color Coding */
+body.color-guide-on .s2-row[data-group="p1"] { background: var(--c-p1-bg); box-shadow: inset 3.5px 0 0 var(--c-p1); }
+body.color-guide-on .s2-row[data-group="secA"] { background: var(--c-secA-bg); box-shadow: inset 3.5px 0 0 var(--c-secA); }
+body.color-guide-on .s2-row[data-group="secB"] { background: var(--c-secB-bg); box-shadow: inset 3.5px 0 0 var(--c-secB); }
+body.color-guide-on .s2-row[data-group="tot"] { background: var(--c-tot-bg); box-shadow: inset 3.5px 0 0 var(--c-tot); }
+body.has-group-filter .s2-row[data-group]:not(.is-group-match) { opacity: 0.24; }
+body.has-group-filter .s2-row[data-group].is-group-match { opacity: 1; }
+
+/* Source Pills */
+.line-pills { display: none; align-items: center; gap: 2.5px; margin-left: 4px; flex-shrink: 0; }
+body.pills-on .line-pills { display: inline-flex; }
+.src-pill {
+  display: inline-flex; align-items: center; padding: 0.5px 5px; height: 11px;
+  border-radius: 999px; font-size: 6.4px; font-weight: 700; line-height: 1; white-space: nowrap;
+  border: 0.75px solid #94a3b8; background: #f1f5f9; color: #1e293b;
+}
+.src-pill[data-kind="form"] { background: #f3e8ff; border-color: #d8b4fe; color: #581c87; }
+.src-pill[data-kind="sch"] { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.src-pill[data-kind="to1040"] { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.src-pill[data-kind="calc"] { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+
+/* RC / IRM Slot Styles (Deep Blue + Light Mint Green) */
+.rc-strip { display: none; align-items: center; gap: 3px; margin-left: 4px; flex-shrink: 0; }
+body.rc-on .rc-strip { display: inline-flex; }
+.rc-btn {
+  display: inline-flex; align-items: center; gap: 2.5px; padding: 1px 5px; height: 12.5px;
+  border-radius: 4px; border: 0.75px solid #1e4b85; background: #0f2d59; color: #d1fae5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.8px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+.rc-btn.rc-copied { background: #14532d !important; border-color: #4ade80 !important; }
+
+body.tooltips-on .s2-row[data-line]:hover { outline: 1.5px solid rgba(15, 23, 42, 0.5); outline-offset: -1px; cursor: help; }
+
+/* Floating Menu Button & Drawer */
+.fab-btn {
+  position: fixed; top: 16px; right: 16px; z-index: 320;
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+  background: #142132; color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 12.5px; font-weight: 700; box-shadow: 0 8px 22px rgba(15,23,42,0.28); cursor: pointer;
+}
+.fab-btn[aria-expanded="true"] { background: #2f7bb8; }
+.fab-icon { width: 15px; height: 15px; }
+
+.guide-drawer {
+  position: fixed; top: 62px; right: 16px; z-index: 310;
+  width: 344px; max-width: calc(100vw - 32px); max-height: calc(100vh - 80px);
+  overflow-y: auto; background: rgba(255,255,255,0.98);
+  border: 1px solid #cbd5e1; border-radius: 12px; box-shadow: 0 18px 40px rgba(15,23,42,0.24);
+  padding: 12px 14px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  display: none; flex-direction: column; gap: 11px;
+}
+.guide-drawer.is-open { display: flex; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.drawer-title-wrap { display: flex; align-items: center; gap: 7px; }
+.drawer-badge { padding: 2px 6px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; background: #b91c1c; color: #fff; border-radius: 4px; }
+.drawer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+.drawer-close { border: none; background: #f1f5f9; color: #334155; width: 24px; height: 24px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.drawer-section { display: flex; flex-direction: column; gap: 6px; }
+.drawer-label { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.drawer-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.drawer-btn-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.drawer-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 6px 5px;
+  font-size: 10.6px; font-weight: 600; font-family: inherit;
+  color: #1e293b; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.drawer-btn:hover { background: #f1f5f9; }
+.drawer-btn[aria-pressed="true"] { background: #142132; border-color: #142132; color: #fff; }
+.drawer-btn-current { background: #0f2d59; border-color: #0f2d59; color: #d1fae5; pointer-events: none; }
+.drawer-btn-primary { background: #2f7bb8; border-color: #2f7bb8; color: #fff; }
+
+.guide-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+  font-size: 10.5px; font-weight: 600; font-family: inherit;
+  color: #1e293b; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer;
+}
+.guide-chip.active { background: var(--chip-color, #334155); border-color: var(--chip-color, #334155); color: #fff; }
+.guide-swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, #64748b); }
+.guide-chip.active .guide-swatch { background: #fff; }
+
+.guide-summary { padding: 8px 10px; border-radius: 8px; background: #f1f5f9; border-left: 3px solid #b91c1c; font-size: 11px; color: #334155; line-height: 1.38; }
+.rc-ready-box { padding: 8px 10px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 10.8px; color: #1e3a8a; line-height: 1.36; }
+
+.tax-tooltip {
+  position: fixed; z-index: 500; width: 325px; max-width: calc(100vw - 24px);
+  background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-top: 4px solid #b91c1c;
+  border-radius: 9px; box-shadow: 0 14px 32px rgba(15,23,42,0.24);
+  padding: 11px 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 12px; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity 0.11s ease;
+}
+.tax-tooltip.visible { opacity: 1; }
+.tt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.tt-line { font-weight: 800; font-size: 12.4px; }
+.tt-badge { padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.tt-desc { margin: 0 0 6px; }
+.tt-meta { padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #334155; }
+.tt-tip { margin-top: 6px; padding: 5px 8px; background: #f1f5f9; border-left: 3px solid #64748b; border-radius: 4px; font-size: 11px; color: #334155; }
+
+.copy-toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 600;
+  padding: 8px 14px; border-radius: 999px; background: #0f2d59; color: #d1fae5;
+  border: 1px solid #34d399; font-size: 12px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.28); opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
+}
+.copy-toast.show { opacity: 1; }
+
+@page { size: letter portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .fab-btn, .guide-drawer, .tax-tooltip, .line-pills, .rc-strip, .copy-toast { display: none !important; }
+  .desk { padding: 0 !important; gap: 0 !important; }
+  .form-page { padding: 20px 42px 16px !important; box-shadow: none !important; width: 8.5in !important; height: 11in !important; max-height: 11in !important; min-height: 0 !important; overflow: hidden !important; page-break-after: always; break-after: page; }
+  .form-page:last-child { page-break-after: auto; break-after: auto; }
+  body.color-guide-on .s2-row[data-group] { background: transparent !important; box-shadow: none !important; opacity: 1 !important; }
+}
+  </style>
+</head>
+<body class="color-guide-on pills-on tooltips-on rc-on">
+  <button type="button" id="fab-menu-btn" class="fab-btn" aria-expanded="false" aria-controls="guide-drawer" title="Open Schedule 2 Learning Guide">
+    <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line>
+      <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>Guide</span>
+  </button>
+
+  <aside id="guide-drawer" class="guide-drawer" aria-label="Schedule 2 Guide Menu" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">Schedule 2</span>
+        <span class="drawer-title">Form 1040 Guide</span>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close guide menu">&times;</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Switch Form</div>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;">
+        <a href="index.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">1040</a>
+        <a href="schedule-1.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S1</a>
+        <a href="schedule-2.html" class="drawer-btn drawer-btn-current" style="font-size:10px;padding:6px 3px;" aria-current="page">S2</a>
+        <a href="schedule-3.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S3</a>
+        <a href="form-1040x.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">1040-X</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Navigate</div>
+      <div class="drawer-btn-grid">
+        <a href="#s2-page-1" class="drawer-btn">Page 1</a>
+        <a href="#s2-page-2" class="drawer-btn">Page 2</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Display Toggles</div>
+      <div class="drawer-btn-grid">
+        <button type="button" id="toggle-color-guide" class="drawer-btn" aria-pressed="true">Color Guide: On</button>
+        <button type="button" id="toggle-pills" class="drawer-btn" aria-pressed="true">Source Pills: On</button>
+        <button type="button" id="toggle-tooltips" class="drawer-btn" aria-pressed="true">Tooltips: On</button>
+        <button type="button" id="toggle-shading" class="drawer-btn" aria-pressed="true">Field Tint: On</button>
+        <button type="button" id="toggle-rc" class="drawer-btn" aria-pressed="true" style="grid-column:span 2;">RC / IRM: On</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Sections</div>
+      <div class="guide-chips">
+        <button type="button" class="guide-chip" data-group="all" style="--chip-color:#0f172a">Show All</button>
+        <button type="button" class="guide-chip" data-group="p1" style="--chip-color:#b91c1c"><span class="guide-swatch"></span>Part I: Tax (1–3)</button>
+        <button type="button" class="guide-chip" data-group="secA" style="--chip-color:#1d6fb8"><span class="guide-swatch"></span>Part II Sec A (4–15)</button>
+        <button type="button" class="guide-chip" data-group="secB" style="--chip-color:#0f766e"><span class="guide-swatch"></span>Part II Sec B (16–20)</button>
+        <button type="button" class="guide-chip" data-group="tot" style="--chip-color:#4338ca"><span class="guide-swatch"></span>Total (21)</button>
+      </div>
+    </div>
+
+    <div id="guide-summary" class="guide-summary"><strong>Schedule 2 Flow:</strong> Part I Total (Line 3) → Form 1040 Line 17 · Part II Total (Line 21) → Form 1040 Line 23.</div>
+
+    <div class="rc-ready-box">
+      <strong>RC / IRN Codes Loaded:</strong> All black-printed codes from your Schedule 2 sheet are active (mapped to the matching 2026 line descriptions). Click any dark-blue badge to copy <strong>only the number</strong>.
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-btn-grid">
+        <button type="button" id="clear-form" class="drawer-btn">Clear Form</button>
+        <button type="button" id="print-form" class="drawer-btn drawer-btn-primary">Print Form</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="desk">
+    <!-- PAGE 1 -->
+    <article id="s2-page-1" class="form-page" aria-label="Schedule 2 Page 1">
+      <header class="s2-header">
+        <div class="s2-id">
+          <div class="s2-id-top">SCHEDULE 2<br />(Form 1040)</div>
+          <div class="s2-id-sub">Department of the Treasury<br />Internal Revenue Service</div>
+        </div>
+        <div class="s2-title-block">
+          <div class="s2-main-title">Additional Taxes</div>
+          <div class="s2-attach">Attach to Form 1040, 1040-SR, or 1040-NR.<br />Go to <em>www.irs.gov/Form1040</em> for instructions and the latest information.</div>
+        </div>
+        <div class="s2-right">
+          <div class="s2-omb">OMB No. 1545-0074</div>
+          <div class="s2-year"><span class="s2-year-out">20</span>26</div>
+          <div class="s2-seq">Attachment<br />Sequence No. <strong>02</strong></div>
+        </div>
+      </header>
+
+      <div class="s2-id-row">
+        <div class="s2-id-cell"><div class="field-caption">Name(s) shown on Form 1040, 1040-SR, or 1040-NR</div><input type="text" class="cell-input" /></div>
+        <div class="s2-id-cell"><div class="field-caption bold">Your social security number</div><input type="text" class="cell-input" placeholder="000-00-0000" /></div>
+      </div>
+
+      <div class="s2-part-bar"><span class="s2-part-tag">Part I</span><span class="s2-part-title">Tax</span></div>
+
+      <div class="s2-row has-inner" data-line="1" data-group="p1"><div class="s2-main"><div class="s2-num">1</div><div class="s2-desc"><span>Additions to tax:</span></div></div><div class="s2-itag empty-tag"></div><div class="s2-iamt blank-amt"></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="1a" data-group="p1"><div class="s2-main"><div class="s2-num">1a</div><div class="s2-desc"><span>Excess advance premium tax credit repayment. Attach Form 8962</span><span class="dot-leader"></span></div></div><div class="s2-itag">1a</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="1b" data-group="p1"><div class="s2-main"><div class="s2-num">1b</div><div class="s2-desc"><span>Repayment of new clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part II. Attach Form 8936 and Schedule A (Form 8936)</span></div></div><div class="s2-itag">1b</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="1c" data-group="p1"><div class="s2-main"><div class="s2-num">1c</div><div class="s2-desc"><span>Repayment of previously owned clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part IV. Attach Form 8936 and Schedule A (Form 8936)</span><span class="dot-leader"></span></div></div><div class="s2-itag">1c</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="1d" data-group="p1"><div class="s2-main"><div class="s2-num">1d</div><div class="s2-desc"><span>Recapture of net EPE from Form 4255, line 2a, column (l)</span><span class="dot-leader"></span></div></div><div class="s2-itag">1d</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="1e" data-group="p1"><div class="s2-main"><div class="s2-num">1e</div><div class="s2-desc"><span>Excessive payments (EPs) on gross EPE from Form 4255. Check applicable box and enter amount. See instructions.</span><div class="s2-subgrid"><span class="s2-subopt"><strong>(i)</strong> <input type="checkbox" /> Line 1a</span><span class="s2-subopt"><strong>(ii)</strong> <input type="checkbox" /> Line 1c</span><span class="s2-subopt"><strong>(iii)</strong> <input type="checkbox" /> Line 1d</span><span class="s2-subopt"><strong>(iv)</strong> <input type="checkbox" /> Line 2a</span></div></div></div><div class="s2-itag">1e</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="1f" data-group="p1"><div class="s2-main"><div class="s2-num">1f</div><div class="s2-desc"><span>20% EP from Form 4255. Check applicable box and enter amount. See instructions.</span><div class="s2-subgrid"><span class="s2-subopt"><strong>(i)</strong> <input type="checkbox" /> Line 1a</span><span class="s2-subopt"><strong>(ii)</strong> <input type="checkbox" /> Line 1c</span><span class="s2-subopt"><strong>(iii)</strong> <input type="checkbox" /> Line 1d</span><span class="s2-subopt"><strong>(iv)</strong> <input type="checkbox" /> Line 2a</span></div></div></div><div class="s2-itag">1f</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="1y" data-group="p1"><div class="s2-main"><div class="s2-num">1y</div><div class="s2-desc"><span>Other additions to tax (see instructions):</span><input type="text" class="inline-input flex-1 ml-4" /></div></div><div class="s2-itag">1y</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row" data-line="1z" data-group="p1"><div class="s2-main"><div class="s2-num">1z</div><div class="s2-desc"><span>Add lines 1a through 1y</span><span class="dot-leader"></span></div></div><div class="s2-tag">1z</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="2" data-group="p1"><div class="s2-main"><div class="s2-num">2</div><div class="s2-desc"><span>Alternative minimum tax. Attach Form 6251</span><span class="dot-leader"></span></div></div><div class="s2-tag">2</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row s2-row-last" data-line="3" data-group="tot"><div class="s2-main"><div class="s2-num">3</div><div class="s2-desc"><span>Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17</span><span class="dot-leader"></span></div></div><div class="s2-tag">3</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s2-part-bar"><span class="s2-part-tag">Part II</span><span class="s2-part-title">Additional Taxes</span></div>
+      <div class="s2-sec-bar">Section A—Additional Income Taxes</div>
+
+      <div class="s2-row s2-row-tall" data-line="4" data-group="secA"><div class="s2-main"><div class="s2-num">4</div><div class="s2-desc"><span>Self-employment tax. Attach Schedule SE. Check if any exemption from (see instructions):</span><div style="display:flex;align-items:center;gap:12px;width:100%;margin-top:2px;"><span><strong>1</strong> <input type="checkbox" /> 4361</span><span><strong>2</strong> <input type="checkbox" /> 4029</span><span style="display:inline-flex;align-items:center;flex:1;"><strong>3</strong> <input type="checkbox" /> <input type="text" class="inline-input flex-1 ml-4" /></span></div></div></div><div class="s2-tag">4</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row s2-row-tall" data-line="5" data-group="secA"><div class="s2-main"><div class="s2-num">5</div><div class="s2-desc"><span>Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required. If not required, check here</span><span class="dot-leader"></span><input type="checkbox" /></div></div><div class="s2-tag">5</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="6" data-group="secA"><div class="s2-main"><div class="s2-num">6</div><div class="s2-desc"><span>Net investment income tax. Attach Form 8960</span><span class="dot-leader"></span></div></div><div class="s2-tag">6</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="7" data-group="secA"><div class="s2-main"><div class="s2-num">7</div><div class="s2-desc"><span>Interest on tax due on installment income from the sale of certain residential lots and timeshares</span><span class="dot-leader"></span></div></div><div class="s2-tag">7</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="8" data-group="secA"><div class="s2-main"><div class="s2-num">8</div><div class="s2-desc"><span>Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000</span><span class="dot-leader"></span></div></div><div class="s2-tag">8</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="9" data-group="secA"><div class="s2-main"><div class="s2-num">9</div><div class="s2-desc"><span>Recapture of low-income housing credit. Attach Form 8611</span><span class="dot-leader"></span></div></div><div class="s2-tag">9</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="10" data-group="secA"><div class="s2-main"><div class="s2-num">10</div><div class="s2-desc"><span>Recapture of net EPE from Form 4255, line 1d, column (l)</span><span class="dot-leader"></span></div></div><div class="s2-tag">10</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row" data-line="11" data-group="secA"><div class="s2-main"><div class="s2-num">11</div><div class="s2-desc"><span>Additional Medicare Tax on self-employment income. Attach Form 8959</span><span class="dot-leader"></span></div></div><div class="s2-tag">11</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row has-inner" data-line="12" data-group="secA"><div class="s2-main"><div class="s2-num">12</div><div class="s2-desc"><span>Section 965 net tax liability installment from Form 965-A</span><span class="dot-leader"></span></div></div><div class="s2-itag">12</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13" data-group="secA"><div class="s2-main"><div class="s2-num">13</div><div class="s2-desc"><span>Other additional income taxes:</span></div></div><div class="s2-itag empty-tag"></div><div class="s2-iamt blank-amt"></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" style="min-height:28px;" data-line="13a" data-group="secA"><div class="s2-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s2-num">13a</div><span>Recapture of other credits. List type, form number, and amount:</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s2-itag">13a</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13b" data-group="secA"><div class="s2-main"><div class="s2-num">13b</div><div class="s2-desc"><span>Recapture of federal mortgage subsidy. If you sold your home, see instructions</span><span class="dot-leader"></span></div></div><div class="s2-itag">13b</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13c" data-group="secA"><div class="s2-main"><div class="s2-num">13c</div><div class="s2-desc"><span>Additional tax on HSA distributions. Attach Form 8889</span><span class="dot-leader"></span></div></div><div class="s2-itag">13c</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="13d" data-group="secA"><div class="s2-main"><div class="s2-num">13d</div><div class="s2-desc"><span>Additional tax on an HSA because you didn’t remain an eligible individual. Attach Form 8889</span><span class="dot-leader"></span></div></div><div class="s2-itag">13d</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13e" data-group="secA"><div class="s2-main"><div class="s2-num">13e</div><div class="s2-desc"><span>Additional tax on Archer MSA distributions. Attach Form 8853</span><span class="dot-leader"></span></div></div><div class="s2-itag">13e</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13f" data-group="secA"><div class="s2-main"><div class="s2-num">13f</div><div class="s2-desc"><span>Additional tax on Medicare Advantage MSA distributions. Attach Form 8853</span><span class="dot-leader"></span></div></div><div class="s2-itag">13f</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="13g" data-group="secA"><div class="s2-main"><div class="s2-num">13g</div><div class="s2-desc"><span>Recapture of a charitable contribution deduction related to a fractional interest in tangible personal property</span></div></div><div class="s2-itag">13g</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="13h" data-group="secA"><div class="s2-main"><div class="s2-num">13h</div><div class="s2-desc"><span>Income you received from a nonqualified deferred compensation plan that fails to meet the requirements of section 409A</span></div></div><div class="s2-itag">13h</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="13i" data-group="secA"><div class="s2-main"><div class="s2-num">13i</div><div class="s2-desc"><span>Compensation you received from a nonqualified deferred compensation plan described in section 457A</span></div></div><div class="s2-itag">13i</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13j" data-group="secA"><div class="s2-main"><div class="s2-num">13j</div><div class="s2-desc"><span>Section 72(m)(5) excess benefits tax</span><span class="dot-leader"></span></div></div><div class="s2-itag">13j</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13k" data-group="secA"><div class="s2-main"><div class="s2-num">13k</div><div class="s2-desc"><span>Golden parachute payments</span><span class="dot-leader"></span></div></div><div class="s2-itag">13k</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-last" data-line="13l" data-group="secA"><div class="s2-main"><div class="s2-num">13l</div><div class="s2-desc"><span>Tax on accumulation distribution of trusts</span><span class="dot-leader"></span></div></div><div class="s2-itag">13l</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+
+      <div style="text-align:right;font-size:8px;font-style:italic;margin-top:2px;">(continued on page 2)</div>
+      <footer class="form-footer">
+        <div class="bold">For Paperwork Reduction Act Notice, see your tax return instructions.</div>
+        <div>Cat. No. 71478U</div>
+        <div><strong class="footer-form-num">Schedule 2 (Form 1040) 2026</strong> Created 4/27/26</div>
+      </footer>
+    </article>
+
+    <!-- PAGE 2 -->
+    <article id="s2-page-2" class="form-page" aria-label="Schedule 2 Page 2">
+      <header class="p2-header">
+        <div>Schedule 2 (Form 1040) 2026</div>
+        <div>Page <strong class="p2-page-num">2</strong></div>
+      </header>
+
+      <div class="s2-part-bar"><span class="s2-part-tag">Part II</span><span class="s2-part-title">Additional Taxes <em>(continued)</em></span></div>
+      <div class="s2-sec-bar">Section A—Additional Income Taxes <em>(continued)</em></div>
+
+      <div class="s2-row has-inner" data-line="13m" data-group="secA"><div class="s2-main"><div class="s2-num">13m</div><div class="s2-desc"><span>Excise tax on insider stock compensation from an expatriated corporation</span><span class="dot-leader"></span></div></div><div class="s2-itag">13m</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="13n" data-group="secA"><div class="s2-main"><div class="s2-num">13n</div><div class="s2-desc"><span>Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866</span><span class="dot-leader"></span></div></div><div class="s2-itag">13n</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="13o" data-group="secA"><div class="s2-main"><div class="s2-num">13o</div><div class="s2-desc"><span>Tax on non-effectively connected income for any part of the year you were a nonresident alien from Form 1040-NR</span><span class="dot-leader"></span></div></div><div class="s2-itag">13o</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" style="min-height:40px;" data-line="13z" data-group="secA"><div class="s2-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s2-num">13z</div><span>Any other taxes. List type and amount:</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s2-itag">13z</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row" data-line="14" data-group="secA"><div class="s2-main"><div class="s2-num">14</div><div class="s2-desc"><span>Total additional income taxes. Add lines 13a through 13z</span><span class="dot-leader"></span></div></div><div class="s2-tag">14</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row s2-row-last" data-line="15" data-group="secA"><div class="s2-main"><div class="s2-num">15</div><div class="s2-desc"><span>Add lines 4 through 11 and line 14</span><span class="dot-leader"></span></div></div><div class="s2-tag">15</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s2-sec-bar">Section B—Additional Employment and Other Taxes</div>
+
+      <div class="s2-row has-inner" data-line="16" data-group="secB"><div class="s2-main"><div class="s2-num">16</div><div class="s2-desc"><span>Additional social security and Medicare taxes:</span></div></div><div class="s2-itag empty-tag"></div><div class="s2-iamt blank-amt"></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="16a" data-group="secB"><div class="s2-main"><div class="s2-num">16a</div><div class="s2-desc"><span>Social security and Medicare tax on unreported tip income. Attach Form 4137</span><span class="dot-leader"></span></div></div><div class="s2-itag">16a</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="16b" data-group="secB"><div class="s2-main"><div class="s2-num">16b</div><div class="s2-desc"><span>Uncollected social security and Medicare tax on wages. Attach Form 8919</span><span class="dot-leader"></span></div></div><div class="s2-itag">16b</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row" data-line="16c" data-group="secB"><div class="s2-main"><div class="s2-num">16c</div><div class="s2-desc"><span>Total additional social security and Medicare tax. Add lines 16a and 16b</span><span class="dot-leader"></span></div></div><div class="s2-tag">16c</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row has-inner" data-line="17" data-group="secB"><div class="s2-main"><div class="s2-num">17</div><div class="s2-desc"><span>Other employment taxes:</span></div></div><div class="s2-itag empty-tag"></div><div class="s2-iamt blank-amt"></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="17a" data-group="secB"><div class="s2-main"><div class="s2-num">17a</div><div class="s2-desc"><span>Household employment taxes. Attach Schedule H</span><span class="dot-leader"></span></div></div><div class="s2-itag">17a</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="17b" data-group="secB"><div class="s2-main"><div class="s2-num">17b</div><div class="s2-desc"><span>Additional Medicare tax on Medicare wages and RRTA compensation. Attach Form 8959</span><span class="dot-leader"></span></div></div><div class="s2-itag">17b</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="17c" data-group="secB"><div class="s2-main"><div class="s2-num">17c</div><div class="s2-desc"><span>Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from Form W-2, box 12</span><span class="dot-leader"></span></div></div><div class="s2-itag">17c</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row" data-line="17d" data-group="secB"><div class="s2-main"><div class="s2-num">17d</div><div class="s2-desc"><span>Total other employment taxes. Add lines 17a through 17c</span><span class="dot-leader"></span></div></div><div class="s2-tag">17d</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row s2-row-tall" data-line="18" data-group="secB"><div class="s2-main"><div class="s2-num">18</div><div class="s2-desc"><span>Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form 5329</span><span class="dot-leader"></span></div></div><div class="s2-tag">18</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row has-inner s2-row-tall" data-line="19a" data-group="secB"><div class="s2-main"><div class="s2-num">19a</div><div class="s2-desc"><span>Any interest from Form 8621, line 16f, relating to distributions from, and dispositions of, stock of a section 1291 fund</span><span class="dot-leader"></span></div></div><div class="s2-itag">19a</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row has-inner" data-line="19b" data-group="secB"><div class="s2-main"><div class="s2-num">19b</div><div class="s2-desc"><span>Any interest from Form 8621, line 24</span><span class="dot-leader"></span></div></div><div class="s2-itag">19b</div><div class="s2-iamt"><input type="text" inputmode="decimal" /></div><div class="s2-tag empty-tag"></div><div class="s2-amt gray-amt"></div></div>
+      <div class="s2-row" data-line="19c" data-group="secB"><div class="s2-main"><div class="s2-num">19c</div><div class="s2-desc"><span>Add lines 19a and 19b</span><span class="dot-leader"></span></div></div><div class="s2-tag">19c</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s2-row s2-row-last" data-line="20" data-group="secB"><div class="s2-main"><div class="s2-num">20</div><div class="s2-desc"><span>Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c</span><span class="dot-leader"></span></div></div><div class="s2-tag">20</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s2-sec-bar">Section C—Total Additional Taxes</div>
+      <div class="s2-row s2-row-tall s2-row-last" data-line="21" data-group="tot"><div class="s2-main"><div class="s2-num">21</div><div class="s2-desc"><span>Add lines 15 and 20. These are your <strong>total additional taxes.</strong> Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b</span><span class="dot-leader"></span></div></div><div class="s2-tag">21</div><div class="s2-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div style="text-align:right;font-size:8px;margin-top:4px;font-weight:700;">Schedule 2 (Form 1040) 2026</div>
+    </article>
+  </main>
+
+  <div id="tax-tooltip" class="tax-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-header"><div id="tt-line" class="tt-line"></div><span id="tt-badge" class="tt-badge"></span></div>
+    <p id="tt-desc" class="tt-desc"></p>
+    <div class="tt-meta"><div id="tt-flow"></div></div>
+    <div id="tt-tip" class="tt-tip"></div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+  const GROUPS = {
+    p1: { label: "Part I: Tax", color: "#b91c1c", summary: "Lines 1a–2 compute AMT and additions to tax (excess APTC repayment, clean vehicle recapture) → Line 3 → Form 1040 Line 17." },
+    secA: { label: "Part II Sec A", color: "#1d6fb8", summary: "Lines 4–15 cover SE tax (Schedule SE), early IRA/HSA penalties, NIIT, and other additional income taxes." },
+    secB: { label: "Part II Sec B", color: "#0f766e", summary: "Lines 16–20 cover unreported tip taxes, household employment taxes (Sch. H), Additional Medicare Tax, and excess IRA contributions." },
+    tot: { label: "Schedule 2 Totals", color: "#4338ca", summary: "Line 3 → Form 1040 Line 17 (before nonrefundable credits). Line 21 → Form 1040 Line 23 (after nonrefundable credits)." }
+  };
+
+  const LINE_PILLS = {
+    "1a": [{ text: "Form 8962", kind: "form" }],
+    "1b": [{ text: "Form 8936", kind: "form" }],
+    "1c": [{ text: "Form 8936", kind: "form" }],
+    "1d": [{ text: "Form 4255", kind: "form" }],
+    "1z": [{ text: "Σ 1a–1y", kind: "calc" }],
+    "2": [{ text: "Form 6251", kind: "form" }],
+    "3": [{ text: "→ 1040 L17", kind: "to1040" }],
+    "4": [{ text: "Sch. SE", kind: "sch" }],
+    "5": [{ text: "Form 5329", kind: "form" }],
+    "6": [{ text: "Form 8960", kind: "form" }],
+    "9": [{ text: "Form 8611", kind: "form" }],
+    "11": [{ text: "Form 8959", kind: "form" }],
+    "15": [{ text: "Σ 4–11, 14", kind: "calc" }],
+    "16a": [{ text: "Form 4137", kind: "form" }],
+    "16b": [{ text: "Form 8919", kind: "form" }],
+    "17a": [{ text: "Sch. H", kind: "sch" }],
+    "17b": [{ text: "Form 8959", kind: "form" }],
+    "18": [{ text: "Form 5329", kind: "form" }],
+    "20": [{ text: "Σ 16c–19c", kind: "calc" }],
+    "21": [{ text: "→ 1040 L23", kind: "to1040" }]
+  };
+
+  const LINE_INFO = {
+    "1a": { title: "Line 1a — Excess Advance Premium Tax Credit Repayment", group: "p1", desc: "Repayment of excess Marketplace health insurance subsidy calculated on Form 8962.", flow: "Adds into Line 1z → Line 3 → Form 1040 Line 17.", tip: "Attach Form 8962 whenever Form 1095-A was issued." },
+    "2": { title: "Line 2 — Alternative Minimum Tax (AMT)", group: "p1", desc: "AMT calculated on Form 6251 for certain higher-income taxpayers.", flow: "Adds with Line 1z → Line 3 → Form 1040 Line 17.", tip: "Flows BEFORE nonrefundable credits." },
+    "3": { title: "Line 3 — Total Part I Tax", group: "tot", desc: "Combines Line 1z and Line 2.", flow: "Enter here AND on Form 1040, Line 17.", tip: "Key bridge line to Form 1040 Page 2." },
+    "4": { title: "Line 4 — Self-Employment Tax", group: "secA", desc: "Social Security and Medicare tax for self-employed individuals (Schedule SE).", flow: "Adds into Line 15 → Line 21 → Form 1040 Line 23.", tip: "Half of SE tax is deducted on Schedule 1, Line 15." },
+    "5": { title: "Line 5 — Additional Tax on IRAs / Retirement Accounts", group: "secA", desc: "Typically the 10% early withdrawal penalty from Form 5329.", flow: "Adds into Line 15 → Line 21 → Form 1040 Line 23.", tip: "Check the box if Form 5329 isn't required (code 1 on 1099-R with no exception)." },
+    "6": { title: "Line 6 — Net Investment Income Tax (NIIT)", group: "secA", desc: "3.8% surtax on net investment income (Form 8960).", flow: "Adds into Line 15 → Line 21 → Form 1040 Line 23.", tip: "Applies above certain MAGI thresholds." },
+    "11": { title: "Line 11 — Additional Medicare Tax on SE Income", group: "secA", desc: "0.9% Additional Medicare Tax on self-employment income (Form 8959).", flow: "Adds into Line 15 → Line 21 → Form 1040 Line 23.", tip: "Wage-based Additional Medicare Tax is on Line 17b." },
+    "15": { title: "Line 15 — Total Section A Taxes", group: "secA", desc: "Sum of Lines 4 through 11 and Line 14.", flow: "Combines with Line 20 → Line 21.", tip: "Part of Total Additional Taxes." },
+    "17a": { title: "Line 17a — Household Employment Taxes", group: "secB", desc: "Nanny tax calculated on Schedule H.", flow: "Adds into Line 17d → Line 20 → Line 21.", tip: "Attach Schedule H." },
+    "18": { title: "Line 18 — Excess Contributions / Accumulations Tax", group: "secB", desc: "Excise tax on excess IRA/HSA/etc. contributions or missed RMDs (Form 5329).", flow: "Adds into Line 20 → Line 21.", tip: "Attach Form 5329." },
+    "21": { title: "Line 21 — Total Additional Taxes", group: "tot", desc: "Combines Line 15 and Line 20.", flow: "Enter here AND on Form 1040, Line 23.", tip: "Added AFTER nonrefundable credits on Form 1040." }
+  };
+
+  // --------------------------------------------------------------------------
+  // Black-Printed Schedule 2 Adjustment Reason Codes (RC), IRN & TCD
+  // Source: Printed Schedule 2 RC sheet (tempFiles/IMG_1190 & IMG_1191)
+  // Mapped by matching line description to Schedule 2 (2026).
+  // Clicking any numeric badge copies ONLY the number to the clipboard.
+  // --------------------------------------------------------------------------
+  const LINE_RC_CODES = {
+    "1a": [{ label: "APTC Repay", code: "152" }],
+    "1b": [{ label: "CVC", code: "233" }],
+    "1c": [{ label: "CVC", code: "233" }],
+    "2": [{ label: "Alt Min Tax", code: "045" }],
+    "3": [{ label: "Total to F1040 Ln 17", code: "" }],
+    "4": [
+      { label: "P-IRN", code: "878" },
+      { label: "P-IRN", code: "895" },
+      { label: "S-IRN", code: "879" },
+      { label: "S-IRN", code: "896" },
+      { label: "SE Tax", code: "044" }
+    ],
+    "5": [{ label: "TCD", code: "162" }],
+    "6": [
+      { label: "IRN", code: "861" },
+      { label: "IRN", code: "862" },
+      { label: "RC", code: "137" }
+    ],
+    "7": [{ label: "RC", code: "049" }],
+    "8": [{ label: "RC", code: "049" }],
+    "9": [{ label: "RC", code: "049" }],
+    "11": [{ label: "RC", code: "136" }],
+    "14": [{ label: "RC", code: "049" }],
+    "16a": [
+      { label: "RC", code: "047" },
+      { label: "P-IRN", code: "891" },
+      { label: "P-IRN", code: "898" },
+      { label: "S-IRN", code: "892" },
+      { label: "S-IRN", code: "899" }
+    ],
+    "16b": [
+      { label: "RC", code: "024" },
+      { label: "P-IRN", code: "873" },
+      { label: "P-IRN", code: "893" },
+      { label: "S-IRN", code: "874" },
+      { label: "S-IRN", code: "894" }
+    ],
+    "17a": [{ label: "Sch H", code: "050" }],
+    "17c": [{ label: "UT", code: "047" }],
+    "21": [{ label: "To F1040 Ln 23", code: "" }]
+  };
+
+  let toastTimer = null;
+  function showCopyToast(num) {
+    let toast = document.getElementById("copy-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "copy-toast";
+      toast.className = "copy-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = `Copied number: ${num}`;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1650);
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function copyNumberOnly(num, btn) {
+    if (!num) return;
+    const onCopied = () => {
+      if (btn) {
+        btn.classList.add("rc-copied");
+        setTimeout(() => btn.classList.remove("rc-copied"), 900);
+      }
+      showCopyToast(num);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(onCopied).catch(() => fallbackCopy(num, onCopied));
+    } else {
+      fallbackCopy(num, onCopied);
+    }
+  }
+
+  document.querySelectorAll(".s2-row[data-line]").forEach((row) => {
+    const items = LINE_RC_CODES[row.dataset.line];
+    if (!items || !items.length) return;
+    const desc = row.querySelector(".s2-desc");
+    if (!desc) return;
+    const strip = document.createElement("span");
+    strip.className = "rc-strip";
+    strip.style.flexWrap = "wrap";
+    items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rc-btn";
+      if (item.code) {
+        btn.title = `Click to copy number only: ${item.code}`;
+        btn.innerHTML = `<span style="font-family:-apple-system,sans-serif;font-size:6px;opacity:0.86;">${item.label}</span> <span>${item.code}</span>`;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          copyNumberOnly(item.code, btn);
+        });
+      } else {
+        btn.disabled = true;
+        btn.style.cursor = "default";
+        btn.style.opacity = "0.9";
+        btn.textContent = item.label;
+      }
+      strip.appendChild(btn);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(strip, dot.nextSibling);
+    else desc.appendChild(strip);
+  });
+
+  document.querySelectorAll(".s2-row[data-line]").forEach((row) => {
+    const pills = LINE_PILLS[row.dataset.line];
+    if (!pills) return;
+    const desc = row.querySelector(".s2-desc");
+    if (!desc) return;
+    const wrap = document.createElement("span");
+    wrap.className = "line-pills";
+    pills.forEach((p) => {
+      const el = document.createElement("span");
+      el.className = "src-pill";
+      el.dataset.kind = p.kind;
+      el.textContent = p.text;
+      wrap.appendChild(el);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(wrap, dot);
+    else desc.appendChild(wrap);
+  });
+
+  const fabBtn = document.getElementById("fab-menu-btn");
+  const drawer = document.getElementById("guide-drawer");
+  const closeBtn = document.getElementById("drawer-close-btn");
+  function setOpen(open) { drawer.classList.toggle("is-open", open); fabBtn.setAttribute("aria-expanded", String(open)); drawer.setAttribute("aria-hidden", String(!open)); }
+  fabBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains("is-open")); });
+  closeBtn.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("click", (e) => e.stopPropagation());
+  drawer.querySelectorAll("a.drawer-btn").forEach((a) => a.addEventListener("click", () => { if ((a.getAttribute("href") || "").startsWith("#")) setOpen(false); }));
+  document.addEventListener("click", () => { if (drawer.classList.contains("is-open")) setOpen(false); });
+
+  document.getElementById("toggle-color-guide").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("color-guide-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Color Guide: On" : "Color Guide: Off";
+  });
+  document.getElementById("toggle-pills").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("pills-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Source Pills: On" : "Source Pills: Off";
+  });
+  document.getElementById("toggle-tooltips").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("tooltips-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Tooltips: On" : "Tooltips: Off";
+    if (!on) tt.classList.remove("visible");
+  });
+  document.getElementById("toggle-shading").addEventListener("click", (e) => {
+    const off = document.body.classList.toggle("no-field-tint");
+    e.currentTarget.setAttribute("aria-pressed", String(!off)); e.currentTarget.textContent = off ? "Field Tint: Off" : "Field Tint: On";
+  });
+  document.getElementById("toggle-rc").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("rc-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "RC / IRM: On" : "RC / IRM: Off";
+  });
+  document.getElementById("clear-form").addEventListener("click", () => {
+    document.querySelectorAll("input").forEach((el) => { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+  });
+  document.getElementById("print-form").addEventListener("click", () => window.print());
+
+  const chips = Array.from(document.querySelectorAll(".guide-chip"));
+  const summary = document.getElementById("guide-summary");
+  let activeGroup = null;
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const k = c.dataset.group;
+    activeGroup = (k === "all" || activeGroup === k) ? null : k;
+    document.body.classList.toggle("has-group-filter", Boolean(activeGroup));
+    document.querySelectorAll(".s2-row[data-group]").forEach((r) => r.classList.toggle("is-group-match", r.dataset.group === activeGroup));
+    chips.forEach((ch) => ch.classList.toggle("active", ch.dataset.group === activeGroup));
+    summary.innerHTML = activeGroup && GROUPS[activeGroup]
+      ? `<strong>${GROUPS[activeGroup].label}:</strong> ${GROUPS[activeGroup].summary}`
+      : `<strong>Schedule 2 Flow:</strong> Part I Total (Line 3) → Form 1040 Line 17 · Part II Total (Line 21) → Form 1040 Line 23.`;
+  }));
+
+  const tt = document.getElementById("tax-tooltip");
+  const ttLine = document.getElementById("tt-line"), ttBadge = document.getElementById("tt-badge"),
+        ttDesc = document.getElementById("tt-desc"), ttFlow = document.getElementById("tt-flow"), ttTip = document.getElementById("tt-tip");
+  function posTT(x, y) {
+    const pad = 14, tw = tt.offsetWidth || 325, th = tt.offsetHeight || 140;
+    let l = x + 16, t = y + 14;
+    if (l + tw + pad > window.innerWidth) l = x - tw - 16;
+    if (l < pad) l = pad;
+    if (t + th + pad > window.innerHeight) t = Math.max(pad, y - th - 14);
+    tt.style.left = l + "px"; tt.style.top = t + "px";
+  }
+  document.addEventListener("mouseover", (e) => {
+    if (!document.body.classList.contains("tooltips-on")) return;
+    const row = e.target.closest && e.target.closest(".s2-row[data-line]");
+    const info = row && LINE_INFO[row.dataset.line];
+    if (!info) return tt.classList.remove("visible");
+    const grp = GROUPS[info.group] || { label: "Schedule 2", color: "#b91c1c" };
+    ttLine.textContent = info.title; ttBadge.textContent = grp.label; ttBadge.style.background = grp.color;
+    tt.style.borderTopColor = grp.color; ttDesc.textContent = info.desc;
+    ttFlow.innerHTML = `<strong>How it connects:</strong> ${info.flow}`; ttTip.innerHTML = `<strong>CSR Tip:</strong> ${info.tip}`;
+    tt.classList.add("visible"); posTT(e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", (e) => { if (tt.classList.contains("visible")) posTT(e.clientX, e.clientY); });
+  document.addEventListener("mouseleave", () => tt.classList.remove("visible"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setOpen(false); });
+})();
+  </script>
+</body>
+</html>

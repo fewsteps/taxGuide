@@ -1,0 +1,787 @@
+/* ==========================================================================
+   Phase 2 — Color-Coded Learning Guide, Source Capsules, Floating Menu
+   & Interactive Tooltips
+   ========================================================================== */
+
+:root {
+  --c-income: #1d6fb8;
+  --c-income-bg: rgba(29, 111, 184, 0.11);
+
+  --c-adjustments: #0f766e;
+  --c-adjustments-bg: rgba(15, 118, 110, 0.12);
+
+  --c-agi: #4338ca;
+  --c-agi-bg: rgba(67, 56, 202, 0.14);
+
+  --c-deductions: #b45309;
+  --c-deductions-bg: rgba(180, 83, 9, 0.115);
+
+  --c-taxable-income: #7e22ce;
+  --c-taxable-income-bg: rgba(126, 34, 206, 0.13);
+
+  --c-tax: #b91c1c;
+  --c-tax-bg: rgba(185, 28, 28, 0.105);
+
+  --c-nonrefundable-credits: #047857;
+  --c-nonrefundable-credits-bg: rgba(4, 120, 87, 0.125);
+
+  --c-payments: #334155;
+  --c-payments-bg: rgba(51, 65, 85, 0.105);
+
+  --c-refundable-credits: #15803d;
+  --c-refundable-credits-bg: rgba(21, 128, 61, 0.135);
+
+  --c-refund: #0369a1;
+  --c-refund-bg: rgba(3, 105, 161, 0.125);
+
+  --c-amount-owed: #c2410c;
+  --c-amount-owed-bg: rgba(194, 65, 12, 0.125);
+}
+
+/* Give the form the entire viewport cleanly */
+.desk {
+  padding-top: 22px;
+}
+
+.form-page {
+  scroll-margin-top: 20px;
+}
+
+/* ==========================================================================
+   Floating Menu Button (hidden in print)
+   ========================================================================== */
+.fab-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 320;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #142132;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.fab-btn:hover {
+  background: #1e324a;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.34), 0 2px 8px rgba(15, 23, 42, 0.2);
+}
+
+.fab-btn[aria-expanded="true"] {
+  background: #2f7bb8;
+  border-color: #60a5fa;
+}
+
+.fab-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.fab-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+}
+
+body.has-group-filter .fab-dot,
+body.has-sched-filter .fab-dot {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Floating Collapsible Menu Drawer (closed by default)
+   ========================================================================== */
+.guide-drawer {
+  position: fixed;
+  top: 62px;
+  right: 16px;
+  z-index: 310;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24), 0 4px 12px rgba(15, 23, 42, 0.12);
+  padding: 12px 14px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+  display: none;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.guide-drawer.is-open {
+  display: flex;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.drawer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.drawer-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #2f7bb8;
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+.drawer-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.drawer-close {
+  border: none;
+  background: #f1f5f9;
+  color: #334155;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawer-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.drawer-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
+}
+
+.drawer-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.drawer-btn[aria-pressed="true"] {
+  background: #142132;
+  border-color: #142132;
+  color: #ffffff;
+}
+
+.drawer-btn-primary {
+  background: #2f7bb8;
+  border-color: #2f7bb8;
+  color: #ffffff;
+}
+
+.drawer-btn-primary:hover {
+  background: #256aa0;
+  border-color: #256aa0;
+}
+
+.guide-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.guide-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 10.6px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.guide-chip:hover {
+  border-color: var(--chip-color, #475569);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.guide-chip.active {
+  color: #ffffff;
+  background: var(--chip-color, #334155);
+  border-color: var(--chip-color, #334155);
+}
+
+.guide-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chip-color, #64748b);
+  flex-shrink: 0;
+}
+
+.guide-chip.active .guide-swatch {
+  background: #ffffff;
+}
+
+/* Schedule Quick-Filter Capsules */
+.sched-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sched-bar-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 8px;
+  font-size: 10.4px;
+  font-weight: 700;
+  font-family: inherit;
+  border-radius: 999px;
+  border: 1px solid var(--sp-border, #cbd5e1);
+  background: var(--sp-bg, #ffffff);
+  color: var(--sp-fg, #1e293b);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.sched-bar-pill:hover {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+}
+
+.sched-bar-pill.active {
+  background: var(--sp-fg, #0f172a);
+  border-color: var(--sp-fg, #0f172a);
+  color: #ffffff;
+}
+
+.guide-summary {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  border-left: 3px solid #2f7bb8;
+  font-size: 11.2px;
+  color: #334155;
+  line-height: 1.38;
+}
+
+.guide-summary strong {
+  color: #0f172a;
+}
+
+.guide-summary .gs-path {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Tiny bottom floating pill ONLY when a filter is active */
+.active-filter-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 305;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+}
+
+body.has-group-filter .active-filter-banner,
+body.has-sched-filter .active-filter-banner {
+  display: inline-flex;
+}
+
+.active-filter-clear {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.active-filter-clear:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Color-Coded Form Row Overlays (only active when body.color-guide-on) */
+body.color-guide-on .line-row[data-group] {
+  position: relative;
+  transition: background-color 0.12s ease, opacity 0.14s ease, box-shadow 0.12s ease;
+}
+
+body.color-guide-on .line-row[data-group="income"] {
+  background: var(--c-income-bg);
+  box-shadow: inset 4px 0 0 var(--c-income);
+}
+body.color-guide-on .line-row[data-group="adjustments"] {
+  background: var(--c-adjustments-bg);
+  box-shadow: inset 4px 0 0 var(--c-adjustments);
+}
+body.color-guide-on .line-row[data-group="agi"] {
+  background: var(--c-agi-bg);
+  box-shadow: inset 4px 0 0 var(--c-agi);
+}
+body.color-guide-on .line-row[data-group="deductions"] {
+  background: var(--c-deductions-bg);
+  box-shadow: inset 4px 0 0 var(--c-deductions);
+}
+body.color-guide-on .line-row[data-group="taxable-income"] {
+  background: var(--c-taxable-income-bg);
+  box-shadow: inset 4px 0 0 var(--c-taxable-income);
+}
+body.color-guide-on .line-row[data-group="tax"] {
+  background: var(--c-tax-bg);
+  box-shadow: inset 4px 0 0 var(--c-tax);
+}
+body.color-guide-on .line-row[data-group="nonrefundable-credits"] {
+  background: var(--c-nonrefundable-credits-bg);
+  box-shadow: inset 4px 0 0 var(--c-nonrefundable-credits);
+}
+body.color-guide-on .line-row[data-group="payments"] {
+  background: var(--c-payments-bg);
+  box-shadow: inset 4px 0 0 var(--c-payments);
+}
+body.color-guide-on .line-row[data-group="refundable-credits"] {
+  background: var(--c-refundable-credits-bg);
+  box-shadow: inset 4px 0 0 var(--c-refundable-credits);
+}
+body.color-guide-on .line-row[data-group="refund"] {
+  background: var(--c-refund-bg);
+  box-shadow: inset 4px 0 0 var(--c-refund);
+}
+body.color-guide-on .line-row[data-group="amount-owed"] {
+  background: var(--c-amount-owed-bg);
+  box-shadow: inset 4px 0 0 var(--c-amount-owed);
+}
+
+/* Dim non-matching rows when a legend group OR schedule pill is actively selected */
+body.has-group-filter .line-row[data-group]:not(.is-group-match),
+body.has-sched-filter .line-row[data-line]:not(.is-sched-match) {
+  opacity: 0.24;
+}
+
+body.has-group-filter .line-row[data-group].is-group-match,
+body.has-sched-filter .line-row[data-line].is-sched-match {
+  opacity: 1;
+}
+
+body.has-sched-filter .line-row[data-line].is-sched-match {
+  outline: 1.5px solid #0f172a;
+  outline-offset: -1px;
+  z-index: 5;
+  box-shadow: inset 4px 0 0 #0f172a, 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+/* ==========================================================================
+   Inline Form Source Capsules / Pills
+   ========================================================================== */
+.line-pills {
+  display: none;
+  align-items: center;
+  gap: 2.5px;
+  margin-left: 4px;
+  margin-right: 2px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+body.pills-on .line-pills {
+  display: inline-flex;
+}
+
+.src-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5px 5px;
+  height: 11.5px;
+  border-radius: 999px;
+  font-size: 6.7px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  border: 0.75px solid var(--p-border, #94a3b8);
+  background: var(--p-bg, #f1f5f9);
+  color: var(--p-fg, #1e293b);
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.src-pill:hover {
+  transform: scale(1.06);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+}
+
+.src-pill[data-kind="doc"] { --p-bg: #e0f2fe; --p-border: #7dd3fc; --p-fg: #0c4a6e; }
+.src-pill[data-kind="sch-letter"] { --p-bg: #fef3c7; --p-border: #fcd34d; --p-fg: #78350f; }
+.src-pill[data-kind="sch-num"] { --p-bg: #e0e7ff; --p-border: #a5b4fc; --p-fg: #312e81; }
+.src-pill[data-kind="credit"] { --p-bg: #dcfce7; --p-border: #86efac; --p-fg: #14532d; }
+.src-pill[data-kind="form"] { --p-bg: #f3e8ff; --p-border: #d8b4fe; --p-fg: #581c87; }
+.src-pill[data-kind="tax"] { --p-bg: #fee2e2; --p-border: #fca5a5; --p-fg: #7f1d1d; }
+.src-pill[data-kind="calc"] { --p-bg: #e2e8f0; --p-border: #94a3b8; --p-fg: #0f172a; }
+
+/* Hover tooltip discovery */
+body.tooltips-on [data-line]:hover,
+body.tooltips-on [data-section]:not([data-section="income"]):not([data-section="tax-and-credits"]):not([data-section="payments-and-refundable-credits"]):not([data-section="refund"]):not([data-section="amount-you-owe"]):hover {
+  cursor: help;
+}
+
+body.tooltips-on .line-row[data-line]:hover {
+  outline: 1.5px solid rgba(15, 23, 42, 0.5);
+  outline-offset: -1px;
+  z-index: 6;
+}
+
+body.tooltips-on .p1-filing-status:hover,
+body.tooltips-on .p1-other-info:hover,
+body.tooltips-on .p1-dependents:hover,
+body.tooltips-on .p1-identity:hover,
+body.tooltips-on .p2-tpd:hover,
+body.tooltips-on .p2-sign:hover,
+body.tooltips-on .p2-preparer:hover {
+  outline: 1.5px dashed rgba(29, 111, 184, 0.55);
+  outline-offset: -1px;
+}
+
+/* Floating Tooltip Card */
+.tax-tooltip {
+  position: fixed;
+  z-index: 500;
+  width: 330px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #1d6fb8;
+  border-radius: 9px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.24), 0 2px 8px rgba(15, 23, 42, 0.1);
+  padding: 11px 13px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.42;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.11s ease, transform 0.11s ease;
+}
+
+.tax-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tt-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.tt-line {
+  font-weight: 800;
+  font-size: 12.6px;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.tt-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: #334155;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tt-desc {
+  margin: 0 0 6px;
+  color: #1e293b;
+}
+
+.tt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0 0 6px;
+}
+
+.tt-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+.tt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #334155;
+}
+
+.tt-meta strong {
+  color: #0f172a;
+}
+
+.tt-tip {
+  margin-top: 6px;
+  padding: 5.5px 8px;
+  background: #f1f5f9;
+  border-left: 3px solid #64748b;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #334155;
+}
+
+/* ==========================================================================
+   Phase 3 — Adjustment Reason Codes (RC), IRN, CRN & TC Badges
+   Deep blue background + very light green text, click copies number ONLY
+   ========================================================================== */
+.rc-strip {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: 5px;
+  margin-right: 3px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+body.rc-on .rc-strip {
+  display: inline-flex;
+}
+
+.rc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 1px 4.5px;
+  height: 12.5px;
+  border-radius: 4px;
+  border: 0.75px solid #1e4b85;
+  background: #0f2d59;
+  color: #d1fae5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 6.7px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 45, 89, 0.22);
+  transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rc-btn:hover {
+  background: #173f78;
+  transform: translateY(-0.5px);
+  box-shadow: 0 2px 5px rgba(15, 45, 89, 0.34);
+}
+
+.rc-btn:active {
+  transform: scale(0.95);
+}
+
+.rc-btn.rc-copied {
+  background: #14532d !important;
+  border-color: #4ade80 !important;
+  color: #ecfdf5 !important;
+}
+
+.rc-btn .rc-lbl {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 6.1px;
+  font-weight: 600;
+  opacity: 0.85;
+  letter-spacing: 0;
+}
+
+.rc-btn[data-rc-type="IRN"] {
+  background: #123654;
+  border-color: #26608f;
+  color: #bbf7d0;
+}
+
+.rc-btn[data-rc-type="CRN"] {
+  background: #0b3c49;
+  border-color: #1f6b7d;
+  color: #dcfce7;
+}
+
+.rc-btn[data-rc-type="TC"] {
+  background: #1e2d5c;
+  border-color: #3a5299;
+  color: #d9f99d;
+}
+
+.rc-btn[data-rc-type="NOTE"] {
+  background: #102a43;
+  border-color: #334e68;
+  color: #d1fae5;
+  cursor: default;
+}
+
+/* Filing Status inline RC chips */
+.fs-rc {
+  margin-left: 4px;
+}
+
+/* Floating copy confirmation toast */
+.copy-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #0f2d59;
+  color: #d1fae5;
+  border: 1px solid #34d399;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keep print output 100% clean and faithful to official IRS Form 1040 */
+@media print {
+  .fab-btn,
+  .guide-drawer,
+  .active-filter-banner,
+  .tax-tooltip,
+  .line-pills,
+  .rc-strip,
+  .copy-toast {
+    display: none !important;
+  }
+
+  body.color-guide-on .line-row[data-group] {
+    background: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    outline: none !important;
+  }
+
+  .desk {
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .form-page {
+    padding: 20px 42px 16px !important;
+    box-shadow: none !important;
+    width: 8.5in !important;
+    height: 11in !important;
+    max-height: 11in !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+}

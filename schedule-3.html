@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule 3 (Form 1040) 2026 — Interactive Learning Replica</title>
+  <style>
+:root {
+  --page-w: 816px;
+  --page-h: 1056px;
+  --pad-x: 42px;
+  --pad-top: 22px;
+  --pad-bottom: 18px;
+  --ink: #000000;
+  --field-tint: #ebf4fa;
+  --field-tint-focus: #dceef8;
+  --blocked-gray: #c5c9cc;
+  --rule-thin: 0.75px solid #000000;
+  --rule-med: 1px solid #000000;
+  --rule-heavy: 1.8px solid #000000;
+  --inner-tag-w: 28px;
+  --inner-amt-w: 94px;
+  --tag-w: 28px;
+  --amt-w: 94px;
+  --c-p1: #047857;
+  --c-p1-bg: rgba(4, 120, 87, 0.085);
+  --c-p2: #15803d;
+  --c-p2-bg: rgba(21, 128, 61, 0.095);
+  --c-tot: #4338ca;
+  --c-tot-bg: rgba(67, 56, 202, 0.115);
+}
+body.no-field-tint { --field-tint: #ffffff; --field-tint-focus: #f4f9fd; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #e5e8ec; color: var(--ink); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.desk { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 22px 16px 48px; }
+.form-page {
+  width: var(--page-w); min-height: var(--page-h); padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: #ffffff; box-shadow: 0 4px 24px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.08);
+  display: flex; flex-direction: column; position: relative; font-size: 8.5px; line-height: 1.18;
+}
+.bold { font-weight: 700; }
+.flex-1 { flex: 1 1 auto; min-width: 0; }
+.ml-4 { margin-left: 4px; }
+input[type="text"] { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color: #0a2540; background: var(--field-tint); border: none; outline: none; font-size: 9.4px; padding: 0 3px; }
+input[type="text"]:focus { background: var(--field-tint-focus); box-shadow: inset 0 0 0 1px #5fa4d6; }
+.inline-input { height: 13px; padding: 0 3px; vertical-align: middle; }
+.cell-input { width: 100%; height: 16px; font-size: 10px; padding: 1px 4px; }
+.field-caption { font-size: 7.5px; line-height: 1.1; padding: 2px 3px 1px; }
+.dot-leader { flex: 1 1 auto; min-width: 8px; height: 1px; margin: 0 4px 2.5px; align-self: flex-end; border-bottom: 1.1px dotted #000; }
+
+.s3-header { display: grid; grid-template-columns: 118px 1fr 104px; align-items: stretch; border-bottom: var(--rule-heavy); padding-bottom: 3px; }
+.s3-id { border-right: var(--rule-med); padding-right: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+.s3-id-top { font-size: 11.5px; font-weight: 800; line-height: 1.05; }
+.s3-id-sub { font-size: 7px; line-height: 1.15; margin-top: 4px; }
+.s3-title-block { text-align: center; display: flex; flex-direction: column; justify-content: center; padding: 0 8px; }
+.s3-main-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
+.s3-attach { font-size: 7.9px; font-weight: 700; margin-top: 3px; line-height: 1.24; }
+.s3-right { border-left: var(--rule-med); padding-left: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.s3-omb { font-size: 7.4px; }
+.s3-year { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.s3-year-out { color: #fff; -webkit-text-stroke: 1.1px #000; }
+.s3-seq { font-size: 7px; line-height: 1.1; text-align: center; }
+.s3-seq strong { font-size: 10.5px; }
+
+.s3-id-row { display: grid; grid-template-columns: 1fr 164px; border-bottom: var(--rule-med); min-height: 29px; }
+.s3-id-cell { display: flex; flex-direction: column; justify-content: space-between; border-right: var(--rule-thin); }
+.s3-id-cell:last-child { border-right: none; }
+
+.s3-part-bar { display: flex; align-items: center; gap: 8px; border-bottom: var(--rule-med); min-height: 19px; margin-top: 2px; }
+.s3-part-tag { background: #000000; color: #ffffff; font-weight: 800; font-size: 9.4px; padding: 2px 10px; white-space: nowrap; }
+.s3-part-title { font-weight: 800; font-size: 10.3px; }
+
+.s3-row { display: grid; grid-template-columns: 1fr var(--tag-w) var(--amt-w); min-height: 19px; border-bottom: 0.6px solid #cfd6dc; align-items: stretch; font-size: 8.6px; }
+.s3-row.has-inner { grid-template-columns: 1fr var(--inner-tag-w) var(--inner-amt-w) var(--tag-w) var(--amt-w); }
+.s3-row-tall { min-height: 26px; }
+.s3-row-last { border-bottom: var(--rule-med); }
+.s3-main { display: flex; align-items: center; padding: 1.5px 4px 1.5px 0; min-width: 0; }
+.s3-num { width: 28px; min-width: 28px; font-weight: 700; font-size: 8.5px; padding-right: 4px; text-align: right; flex-shrink: 0; }
+.s3-desc { flex: 1; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; line-height: 1.2; }
+
+.s3-tag, .s3-itag {
+  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 8px;
+  border-left: var(--rule-thin); border-right: var(--rule-thin); border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px; background: #ffffff;
+}
+.s3-tag.empty-tag, .s3-itag.empty-tag { border-bottom-color: transparent; border-left: none; border-right: none; }
+.s3-amt, .s3-iamt { display: flex; align-items: center; border-bottom: var(--rule-thin); margin-bottom: -0.6px; background: var(--field-tint); padding: 0 2px; }
+.s3-amt input, .s3-iamt input { width: 100%; height: 100%; text-align: right; font-size: 9.2px; background: transparent; }
+.s3-amt.gray-amt { background: var(--blocked-gray); border-left: var(--rule-thin); border-bottom: none; }
+.s3-amt.blank-amt, .s3-iamt.blank-amt { background: #fff; border-bottom-color: transparent; }
+
+.form-footer { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; font-size: 7.6px; }
+.footer-form-num { font-weight: 800; }
+
+body.color-guide-on .s3-row[data-group="p1"] { background: var(--c-p1-bg); box-shadow: inset 3.5px 0 0 var(--c-p1); }
+body.color-guide-on .s3-row[data-group="p2"] { background: var(--c-p2-bg); box-shadow: inset 3.5px 0 0 var(--c-p2); }
+body.color-guide-on .s3-row[data-group="tot"] { background: var(--c-tot-bg); box-shadow: inset 3.5px 0 0 var(--c-tot); }
+body.has-group-filter .s3-row[data-group]:not(.is-group-match) { opacity: 0.24; }
+body.has-group-filter .s3-row[data-group].is-group-match { opacity: 1; }
+
+.line-pills { display: none; align-items: center; gap: 2.5px; margin-left: 4px; flex-shrink: 0; }
+body.pills-on .line-pills { display: inline-flex; }
+.src-pill { display: inline-flex; align-items: center; padding: 0.5px 5px; height: 11.5px; border-radius: 999px; font-size: 6.5px; font-weight: 700; line-height: 1; white-space: nowrap; border: 0.75px solid #94a3b8; background: #f1f5f9; color: #1e293b; }
+.src-pill[data-kind="form"] { background: #f3e8ff; border-color: #d8b4fe; color: #581c87; }
+.src-pill[data-kind="sch"] { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.src-pill[data-kind="to1040"] { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.src-pill[data-kind="calc"] { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+
+.rc-strip { display: none; align-items: center; gap: 3px; margin-left: 4px; flex-shrink: 0; flex-wrap: wrap; }
+body.rc-on .rc-strip { display: inline-flex; }
+.rc-btn {
+  display: inline-flex; align-items: center; gap: 2.5px; padding: 1px 5px; height: 12.5px;
+  border-radius: 4px; border: 0.75px solid #1e4b85; background: #0f2d59; color: #d1fae5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.7px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.rc-btn[data-rc-type="IRM"] { background: #123654; border-color: #26608f; color: #bbf7d0; }
+.rc-btn[data-rc-type="TCD"] { background: #1e2d5c; border-color: #3a5299; color: #d9f99d; }
+.rc-btn.rc-copied { background: #14532d !important; border-color: #4ade80 !important; }
+
+body.tooltips-on .s3-row[data-line]:hover { outline: 1.5px solid rgba(15,23,42,0.5); outline-offset: -1px; cursor: help; }
+
+.fab-btn {
+  position: fixed; top: 16px; right: 16px; z-index: 320; display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: #142132; color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 8px 22px rgba(15,23,42,0.28); cursor: pointer;
+}
+.fab-btn[aria-expanded="true"] { background: #2f7bb8; }
+.fab-icon { width: 15px; height: 15px; }
+
+.guide-drawer {
+  position: fixed; top: 62px; right: 16px; z-index: 310; width: 350px; max-width: calc(100vw - 32px); max-height: calc(100vh - 80px);
+  overflow-y: auto; background: rgba(255,255,255,0.98); border: 1px solid #cbd5e1; border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15,23,42,0.24); padding: 12px 14px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; display: none; flex-direction: column; gap: 11px;
+}
+.guide-drawer.is-open { display: flex; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.drawer-title-wrap { display: flex; align-items: center; gap: 7px; }
+.drawer-badge { padding: 2px 6px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; background: #047857; color: #fff; border-radius: 4px; }
+.drawer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+.drawer-close { border: none; background: #f1f5f9; color: #334155; width: 24px; height: 24px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.drawer-section { display: flex; flex-direction: column; gap: 6px; }
+.drawer-label { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.drawer-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.drawer-btn-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.drawer-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 6px 4px;
+  font-size: 10.3px; font-weight: 600; font-family: inherit; color: #1e293b; background: #f8fafc;
+  border: 1px solid #cbd5e1; border-radius: 7px; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.drawer-btn:hover { background: #f1f5f9; }
+.drawer-btn[aria-pressed="true"] { background: #142132; border-color: #142132; color: #fff; }
+.drawer-btn-current { background: #0f2d59; border-color: #0f2d59; color: #d1fae5; pointer-events: none; }
+.drawer-btn-primary { background: #2f7bb8; border-color: #2f7bb8; color: #fff; }
+
+.guide-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; font-size: 10.5px; font-weight: 600; font-family: inherit; color: #1e293b; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer; }
+.guide-chip.active { background: var(--chip-color, #334155); border-color: var(--chip-color, #334155); color: #fff; }
+.guide-swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, #64748b); }
+.guide-chip.active .guide-swatch { background: #fff; }
+
+.guide-summary { padding: 8px 10px; border-radius: 8px; background: #f1f5f9; border-left: 3px solid #047857; font-size: 11px; color: #334155; line-height: 1.38; }
+.rc-ready-box { padding: 8px 10px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 10.8px; color: #1e3a8a; line-height: 1.36; }
+
+.tax-tooltip {
+  position: fixed; z-index: 500; width: 325px; max-width: calc(100vw - 24px);
+  background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-top: 4px solid #047857;
+  border-radius: 9px; box-shadow: 0 14px 32px rgba(15,23,42,0.24); padding: 11px 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 12px; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity 0.11s ease;
+}
+.tax-tooltip.visible { opacity: 1; }
+.tt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.tt-line { font-weight: 800; font-size: 12.4px; }
+.tt-badge { padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.tt-desc { margin: 0 0 6px; }
+.tt-meta { padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #334155; }
+.tt-tip { margin-top: 6px; padding: 5px 8px; background: #f1f5f9; border-left: 3px solid #64748b; border-radius: 4px; font-size: 11px; color: #334155; }
+
+.copy-toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 600; padding: 8px 14px; border-radius: 999px;
+  background: #0f2d59; color: #d1fae5; border: 1px solid #34d399; font-size: 12px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.28); opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
+}
+.copy-toast.show { opacity: 1; }
+
+@page { size: letter portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .fab-btn, .guide-drawer, .tax-tooltip, .line-pills, .rc-strip, .copy-toast { display: none !important; }
+  .desk { padding: 0 !important; gap: 0 !important; }
+  .form-page { padding: 20px 42px 16px !important; box-shadow: none !important; width: 8.5in !important; height: 11in !important; max-height: 11in !important; min-height: 0 !important; overflow: hidden !important; }
+  body.color-guide-on .s3-row[data-group] { background: transparent !important; box-shadow: none !important; opacity: 1 !important; }
+}
+  </style>
+</head>
+<body class="color-guide-on pills-on tooltips-on rc-on">
+  <button type="button" id="fab-menu-btn" class="fab-btn" aria-expanded="false" aria-controls="guide-drawer" title="Open Schedule 3 Learning Guide">
+    <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line>
+      <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>Guide</span>
+  </button>
+
+  <aside id="guide-drawer" class="guide-drawer" aria-label="Schedule 3 Guide Menu" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap"><span class="drawer-badge">Schedule 3</span><span class="drawer-title">Form 1040 Guide</span></div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close guide menu">&times;</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Switch Form</div>
+      <div class="drawer-btn-grid-5">
+        <a href="index.html" class="drawer-btn">1040</a>
+        <a href="schedule-1.html" class="drawer-btn">S1</a>
+        <a href="schedule-2.html" class="drawer-btn">S2</a>
+        <a href="schedule-3.html" class="drawer-btn drawer-btn-current" aria-current="page">S3</a>
+        <a href="form-1040x.html" class="drawer-btn">1040-X</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Display Toggles</div>
+      <div class="drawer-btn-grid">
+        <button type="button" id="toggle-color-guide" class="drawer-btn" aria-pressed="true">Color Guide: On</button>
+        <button type="button" id="toggle-pills" class="drawer-btn" aria-pressed="true">Source Pills: On</button>
+        <button type="button" id="toggle-tooltips" class="drawer-btn" aria-pressed="true">Tooltips: On</button>
+        <button type="button" id="toggle-shading" class="drawer-btn" aria-pressed="true">Field Tint: On</button>
+        <button type="button" id="toggle-rc" class="drawer-btn" aria-pressed="true" style="grid-column:span 2;">RC / IRM: On</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Sections</div>
+      <div class="guide-chips">
+        <button type="button" class="guide-chip" data-group="all" style="--chip-color:#0f172a">Show All</button>
+        <button type="button" class="guide-chip" data-group="p1" style="--chip-color:#047857"><span class="guide-swatch"></span>Part I: Nonrefundable (1–7)</button>
+        <button type="button" class="guide-chip" data-group="p2" style="--chip-color:#15803d"><span class="guide-swatch"></span>Part II: Refundable (9–14)</button>
+        <button type="button" class="guide-chip" data-group="tot" style="--chip-color:#4338ca"><span class="guide-swatch"></span>Totals (8 &amp; 15)</button>
+      </div>
+    </div>
+
+    <div id="guide-summary" class="guide-summary"><strong>Schedule 3 Flow:</strong> Part I Total (Line 8) → Form 1040 Line 20 · Part II Total (Line 15) → Form 1040 Line 31.</div>
+
+    <div class="rc-ready-box">
+      <strong>RC / IRM Codes Loaded:</strong> All black-printed codes from your Schedule 3 sheet are active (including <strong>TCD 0331</strong> / <strong>IRM 21.6.3.4.1.36</strong> for Lines 6a–6z). Click any dark-blue badge to copy <strong>only the number</strong>.
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-btn-grid">
+        <button type="button" id="clear-form" class="drawer-btn">Clear Form</button>
+        <button type="button" id="print-form" class="drawer-btn drawer-btn-primary">Print Form</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="desk">
+    <article id="s3-page-1" class="form-page" aria-label="Schedule 3 Page 1">
+      <header class="s3-header">
+        <div class="s3-id">
+          <div class="s3-id-top">SCHEDULE 3<br />(Form 1040)</div>
+          <div class="s3-id-sub">Department of the Treasury<br />Internal Revenue Service</div>
+        </div>
+        <div class="s3-title-block">
+          <div class="s3-main-title">Additional Credits and Payments</div>
+          <div class="s3-attach">Attach to Form 1040, 1040-SR, or 1040-NR.<br />Go to <em>www.irs.gov/Form1040</em> for instructions and the latest information.</div>
+        </div>
+        <div class="s3-right">
+          <div class="s3-omb">OMB No. 1545-0074</div>
+          <div class="s3-year"><span class="s3-year-out">20</span>26</div>
+          <div class="s3-seq">Attachment<br />Sequence No. <strong>03</strong></div>
+        </div>
+      </header>
+
+      <div class="s3-id-row">
+        <div class="s3-id-cell"><div class="field-caption">Name(s) shown on Form 1040, 1040-SR, or 1040-NR</div><input type="text" class="cell-input" /></div>
+        <div class="s3-id-cell"><div class="field-caption bold">Your social security number</div><input type="text" class="cell-input" placeholder="000-00-0000" /></div>
+      </div>
+
+      <div class="s3-part-bar"><span class="s3-part-tag">Part I</span><span class="s3-part-title">Nonrefundable Credits</span></div>
+
+      <div class="s3-row" data-line="1" data-group="p1"><div class="s3-main"><div class="s3-num">1</div><div class="s3-desc"><span>Foreign tax credit. Attach Form 1116 if required</span><span class="dot-leader"></span></div></div><div class="s3-tag">1</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="2" data-group="p1"><div class="s3-main"><div class="s3-num">2</div><div class="s3-desc"><span>Credit for child and dependent care expenses from Form 2441, line 11. Attach Form 2441</span><span class="dot-leader"></span></div></div><div class="s3-tag">2</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="3" data-group="p1"><div class="s3-main"><div class="s3-num">3</div><div class="s3-desc"><span>Education credits from Form 8863, line 19</span><span class="dot-leader"></span></div></div><div class="s3-tag">3</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="4" data-group="p1"><div class="s3-main"><div class="s3-num">4</div><div class="s3-desc"><span>Retirement savings contributions credit. Attach Form 8880</span><span class="dot-leader"></span></div></div><div class="s3-tag">4</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="5a" data-group="p1"><div class="s3-main"><div class="s3-num">5a</div><div class="s3-desc"><span>Residential clean energy credit from Form 5695, line 3</span><span class="dot-leader"></span></div></div><div class="s3-tag">5a</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="5b" data-group="p1"><div class="s3-main"><div class="s3-num">5b</div><div class="s3-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="s3-tag">5b</div><div class="s3-amt gray-amt"></div></div>
+
+      <div class="s3-row has-inner" data-line="6" data-group="p1"><div class="s3-main"><div class="s3-num">6</div><div class="s3-desc"><span>Other nonrefundable credits:</span></div></div><div class="s3-itag empty-tag"></div><div class="s3-iamt blank-amt"></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6a" data-group="p1"><div class="s3-main"><div class="s3-num">6a</div><div class="s3-desc"><span>General business credit. Attach Form 3800</span><span class="dot-leader"></span></div></div><div class="s3-itag">6a</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6b" data-group="p1"><div class="s3-main"><div class="s3-num">6b</div><div class="s3-desc"><span>Credit for prior year minimum tax. Attach Form 8801</span><span class="dot-leader"></span></div></div><div class="s3-itag">6b</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6c" data-group="p1"><div class="s3-main"><div class="s3-num">6c</div><div class="s3-desc"><span>Adoption credit. Attach Form 8839</span><span class="dot-leader"></span></div></div><div class="s3-itag">6c</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6d" data-group="p1"><div class="s3-main"><div class="s3-num">6d</div><div class="s3-desc"><span>Credit for the elderly or disabled. Attach Schedule R</span><span class="dot-leader"></span></div></div><div class="s3-itag">6d</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6e" data-group="p1"><div class="s3-main"><div class="s3-num">6e</div><div class="s3-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="s3-itag">6e</div><div class="s3-iamt" style="background:var(--blocked-gray);"></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6f" data-group="p1"><div class="s3-main"><div class="s3-num">6f</div><div class="s3-desc"><span>Clean vehicle credit. Attach Form 8936</span><span class="dot-leader"></span></div></div><div class="s3-itag">6f</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6g" data-group="p1"><div class="s3-main"><div class="s3-num">6g</div><div class="s3-desc"><span>Mortgage interest credit. Attach Form 8396</span><span class="dot-leader"></span></div></div><div class="s3-itag">6g</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6h" data-group="p1"><div class="s3-main"><div class="s3-num">6h</div><div class="s3-desc"><span>District of Columbia first-time homebuyer credit. Attach Form 8859</span><span class="dot-leader"></span></div></div><div class="s3-itag">6h</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6i" data-group="p1"><div class="s3-main"><div class="s3-num">6i</div><div class="s3-desc"><span>Qualified electric vehicle credit. Attach Form 8834</span><span class="dot-leader"></span></div></div><div class="s3-itag">6i</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6j" data-group="p1"><div class="s3-main"><div class="s3-num">6j</div><div class="s3-desc"><span>Alternative fuel vehicle refueling property credit. Attach Form 8911</span><span class="dot-leader"></span></div></div><div class="s3-itag">6j</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6k" data-group="p1"><div class="s3-main"><div class="s3-num">6k</div><div class="s3-desc"><span>Credit to holders of tax credit bonds. Attach Form 8912</span><span class="dot-leader"></span></div></div><div class="s3-itag">6k</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6l" data-group="p1"><div class="s3-main"><div class="s3-num">6l</div><div class="s3-desc"><span>Amount on Form 8978, line 14. See instructions</span><span class="dot-leader"></span></div></div><div class="s3-itag">6l</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="6m" data-group="p1"><div class="s3-main"><div class="s3-num">6m</div><div class="s3-desc"><span>Credit for previously owned clean vehicles. Attach Form 8936</span><span class="dot-leader"></span></div></div><div class="s3-itag">6m</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" style="min-height:42px;" data-line="6z" data-group="p1"><div class="s3-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s3-num">6z</div><span>Other nonrefundable credits. List type and amount:</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s3-itag">6z</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+
+      <div class="s3-row" data-line="7" data-group="p1"><div class="s3-main"><div class="s3-num">7</div><div class="s3-desc"><span>Total other nonrefundable credits. Add lines 6a through 6z</span><span class="dot-leader"></span></div></div><div class="s3-tag">7</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row s3-row-last" data-line="8" data-group="tot"><div class="s3-main"><div class="s3-num">8</div><div class="s3-desc"><span>Add lines 1 through 4, 5a, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20</span><span class="dot-leader"></span></div></div><div class="s3-tag">8</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s3-part-bar"><span class="s3-part-tag">Part II</span><span class="s3-part-title">Other Payments and Refundable Credits</span></div>
+
+      <div class="s3-row" data-line="9" data-group="p2"><div class="s3-main"><div class="s3-num">9</div><div class="s3-desc"><span>Net premium tax credit. Attach Form 8962</span><span class="dot-leader"></span></div></div><div class="s3-tag">9</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="10" data-group="p2"><div class="s3-main"><div class="s3-num">10</div><div class="s3-desc"><span>Amount paid with request for extension to file (see instructions)</span><span class="dot-leader"></span></div></div><div class="s3-tag">10</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="11" data-group="p2"><div class="s3-main"><div class="s3-num">11</div><div class="s3-desc"><span>Excess social security and tier 1 RRTA tax withheld</span><span class="dot-leader"></span></div></div><div class="s3-tag">11</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row" data-line="12" data-group="p2"><div class="s3-main"><div class="s3-num">12</div><div class="s3-desc"><span>Credit for federal tax on fuels. Attach Form 4136</span><span class="dot-leader"></span></div></div><div class="s3-tag">12</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s3-row has-inner" data-line="13" data-group="p2"><div class="s3-main"><div class="s3-num">13</div><div class="s3-desc"><span>Other payments or refundable credits:</span></div></div><div class="s3-itag empty-tag"></div><div class="s3-iamt blank-amt"></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="13a" data-group="p2"><div class="s3-main"><div class="s3-num">13a</div><div class="s3-desc"><span>Form 2439</span><span class="dot-leader"></span></div></div><div class="s3-itag">13a</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner s3-row-tall" data-line="13b" data-group="p2"><div class="s3-main"><div class="s3-num">13b</div><div class="s3-desc"><span>Section 1341 credit for repayment of amounts included in income from earlier years</span><span class="dot-leader"></span></div></div><div class="s3-itag">13b</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="13c" data-group="p2"><div class="s3-main"><div class="s3-num">13c</div><div class="s3-desc"><span>Net elective payment election amount from Form 3800, Part III, line 6, column (j)</span><span class="dot-leader"></span></div></div><div class="s3-itag">13c</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" data-line="13d" data-group="p2"><div class="s3-main"><div class="s3-num">13d</div><div class="s3-desc"><span>Deferred amount of net 965 tax liability (see instructions)</span><span class="dot-leader"></span></div></div><div class="s3-itag">13d</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner s3-row-tall" data-line="13e" data-group="p2"><div class="s3-main"><div class="s3-num">13e</div><div class="s3-desc"><span>Total section 1062 applicable net tax liability. Enter amount from Form 1062, line 14</span><span class="dot-leader"></span></div></div><div class="s3-itag">13e</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+      <div class="s3-row has-inner" style="min-height:40px;" data-line="13z" data-group="p2"><div class="s3-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s3-num">13z</div><span>Other refundable credits (see instructions):</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s3-itag">13z</div><div class="s3-iamt"><input type="text" inputmode="decimal" /></div><div class="s3-tag empty-tag"></div><div class="s3-amt gray-amt"></div></div>
+
+      <div class="s3-row" data-line="14" data-group="p2"><div class="s3-main"><div class="s3-num">14</div><div class="s3-desc"><span>Total other payments or refundable credits. Add lines 13a through 13z</span><span class="dot-leader"></span></div></div><div class="s3-tag">14</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s3-row s3-row-last" data-line="15" data-group="tot"><div class="s3-main"><div class="s3-num">15</div><div class="s3-desc"><span>Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31</span><span class="dot-leader"></span></div></div><div class="s3-tag">15</div><div class="s3-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <footer class="form-footer">
+        <div class="bold">For Paperwork Reduction Act Notice, see your tax return instructions.</div>
+        <div>Cat. No. 71480G</div>
+        <div><strong class="footer-form-num">Schedule 3 (Form 1040) 2026</strong> Created 4/27/26</div>
+      </footer>
+    </article>
+  </main>
+
+  <div id="tax-tooltip" class="tax-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-header"><div id="tt-line" class="tt-line"></div><span id="tt-badge" class="tt-badge"></span></div>
+    <p id="tt-desc" class="tt-desc"></p>
+    <div class="tt-meta"><div id="tt-flow"></div></div>
+    <div id="tt-tip" class="tt-tip"></div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+  const GROUPS = {
+    p1: { label: "Part I: Nonrefundable", color: "#047857", summary: "Lines 1–7 reduce tax down to $0 (never negative). Totals on Line 8 → Form 1040 Line 20." },
+    p2: { label: "Part II: Refundable", color: "#15803d", summary: "Lines 9–14 act like payments and can generate a refund. Totals on Line 15 → Form 1040 Line 31." },
+    tot: { label: "Schedule 3 Totals", color: "#4338ca", summary: "Line 8 → Form 1040 Line 20 (Nonrefundable Credits). Line 15 → Form 1040 Line 31 (Other Payments & Refundable Credits)." }
+  };
+
+  const LINE_RC_CODES = {
+    "1": [
+      { label: "IRM", code: "21.6.3.4.1.6", type: "IRM" },
+      { label: "RC", code: "036", type: "RC" }
+    ],
+    "2": [{ label: "RC", code: "036", type: "RC" }],
+    "3": [{ label: "RC", code: "035", type: "RC" }],
+    "4": [{ label: "RC", code: "036", type: "RC" }],
+    "5a": [{ label: "RC", code: "036", type: "RC" }],
+    "6": [
+      { label: "TCD", code: "0331", type: "TCD" },
+      { label: "IRM", code: "21.6.3.4.1.36", type: "IRM" }
+    ],
+    "6f": [{ label: "CVC RC", code: "233", type: "RC" }],
+    "6m": [{ label: "CVC RC", code: "233", type: "RC" }],
+    "8": [{ label: "To F1040 Ln 20", code: "", type: "NOTE" }],
+    "9": [{ label: "RC", code: "151", type: "RC" }],
+    "11": [{ label: "RC", code: "055", type: "RC" }],
+    "12": [{ label: "RC", code: "061", type: "RC" }],
+    "13a": [{ label: "RC", code: "057", type: "RC" }],
+    "13c": [{ label: "IRM", code: "21.6.3.4.3", type: "IRM" }],
+    "13z": [{ label: "RC", code: "061", type: "RC" }],
+    "15": [{ label: "To F1040 Ln 31", code: "", type: "NOTE" }]
+  };
+
+  const LINE_PILLS = {
+    "1": [{ text: "Form 1116", kind: "form" }],
+    "2": [{ text: "Form 2441", kind: "form" }],
+    "3": [{ text: "Form 8863", kind: "form" }],
+    "4": [{ text: "Form 8880", kind: "form" }],
+    "5a": [{ text: "Form 5695", kind: "form" }],
+    "6a": [{ text: "Form 3800", kind: "form" }],
+    "6b": [{ text: "Form 8801", kind: "form" }],
+    "6c": [{ text: "Form 8839", kind: "form" }],
+    "6d": [{ text: "Sch. R", kind: "sch" }],
+    "6f": [{ text: "Form 8936", kind: "form" }],
+    "6m": [{ text: "Form 8936", kind: "form" }],
+    "7": [{ text: "Σ 6a–6z", kind: "calc" }],
+    "8": [{ text: "→ 1040 L20", kind: "to1040" }],
+    "9": [{ text: "Form 8962", kind: "form" }],
+    "10": [{ text: "Form 4868", kind: "form" }],
+    "12": [{ text: "Form 4136", kind: "form" }],
+    "14": [{ text: "Σ 13a–13z", kind: "calc" }],
+    "15": [{ text: "→ 1040 L31", kind: "to1040" }]
+  };
+
+  const LINE_INFO = {
+    "1": { title: "Line 1 — Foreign Tax Credit", group: "p1", desc: "Credit for foreign income taxes paid (Form 1116 if required).", flow: "Adds into Line 8 → Form 1040 Line 20.", tip: "IRM 21.6.3.4.1.6 · RC 036." },
+    "2": { title: "Line 2 — Child & Dependent Care Credit", group: "p1", desc: "Nonrefundable credit for qualifying care expenses (Form 2441, line 11).", flow: "Adds into Line 8 → Form 1040 Line 20.", tip: "Attach Form 2441 · RC 036." },
+    "3": { title: "Line 3 — Education Credits (Nonrefundable)", group: "p1", desc: "Lifetime Learning Credit + nonrefundable part of AOTC (Form 8863, line 19).", flow: "Adds into Line 8 → Form 1040 Line 20.", tip: "Refundable AOTC goes on Form 1040 Line 29 · RC 035." },
+    "4": { title: "Line 4 — Saver's Credit", group: "p1", desc: "Retirement savings contributions credit (Form 8880).", flow: "Adds into Line 8 → Form 1040 Line 20.", tip: "Attach Form 8880 · RC 036." },
+    "5a": { title: "Line 5a — Residential Clean Energy Credit", group: "p1", desc: "From Form 5695, line 3.", flow: "Adds into Line 8 → Form 1040 Line 20.", tip: "Attach Form 5695 · RC 036." },
+    "8": { title: "Line 8 — Total Nonrefundable Credits", group: "tot", desc: "Sum of Lines 1–4, 5a, and 7.", flow: "Enter here AND on Form 1040, Line 20.", tip: "Key bridge line to Form 1040 Page 2." },
+    "9": { title: "Line 9 — Net Premium Tax Credit", group: "p2", desc: "Marketplace health insurance credit (Form 8962).", flow: "Adds into Line 15 → Form 1040 Line 31.", tip: "Attach Form 8962 · RC 151." },
+    "10": { title: "Line 10 — Extension Payment", group: "p2", desc: "Amount paid with Form 4868 extension request.", flow: "Adds into Line 15 → Form 1040 Line 31.", tip: "Verify payment posted on the IRS transcript." },
+    "11": { title: "Line 11 — Excess SS / Tier 1 RRTA Tax Withheld", group: "p2", desc: "Overpayment when having 2+ employers whose combined wages exceeded the annual SS wage base.", flow: "Adds into Line 15 → Form 1040 Line 31.", tip: "Excess SS W/H · RC 055." },
+    "12": { title: "Line 12 — Credit for Federal Tax on Fuels", group: "p2", desc: "Refundable fuel tax credit (Form 4136).", flow: "Adds into Line 15 → Form 1040 Line 31.", tip: "Attach Form 4136 · RC 061." },
+    "15": { title: "Line 15 — Total Other Payments & Refundable Credits", group: "tot", desc: "Sum of Lines 9–12 and 14.", flow: "Enter here AND on Form 1040, Line 31.", tip: "Key bridge line to Form 1040 Page 2 Payments." }
+  };
+
+  let toastTimer = null;
+  function showToast(num, type) {
+    let toast = document.getElementById("copy-toast");
+    if (!toast) { toast = document.createElement("div"); toast.id = "copy-toast"; toast.className = "copy-toast"; document.body.appendChild(toast); }
+    toast.textContent = `Copied ${type}: ${num}`;
+    toast.classList.add("show"); clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1650);
+  }
+  function fallbackCopy(t, cb) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (_) {} document.body.removeChild(ta); if (cb) cb();
+  }
+  function copyNum(num, type, btn) {
+    const done = () => { if (btn) { btn.classList.add("rc-copied"); setTimeout(() => btn.classList.remove("rc-copied"), 900); } showToast(num, type); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(num).then(done).catch(() => fallbackCopy(num, done));
+    else fallbackCopy(num, done);
+  }
+
+  document.querySelectorAll(".s3-row[data-line]").forEach((row) => {
+    const items = LINE_RC_CODES[row.dataset.line];
+    if (!items) return;
+    const desc = row.querySelector(".s3-desc");
+    if (!desc) return;
+    const strip = document.createElement("span");
+    strip.className = "rc-strip";
+    items.forEach((it) => {
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "rc-btn"; btn.dataset.rcType = it.type;
+      if (it.code) {
+        btn.title = `Click to copy ${it.type} number only: ${it.code}`;
+        btn.innerHTML = `<span style="font-family:-apple-system,sans-serif;font-size:6px;opacity:0.86;">${it.label}</span> <span>${it.code}</span>`;
+        btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); copyNum(it.code, it.type, btn); });
+      } else { btn.disabled = true; btn.style.cursor = "default"; btn.textContent = it.label; }
+      strip.appendChild(btn);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(strip, dot.nextSibling);
+    else desc.appendChild(strip);
+  });
+
+  document.querySelectorAll(".s3-row[data-line]").forEach((row) => {
+    const pills = LINE_PILLS[row.dataset.line];
+    if (!pills) return;
+    const desc = row.querySelector(".s3-desc");
+    if (!desc) return;
+    const wrap = document.createElement("span"); wrap.className = "line-pills";
+    pills.forEach((p) => { const el = document.createElement("span"); el.className = "src-pill"; el.dataset.kind = p.kind; el.textContent = p.text; wrap.appendChild(el); });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(wrap, dot);
+    else desc.appendChild(wrap);
+  });
+
+  const fabBtn = document.getElementById("fab-menu-btn"), drawer = document.getElementById("guide-drawer"), closeBtn = document.getElementById("drawer-close-btn");
+  function setOpen(o) { drawer.classList.toggle("is-open", o); fabBtn.setAttribute("aria-expanded", String(o)); drawer.setAttribute("aria-hidden", String(!o)); }
+  fabBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains("is-open")); });
+  closeBtn.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("click", (e) => e.stopPropagation());
+  drawer.querySelectorAll("a.drawer-btn").forEach((a) => a.addEventListener("click", () => { if ((a.getAttribute("href") || "").startsWith("#")) setOpen(false); }));
+  document.addEventListener("click", () => { if (drawer.classList.contains("is-open")) setOpen(false); });
+
+  document.getElementById("toggle-color-guide").addEventListener("click", (e) => { const on = document.body.classList.toggle("color-guide-on"); e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Color Guide: On" : "Color Guide: Off"; });
+  document.getElementById("toggle-pills").addEventListener("click", (e) => { const on = document.body.classList.toggle("pills-on"); e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Source Pills: On" : "Source Pills: Off"; });
+  document.getElementById("toggle-tooltips").addEventListener("click", (e) => { const on = document.body.classList.toggle("tooltips-on"); e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "Tooltips: On" : "Tooltips: Off"; if (!on) tt.classList.remove("visible"); });
+  document.getElementById("toggle-shading").addEventListener("click", (e) => { const off = document.body.classList.toggle("no-field-tint"); e.currentTarget.setAttribute("aria-pressed", String(!off)); e.currentTarget.textContent = off ? "Field Tint: Off" : "Field Tint: On"; });
+  document.getElementById("toggle-rc").addEventListener("click", (e) => { const on = document.body.classList.toggle("rc-on"); e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = on ? "RC / IRM: On" : "RC / IRM: Off"; });
+  document.getElementById("clear-form").addEventListener("click", () => { document.querySelectorAll("input").forEach((el) => { el.value = ""; }); });
+  document.getElementById("print-form").addEventListener("click", () => window.print());
+
+  const chips = Array.from(document.querySelectorAll(".guide-chip")), summary = document.getElementById("guide-summary");
+  let activeGroup = null;
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const k = c.dataset.group; activeGroup = (k === "all" || activeGroup === k) ? null : k;
+    document.body.classList.toggle("has-group-filter", Boolean(activeGroup));
+    document.querySelectorAll(".s3-row[data-group]").forEach((r) => r.classList.toggle("is-group-match", r.dataset.group === activeGroup));
+    chips.forEach((ch) => ch.classList.toggle("active", ch.dataset.group === activeGroup));
+    summary.innerHTML = activeGroup && GROUPS[activeGroup] ? `<strong>${GROUPS[activeGroup].label}:</strong> ${GROUPS[activeGroup].summary}` : `<strong>Schedule 3 Flow:</strong> Part I Total (Line 8) → Form 1040 Line 20 · Part II Total (Line 15) → Form 1040 Line 31.`;
+  }));
+
+  const tt = document.getElementById("tax-tooltip"), ttLine = document.getElementById("tt-line"), ttBadge = document.getElementById("tt-badge"), ttDesc = document.getElementById("tt-desc"), ttFlow = document.getElementById("tt-flow"), ttTip = document.getElementById("tt-tip");
+  function posTT(x, y) {
+    const pad = 14, tw = tt.offsetWidth || 325, th = tt.offsetHeight || 140;
+    let l = x + 16, t = y + 14; if (l + tw + pad > window.innerWidth) l = x - tw - 16; if (l < pad) l = pad;
+    if (t + th + pad > window.innerHeight) t = Math.max(pad, y - th - 14);
+    tt.style.left = l + "px"; tt.style.top = t + "px";
+  }
+  document.addEventListener("mouseover", (e) => {
+    if (!document.body.classList.contains("tooltips-on")) return;
+    const row = e.target.closest && e.target.closest(".s3-row[data-line]");
+    const info = row && LINE_INFO[row.dataset.line];
+    if (!info) return tt.classList.remove("visible");
+    const grp = GROUPS[info.group] || { label: "Schedule 3", color: "#047857" };
+    ttLine.textContent = info.title; ttBadge.textContent = grp.label; ttBadge.style.background = grp.color;
+    tt.style.borderTopColor = grp.color; ttDesc.textContent = info.desc;
+    ttFlow.innerHTML = `<strong>How it connects:</strong> ${info.flow}`; ttTip.innerHTML = `<strong>CSR Tip:</strong> ${info.tip}`;
+    tt.classList.add("visible"); posTT(e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", (e) => { if (tt.classList.contains("visible")) posTT(e.clientX, e.clientY); });
+  document.addEventListener("mouseleave", () => tt.classList.remove("visible"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setOpen(false); });
+})();
+  </script>
+</body>
+</html>

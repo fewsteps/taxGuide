@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule 1 (Form 1040) 2026 — Interactive Learning Replica</title>
+  <style>
+:root {
+  --page-w: 816px;
+  --page-h: 1056px;
+  --pad-x: 42px;
+  --pad-top: 24px;
+  --pad-bottom: 20px;
+
+  --ink: #000000;
+  --field-tint: #ebf4fa;
+  --field-tint-focus: #dceef8;
+  --blocked-gray: #c5c9cc;
+  --rule-thin: 0.75px solid #000000;
+  --rule-med: 1px solid #000000;
+  --rule-heavy: 1.8px solid #000000;
+
+  --inner-tag-w: 26px;
+  --inner-amt-w: 98px;
+  --tag-w: 26px;
+  --amt-w: 98px;
+
+  --c-inc: #1d6fb8;
+  --c-inc-bg: rgba(29, 111, 184, 0.085);
+  --c-adj: #0f766e;
+  --c-adj-bg: rgba(15, 118, 110, 0.09);
+  --c-tot: #4338ca;
+  --c-tot-bg: rgba(67, 56, 202, 0.115);
+}
+
+body.no-field-tint { --field-tint: #ffffff; --field-tint-focus: #f4f9fd; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #e5e8ec;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 16px 48px;
+}
+
+.form-page {
+  width: var(--page-w);
+  min-height: var(--page-h);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-size: 8.6px;
+  line-height: 1.18;
+  scroll-margin-top: 20px;
+}
+
+.bold { font-weight: 700; }
+.flex-1 { flex: 1 1 auto; min-width: 0; }
+.ml-4 { margin-left: 4px; }
+.ml-6 { margin-left: 6px; }
+.mr-4 { margin-right: 4px; }
+
+input[type="text"] {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0a2540;
+  background: var(--field-tint);
+  border: none;
+  outline: none;
+  font-size: 9.5px;
+  padding: 0 3px;
+}
+
+input[type="text"]:focus {
+  background: var(--field-tint-focus);
+  box-shadow: inset 0 0 0 1px #5fa4d6;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 9.5px;
+  height: 9.5px;
+  min-width: 9.5px;
+  margin: 0 3px;
+  border: 0.9px solid #000000;
+  background: var(--field-tint);
+  display: inline-grid;
+  place-content: center;
+  vertical-align: -1.5px;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: #000000;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.inline-input { height: 13px; padding: 0 3px; vertical-align: middle; }
+.cell-input { width: 100%; height: 16px; font-size: 10px; padding: 1px 4px; }
+.field-caption { font-size: 7.6px; line-height: 1.1; padding: 2px 3px 1px; }
+
+.dot-leader {
+  flex: 1 1 auto;
+  min-width: 8px;
+  height: 1px;
+  margin: 0 4px 2.5px;
+  align-self: flex-end;
+  border-bottom: 1.1px dotted #000;
+}
+
+/* Header */
+.s1-header {
+  display: grid;
+  grid-template-columns: 118px 1fr 104px;
+  align-items: stretch;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 3px;
+}
+
+.s1-id {
+  border-right: var(--rule-med);
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.s1-id-top { font-size: 11.5px; font-weight: 800; line-height: 1.05; }
+.s1-id-sub { font-size: 7px; line-height: 1.15; margin-top: 4px; }
+
+.s1-title-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.s1-main-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
+.s1-attach { font-size: 7.9px; font-weight: 700; margin-top: 3px; line-height: 1.25; }
+
+.s1-right {
+  border-left: var(--rule-med);
+  padding-left: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s1-omb { font-size: 7.4px; }
+.s1-year { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.s1-year-out { color: #fff; -webkit-text-stroke: 1.1px #000; }
+.s1-seq { font-size: 7px; line-height: 1.1; text-align: center; }
+.s1-seq strong { font-size: 10.5px; }
+
+/* Name / SSN */
+.s1-id-row {
+  display: grid;
+  grid-template-columns: 1fr 164px;
+  border-bottom: var(--rule-med);
+  min-height: 29px;
+}
+
+.s1-id-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: var(--rule-thin);
+}
+
+.s1-id-cell:last-child { border-right: none; }
+
+/* 1099-K line */
+.s1-1099k {
+  padding: 4px 0;
+  border-bottom: var(--rule-med);
+  font-size: 8.6px;
+  line-height: 1.3;
+}
+
+.s1-1099k-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.s1-1099k-input { width: 136px; height: 14px; text-align: right; }
+
+.s1-note {
+  margin-top: 3px;
+  font-size: 8.2px;
+  line-height: 1.24;
+}
+
+/* Part Bar */
+.s1-part-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: var(--rule-med);
+  min-height: 19px;
+}
+
+.s1-part-tag {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 9.5px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.s1-part-title { font-weight: 800; font-size: 10.4px; }
+
+/* Line Rows */
+.s1-row {
+  display: grid;
+  grid-template-columns: 1fr var(--tag-w) var(--amt-w);
+  min-height: 19px;
+  border-bottom: 0.6px solid #cfd6dc;
+  align-items: stretch;
+  font-size: 8.7px;
+}
+
+.s1-row.has-inner {
+  grid-template-columns: 1fr var(--inner-tag-w) var(--inner-amt-w) var(--tag-w) var(--amt-w);
+}
+
+.s1-row-tall { min-height: 27px; }
+.s1-row-last { border-bottom: var(--rule-med); }
+
+.s1-main {
+  display: flex;
+  align-items: center;
+  padding: 1.5px 4px 1.5px 0;
+  min-width: 0;
+}
+
+.s1-num {
+  width: 28px;
+  min-width: 28px;
+  font-weight: 700;
+  font-size: 8.6px;
+  padding-right: 4px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.s1-desc {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  line-height: 1.2;
+}
+
+.s1-tag, .s1-itag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 8px;
+  border-left: var(--rule-thin);
+  border-right: var(--rule-thin);
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+  background: #ffffff;
+}
+
+.s1-tag.empty-tag, .s1-itag.empty-tag {
+  border-bottom-color: transparent;
+  border-left: none;
+  border-right: none;
+}
+
+.s1-amt, .s1-iamt {
+  display: flex;
+  align-items: center;
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+  background: var(--field-tint);
+  padding: 0 2px;
+}
+
+.s1-amt input, .s1-iamt input {
+  width: 100%;
+  height: 100%;
+  text-align: right;
+  font-size: 9.2px;
+  background: transparent;
+}
+
+.s1-amt.gray-amt {
+  background: var(--blocked-gray);
+  border-left: var(--rule-thin);
+  border-bottom: none;
+}
+
+.s1-amt.blank-amt, .s1-iamt.blank-amt {
+  background: #fff;
+  border-bottom-color: transparent;
+}
+
+.paren-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-weight: 600;
+  font-size: 9.5px;
+}
+
+.ssn-box {
+  display: flex;
+  align-items: center;
+  height: 15px;
+  background: var(--field-tint);
+  border: 0.75px solid #000;
+  width: 120px;
+}
+
+.ssn-part { width: 33%; height: 100%; text-align: center; font-size: 9px; background: transparent; }
+.ssn-sep { width: 0; height: 10px; border-left: 1px dashed #333; }
+
+/* Page 2 header */
+.p2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 2px;
+  font-size: 8.6px;
+}
+
+.p2-page-num { font-size: 13px; font-weight: 800; }
+
+/* Footer */
+.form-footer {
+  margin-top: auto;
+  padding-top: 5px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.6px;
+}
+
+.footer-form-num { font-weight: 800; }
+
+/* Color coding */
+body.color-guide-on .s1-row[data-group="inc"] { background: var(--c-inc-bg); box-shadow: inset 3.5px 0 0 var(--c-inc); }
+body.color-guide-on .s1-row[data-group="adj"] { background: var(--c-adj-bg); box-shadow: inset 3.5px 0 0 var(--c-adj); }
+body.color-guide-on .s1-row[data-group="tot"] { background: var(--c-tot-bg); box-shadow: inset 3.5px 0 0 var(--c-tot); }
+body.has-group-filter .s1-row[data-group]:not(.is-group-match) { opacity: 0.24; }
+body.has-group-filter .s1-row[data-group].is-group-match { opacity: 1; }
+
+/* Source Pills */
+.line-pills { display: none; align-items: center; gap: 2.5px; margin-left: 4px; flex-shrink: 0; }
+body.pills-on .line-pills { display: inline-flex; }
+.src-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5px 5px;
+  height: 11.5px;
+  border-radius: 999px;
+  font-size: 6.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  border: 0.75px solid #94a3b8;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+.src-pill[data-kind="sch"] { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.src-pill[data-kind="form"] { background: #f3e8ff; border-color: #d8b4fe; color: #581c87; }
+.src-pill[data-kind="doc"] { background: #e0f2fe; border-color: #7dd3fc; color: #0c4a6e; }
+.src-pill[data-kind="to1040"] { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.src-pill[data-kind="calc"] { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+
+/* RC / IRM Slot Styles (Deep Blue + Light Mint Green) */
+.rc-strip { display: none; align-items: center; gap: 3px; margin-left: 4px; flex-shrink: 0; }
+body.rc-on .rc-strip { display: inline-flex; }
+.rc-btn {
+  display: inline-flex; align-items: center; gap: 2.5px; padding: 1px 5px; height: 12.5px;
+  border-radius: 4px; border: 0.75px solid #1e4b85; background: #0f2d59; color: #d1fae5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 6.8px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+}
+.rc-btn.rc-copied { background: #14532d !important; border-color: #4ade80 !important; }
+
+body.tooltips-on .s1-row[data-line]:hover { outline: 1.5px solid rgba(15, 23, 42, 0.5); outline-offset: -1px; cursor: help; }
+
+/* Floating Menu Button & Drawer */
+.fab-btn {
+  position: fixed; top: 16px; right: 16px; z-index: 320;
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+  background: #142132; color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 8px 22px rgba(15,23,42,0.28); cursor: pointer;
+}
+.fab-btn[aria-expanded="true"] { background: #2f7bb8; }
+.fab-icon { width: 15px; height: 15px; }
+
+.guide-drawer {
+  position: fixed; top: 62px; right: 16px; z-index: 310;
+  width: 344px; max-width: calc(100vw - 32px); max-height: calc(100vh - 80px);
+  overflow-y: auto; background: rgba(255,255,255,0.98);
+  border: 1px solid #cbd5e1; border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(15,23,42,0.24);
+  padding: 12px 14px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  display: none; flex-direction: column; gap: 11px;
+}
+.guide-drawer.is-open { display: flex; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.drawer-title-wrap { display: flex; align-items: center; gap: 7px; }
+.drawer-badge { padding: 2px 6px; font-size: 9.5px; font-weight: 800; text-transform: uppercase; background: #1d6fb8; color: #fff; border-radius: 4px; }
+.drawer-title { font-size: 13px; font-weight: 800; color: #0f172a; }
+.drawer-close { border: none; background: #f1f5f9; color: #334155; width: 24px; height: 24px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.drawer-section { display: flex; flex-direction: column; gap: 6px; }
+.drawer-label { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; }
+.drawer-btn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.drawer-btn-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.drawer-btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 6px 6px;
+  font-size: 11.2px; font-weight: 600; font-family: inherit;
+  color: #1e293b; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.drawer-btn:hover { background: #f1f5f9; }
+.drawer-btn[aria-pressed="true"] { background: #142132; border-color: #142132; color: #fff; }
+.drawer-btn-current { background: #0f2d59; border-color: #0f2d59; color: #d1fae5; pointer-events: none; }
+.drawer-btn-primary { background: #2f7bb8; border-color: #2f7bb8; color: #fff; }
+
+.guide-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.guide-chip {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+  font-size: 10.6px; font-weight: 600; font-family: inherit;
+  color: #1e293b; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; cursor: pointer;
+}
+.guide-chip.active { background: var(--chip-color, #334155); border-color: var(--chip-color, #334155); color: #fff; }
+.guide-swatch { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, #64748b); }
+.guide-chip.active .guide-swatch { background: #fff; }
+
+.guide-summary { padding: 8px 10px; border-radius: 8px; background: #f1f5f9; border-left: 3px solid #1d6fb8; font-size: 11px; color: #334155; line-height: 1.38; }
+.rc-ready-box { padding: 8px 10px; border-radius: 8px; background: #eff6ff; border: 1px solid #bfdbfe; font-size: 10.8px; color: #1e3a8a; line-height: 1.36; }
+
+/* Tooltip */
+.tax-tooltip {
+  position: fixed; z-index: 500; width: 325px; max-width: calc(100vw - 24px);
+  background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-top: 4px solid #1d6fb8;
+  border-radius: 9px; box-shadow: 0 14px 32px rgba(15,23,42,0.24);
+  padding: 11px 13px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-size: 12px; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity 0.11s ease;
+}
+.tax-tooltip.visible { opacity: 1; }
+.tt-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+.tt-line { font-weight: 800; font-size: 12.4px; }
+.tt-badge { padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.tt-desc { margin: 0 0 6px; }
+.tt-meta { padding-top: 6px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #334155; }
+.tt-tip { margin-top: 6px; padding: 5px 8px; background: #f1f5f9; border-left: 3px solid #64748b; border-radius: 4px; font-size: 11px; color: #334155; }
+
+.copy-toast {
+  position: fixed; bottom: 22px; right: 22px; z-index: 600;
+  padding: 8px 14px; border-radius: 999px; background: #0f2d59; color: #d1fae5;
+  border: 1px solid #34d399; font-size: 12px; font-weight: 700;
+  box-shadow: 0 10px 24px rgba(15,23,42,0.28); opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
+}
+.copy-toast.show { opacity: 1; }
+
+@page { size: letter portrait; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .fab-btn, .guide-drawer, .tax-tooltip, .line-pills, .rc-strip, .copy-toast { display: none !important; }
+  .desk { padding: 0 !important; gap: 0 !important; }
+  .form-page { padding: 20px 42px 16px !important; box-shadow: none !important; width: 8.5in !important; height: 11in !important; max-height: 11in !important; min-height: 0 !important; overflow: hidden !important; page-break-after: always; break-after: page; }
+  .form-page:last-child { page-break-after: auto; break-after: auto; }
+  body.color-guide-on .s1-row[data-group] { background: transparent !important; box-shadow: none !important; opacity: 1 !important; }
+}
+  </style>
+</head>
+<body class="color-guide-on pills-on tooltips-on rc-on">
+  <button type="button" id="fab-menu-btn" class="fab-btn" aria-expanded="false" aria-controls="guide-drawer" title="Open Schedule 1 Learning Guide">
+    <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line>
+      <circle cx="9" cy="6" r="2" fill="currentColor" stroke="none"></circle><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"></circle><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"></circle>
+    </svg>
+    <span>Guide</span>
+  </button>
+
+  <aside id="guide-drawer" class="guide-drawer" aria-label="Schedule 1 Guide Menu" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-badge">Schedule 1</span>
+        <span class="drawer-title">Form 1040 Guide</span>
+      </div>
+      <button type="button" id="drawer-close-btn" class="drawer-close" aria-label="Close guide menu">&times;</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Switch Form</div>
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;">
+        <a href="index.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">1040</a>
+        <a href="schedule-1.html" class="drawer-btn drawer-btn-current" style="font-size:10px;padding:6px 3px;" aria-current="page">S1</a>
+        <a href="schedule-2.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S2</a>
+        <a href="schedule-3.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">S3</a>
+        <a href="form-1040x.html" class="drawer-btn" style="font-size:10px;padding:6px 3px;">1040-X</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Navigate</div>
+      <div class="drawer-btn-grid">
+        <a href="#s1-page-1" class="drawer-btn">Page 1 (Part I)</a>
+        <a href="#s1-page-2" class="drawer-btn">Page 2 (Part II)</a>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Display Toggles</div>
+      <div class="drawer-btn-grid">
+        <button type="button" id="toggle-color-guide" class="drawer-btn" aria-pressed="true">Color Guide: On</button>
+        <button type="button" id="toggle-pills" class="drawer-btn" aria-pressed="true">Source Pills: On</button>
+        <button type="button" id="toggle-tooltips" class="drawer-btn" aria-pressed="true">Tooltips: On</button>
+        <button type="button" id="toggle-shading" class="drawer-btn" aria-pressed="true">Field Tint: On</button>
+        <button type="button" id="toggle-rc" class="drawer-btn" aria-pressed="true" style="grid-column:span 2;">RC / IRM: On</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-label">Sections</div>
+      <div class="guide-chips">
+        <button type="button" class="guide-chip" data-group="all" style="--chip-color:#0f172a">Show All</button>
+        <button type="button" class="guide-chip" data-group="inc" style="--chip-color:#1d6fb8"><span class="guide-swatch"></span>Part I: Additional Income (1–8z)</button>
+        <button type="button" class="guide-chip" data-group="adj" style="--chip-color:#0f766e"><span class="guide-swatch"></span>Part II: Adjustments (11–24z)</button>
+        <button type="button" class="guide-chip" data-group="tot" style="--chip-color:#4338ca"><span class="guide-swatch"></span>Totals (9, 10, 25, 26)</button>
+      </div>
+    </div>
+
+    <div id="guide-summary" class="guide-summary"><strong>Schedule 1 Flow:</strong> Part I Total (Line 10) → Form 1040 Line 8 · Part II Total (Line 26) → Form 1040 Line 10.</div>
+
+    <div class="rc-ready-box">
+      <strong>RC Codes Loaded:</strong> All black-printed Adjustment Reason Codes from your Schedule 1 sheet are active. Click any dark-blue badge to copy <strong>only the number</strong>.
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-btn-grid">
+        <button type="button" id="clear-form" class="drawer-btn">Clear Form</button>
+        <button type="button" id="print-form" class="drawer-btn drawer-btn-primary">Print Form</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="desk">
+    <!-- PAGE 1: PART I ADDITIONAL INCOME -->
+    <article id="s1-page-1" class="form-page" aria-label="Schedule 1 Page 1">
+      <header class="s1-header">
+        <div class="s1-id">
+          <div class="s1-id-top">SCHEDULE 1<br />(Form 1040)</div>
+          <div class="s1-id-sub">Department of the Treasury<br />Internal Revenue Service</div>
+        </div>
+        <div class="s1-title-block">
+          <div class="s1-main-title">Additional Income and Adjustments to Income</div>
+          <div class="s1-attach">Attach to Form 1040, 1040-SR, or 1040-NR.<br />Go to <em>www.irs.gov/Form1040</em> for instructions and the latest information.</div>
+        </div>
+        <div class="s1-right">
+          <div class="s1-omb">OMB No. 1545-0074</div>
+          <div class="s1-year"><span class="s1-year-out">20</span>26</div>
+          <div class="s1-seq">Attachment<br />Sequence No. <strong>01</strong></div>
+        </div>
+      </header>
+
+      <div class="s1-id-row">
+        <div class="s1-id-cell"><div class="field-caption">Name(s) shown on Form 1040, 1040-SR, or 1040-NR</div><input type="text" class="cell-input" /></div>
+        <div class="s1-id-cell"><div class="field-caption bold">Your social security number</div><input type="text" class="cell-input" placeholder="000-00-0000" /></div>
+      </div>
+
+      <div class="s1-1099k">
+        <div class="s1-1099k-line">
+          <span>For 2026, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items sold at a loss</span>
+          <span class="dot-leader"></span>
+          <input type="text" class="s1-1099k-input" inputmode="decimal" />
+        </div>
+        <div class="s1-note"><strong>Note:</strong> The remaining amounts reported to you on Form(s) 1099-K should be reported elsewhere on your return depending on the nature of the transaction. See <em>www.irs.gov/1099k.</em></div>
+      </div>
+
+      <div class="s1-part-bar"><span class="s1-part-tag">Part I</span><span class="s1-part-title">Additional Income</span></div>
+
+      <div class="s1-row" data-line="1" data-group="inc"><div class="s1-main"><div class="s1-num">1</div><div class="s1-desc"><span>Taxable refunds, credits, or offsets of state and local income taxes</span><span class="dot-leader"></span></div></div><div class="s1-tag">1</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="2a" data-group="inc"><div class="s1-main"><div class="s1-num">2a</div><div class="s1-desc"><span>Alimony received</span><span class="dot-leader"></span></div></div><div class="s1-tag">2a</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="2b" data-group="inc"><div class="s1-main"><div class="s1-num">2b</div><div class="s1-desc"><span>Date of original divorce or separation agreement (see instructions):</span><input type="text" class="inline-input flex-1 ml-4" /></div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row" data-line="3" data-group="inc"><div class="s1-main"><div class="s1-num">3</div><div class="s1-desc"><span>Business income or (loss). Attach Schedule C</span><span class="dot-leader"></span></div></div><div class="s1-tag">3</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="4" data-group="inc"><div class="s1-main"><div class="s1-num">4</div><div class="s1-desc"><span>Other gains or (losses). Check if any from Form(s): <input type="checkbox" /> 4797 <input type="checkbox" /> 4684</span><span class="dot-leader"></span></div></div><div class="s1-tag">4</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="5" data-group="inc"><div class="s1-main"><div class="s1-num">5</div><div class="s1-desc"><span>Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E</span><span class="dot-leader"></span></div></div><div class="s1-tag">5</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="6" data-group="inc"><div class="s1-main"><div class="s1-num">6</div><div class="s1-desc"><span>Farm income or (loss). Attach Schedule F</span><span class="dot-leader"></span></div></div><div class="s1-tag">6</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row s1-row-tall" data-line="7" data-group="inc"><div class="s1-main"><div class="s1-num">7</div><div class="s1-desc"><span>Unemployment compensation. If you repaid a 2026 overpayment (see instructions), check here <input type="checkbox" /> and enter amount repaid:</span><input type="text" class="inline-input" style="width:120px;margin-left:4px;" /><span class="dot-leader"></span></div></div><div class="s1-tag">7</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s1-row has-inner" data-line="8" data-group="inc"><div class="s1-main"><div class="s1-num">8</div><div class="s1-desc"><span>Other income:</span></div></div><div class="s1-itag empty-tag"></div><div class="s1-iamt blank-amt"></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8a" data-group="inc"><div class="s1-main"><div class="s1-num">8a</div><div class="s1-desc"><span>Net operating loss</span><span class="dot-leader"></span></div></div><div class="s1-itag">8a</div><div class="s1-iamt"><div class="paren-wrap">( <input type="text" inputmode="decimal" /> )</div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8b" data-group="inc"><div class="s1-main"><div class="s1-num">8b</div><div class="s1-desc"><span>Gambling</span><span class="dot-leader"></span></div></div><div class="s1-itag">8b</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8c" data-group="inc"><div class="s1-main"><div class="s1-num">8c</div><div class="s1-desc"><span>Cancellation of debt</span><span class="dot-leader"></span></div></div><div class="s1-itag">8c</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8d" data-group="inc"><div class="s1-main"><div class="s1-num">8d</div><div class="s1-desc"><span>Foreign earned income exclusion from Form 2555</span><span class="dot-leader"></span></div></div><div class="s1-itag">8d</div><div class="s1-iamt"><div class="paren-wrap">( <input type="text" inputmode="decimal" /> )</div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8e" data-group="inc"><div class="s1-main"><div class="s1-num">8e</div><div class="s1-desc"><span>Income from Form 8853</span><span class="dot-leader"></span></div></div><div class="s1-itag">8e</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8f" data-group="inc"><div class="s1-main"><div class="s1-num">8f</div><div class="s1-desc"><span>Income from Form 8889</span><span class="dot-leader"></span></div></div><div class="s1-itag">8f</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8g" data-group="inc"><div class="s1-main"><div class="s1-num">8g</div><div class="s1-desc"><span>Alaska Permanent Fund dividends</span><span class="dot-leader"></span></div></div><div class="s1-itag">8g</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8h" data-group="inc"><div class="s1-main"><div class="s1-num">8h</div><div class="s1-desc"><span>Jury duty pay</span><span class="dot-leader"></span></div></div><div class="s1-itag">8h</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8i" data-group="inc"><div class="s1-main"><div class="s1-num">8i</div><div class="s1-desc"><span>Prizes and awards</span><span class="dot-leader"></span></div></div><div class="s1-itag">8i</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8j" data-group="inc"><div class="s1-main"><div class="s1-num">8j</div><div class="s1-desc"><span>Activity not engaged in for profit income</span><span class="dot-leader"></span></div></div><div class="s1-itag">8j</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8k" data-group="inc"><div class="s1-main"><div class="s1-num">8k</div><div class="s1-desc"><span>Stock options</span><span class="dot-leader"></span></div></div><div class="s1-itag">8k</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="8l" data-group="inc"><div class="s1-main"><div class="s1-num">8l</div><div class="s1-desc"><span>Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property</span><span class="dot-leader"></span></div></div><div class="s1-itag">8l</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8m" data-group="inc"><div class="s1-main"><div class="s1-num">8m</div><div class="s1-desc"><span>Olympic and Paralympic medals and USOC prize money (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">8m</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8n" data-group="inc"><div class="s1-main"><div class="s1-num">8n</div><div class="s1-desc"><span>Section 951(a) inclusion (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">8n</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8o" data-group="inc"><div class="s1-main"><div class="s1-num">8o</div><div class="s1-desc"><span>Section 951A(a) inclusion (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">8o</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8p" data-group="inc"><div class="s1-main"><div class="s1-num">8p</div><div class="s1-desc"><span>Section 461(l) excess business loss adjustment</span><span class="dot-leader"></span></div></div><div class="s1-itag">8p</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8q" data-group="inc"><div class="s1-main"><div class="s1-num">8q</div><div class="s1-desc"><span>Taxable distributions from an ABLE account (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">8q</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8r" data-group="inc"><div class="s1-main"><div class="s1-num">8r</div><div class="s1-desc"><span>Scholarship and fellowship grants not reported on Form W-2</span><span class="dot-leader"></span></div></div><div class="s1-itag">8r</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="8s" data-group="inc"><div class="s1-main"><div class="s1-num">8s</div><div class="s1-desc"><span>Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d</span><span class="dot-leader"></span></div></div><div class="s1-itag">8s</div><div class="s1-iamt"><div class="paren-wrap">( <input type="text" inputmode="decimal" /> )</div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="8t" data-group="inc"><div class="s1-main"><div class="s1-num">8t</div><div class="s1-desc"><span>Pension or annuity from a nonqualifed deferred compensation plan or a nongovernmental section 457 plan</span><span class="dot-leader"></span></div></div><div class="s1-itag">8t</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="8u" data-group="inc"><div class="s1-main"><div class="s1-num">8u</div><div class="s1-desc"><span>Wages earned while incarcerated</span><span class="dot-leader"></span></div></div><div class="s1-itag">8u</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="8v" data-group="inc"><div class="s1-main"><div class="s1-num">8v</div><div class="s1-desc"><span>Digital assets received as ordinary income not reported elsewhere. See instructions</span><span class="dot-leader"></span></div></div><div class="s1-itag">8v</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" style="min-height:38px;" data-line="8z" data-group="inc"><div class="s1-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s1-num">8z</div><span>Other income. List type and amount:</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s1-itag">8z</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+
+      <div class="s1-row" data-line="9" data-group="tot"><div class="s1-main"><div class="s1-num">9</div><div class="s1-desc"><span>Total other income. Add lines 8a through 8z</span><span class="dot-leader"></span></div></div><div class="s1-tag">9</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row s1-row-tall s1-row-last" data-line="10" data-group="tot"><div class="s1-main"><div class="s1-num">10</div><div class="s1-desc"><span>Combine lines 1 through 7 and 9. This is your <strong>additional income.</strong> Enter here and on Form 1040, 1040-SR, or 1040-NR, line 8</span><span class="dot-leader"></span></div></div><div class="s1-tag">10</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <footer class="form-footer">
+        <div class="bold">For Paperwork Reduction Act Notice, see your tax return instructions.</div>
+        <div>Cat. No. 71479F</div>
+        <div><strong class="footer-form-num">Schedule 1 (Form 1040) 2026</strong> Created 4/24/26</div>
+      </footer>
+    </article>
+
+    <!-- PAGE 2: PART II ADJUSTMENTS TO INCOME -->
+    <article id="s1-page-2" class="form-page" aria-label="Schedule 1 Page 2">
+      <header class="p2-header">
+        <div>Schedule 1 (Form 1040) 2026</div>
+        <div>Page <strong class="p2-page-num">2</strong></div>
+      </header>
+
+      <div class="s1-part-bar" style="margin-top:2px;"><span class="s1-part-tag">Part II</span><span class="s1-part-title">Adjustments to Income</span></div>
+
+      <div class="s1-row" data-line="11" data-group="adj"><div class="s1-main"><div class="s1-num">11</div><div class="s1-desc"><span>Educator expenses</span><span class="dot-leader"></span></div></div><div class="s1-tag">11</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row s1-row-tall" data-line="12" data-group="adj"><div class="s1-main"><div class="s1-num">12</div><div class="s1-desc"><span>Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach Form 2106</span><span class="dot-leader"></span></div></div><div class="s1-tag">12</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="13" data-group="adj"><div class="s1-main"><div class="s1-num">13</div><div class="s1-desc"><span>Health savings account deduction. Attach Form 8889</span><span class="dot-leader"></span></div></div><div class="s1-tag">13</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row s1-row-tall" data-line="14" data-group="adj"><div class="s1-main"><div class="s1-num">14</div><div class="s1-desc"><span>Moving expenses for members of the Armed Forces and the intelligence community. Attach Form 3903. If claiming only storage fees (see instructions), check here <input type="checkbox" /></span><span class="dot-leader"></span></div></div><div class="s1-tag">14</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="15" data-group="adj"><div class="s1-main"><div class="s1-num">15</div><div class="s1-desc"><span>Deductible part of self-employment tax. Attach Schedule SE</span><span class="dot-leader"></span></div></div><div class="s1-tag">15</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="16" data-group="adj"><div class="s1-main"><div class="s1-num">16</div><div class="s1-desc"><span>Self-employed SEP, SIMPLE, and qualified plans</span><span class="dot-leader"></span></div></div><div class="s1-tag">16</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="17" data-group="adj"><div class="s1-main"><div class="s1-num">17</div><div class="s1-desc"><span>Self-employed health insurance deduction</span><span class="dot-leader"></span></div></div><div class="s1-tag">17</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="18" data-group="adj"><div class="s1-main"><div class="s1-num">18</div><div class="s1-desc"><span>Penalty on early withdrawal of savings</span><span class="dot-leader"></span></div></div><div class="s1-tag">18</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="19a" data-group="adj"><div class="s1-main"><div class="s1-num">19a</div><div class="s1-desc"><span>Alimony paid</span><span class="dot-leader"></span></div></div><div class="s1-tag">19a</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="19b" data-group="adj"><div class="s1-main"><div class="s1-num">19b</div><div class="s1-desc"><span>Recipient’s SSN</span><span class="dot-leader"></span><div class="ssn-box"><input class="ssn-part" maxlength="3" /><span class="ssn-sep"></span><input class="ssn-part" maxlength="2" /><span class="ssn-sep"></span><input class="ssn-part" maxlength="4" /></div></div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row" data-line="19c" data-group="adj"><div class="s1-main"><div class="s1-num">19c</div><div class="s1-desc"><span>Date of original divorce or separation agreement (see instructions):</span><input type="text" class="inline-input flex-1 ml-4" /></div></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row s1-row-tall" data-line="20" data-group="adj"><div class="s1-main"><div class="s1-num">20</div><div class="s1-desc"><span>IRA deduction. If you are married filing separately and lived apart from your spouse for the entire year (see instructions), check here <input type="checkbox" /></span><span class="dot-leader"></span></div></div><div class="s1-tag">20</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="21" data-group="adj"><div class="s1-main"><div class="s1-num">21</div><div class="s1-desc"><span>Student loan interest deduction</span><span class="dot-leader"></span></div></div><div class="s1-tag">21</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row" data-line="22" data-group="adj"><div class="s1-main"><div class="s1-num">22</div><div class="s1-desc"><span>Reserved for future use</span><span class="dot-leader"></span></div></div><div class="s1-tag">22</div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row" data-line="23" data-group="adj"><div class="s1-main"><div class="s1-num">23</div><div class="s1-desc"><span>Archer MSA deduction</span><span class="dot-leader"></span></div></div><div class="s1-tag">23</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div class="s1-row has-inner" data-line="24" data-group="adj"><div class="s1-main"><div class="s1-num">24</div><div class="s1-desc"><span>Other adjustments:</span></div></div><div class="s1-itag empty-tag"></div><div class="s1-iamt blank-amt"></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24a" data-group="adj"><div class="s1-main"><div class="s1-num">24a</div><div class="s1-desc"><span>Jury duty pay (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">24a</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="24b" data-group="adj"><div class="s1-main"><div class="s1-num">24b</div><div class="s1-desc"><span>Deductible expenses related to income reported on line 8l from the rental of personal property engaged in for profit</span><span class="dot-leader"></span></div></div><div class="s1-itag">24b</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="24c" data-group="adj"><div class="s1-main"><div class="s1-num">24c</div><div class="s1-desc"><span>Nontaxable amount of the value of Olympic and Paralympic medals and USOC prize money reported on line 8m</span><span class="dot-leader"></span></div></div><div class="s1-itag">24c</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24d" data-group="adj"><div class="s1-main"><div class="s1-num">24d</div><div class="s1-desc"><span>Reforestation amortization and expenses</span><span class="dot-leader"></span></div></div><div class="s1-itag">24d</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="24e" data-group="adj"><div class="s1-main"><div class="s1-num">24e</div><div class="s1-desc"><span>Repayment of supplemental unemployment benefits under the Trade Act of 1974</span><span class="dot-leader"></span></div></div><div class="s1-itag">24e</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24f" data-group="adj"><div class="s1-main"><div class="s1-num">24f</div><div class="s1-desc"><span>Contributions to section 501(c)(18)(D) pension plans</span><span class="dot-leader"></span></div></div><div class="s1-itag">24f</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24g" data-group="adj"><div class="s1-main"><div class="s1-num">24g</div><div class="s1-desc"><span>Contributions by certain chaplains to section 403(b) plans</span><span class="dot-leader"></span></div></div><div class="s1-itag">24g</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="24h" data-group="adj"><div class="s1-main"><div class="s1-num">24h</div><div class="s1-desc"><span>Attorney fees and court costs for actions involving certain unlawful discrimination claims (see instructions)</span><span class="dot-leader"></span></div></div><div class="s1-itag">24h</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner s1-row-tall" data-line="24i" data-group="adj"><div class="s1-main"><div class="s1-num">24i</div><div class="s1-desc"><span>Attorney fees and court costs you paid in connection with an award from the IRS for information you provided that helped the IRS detect tax law violations</span><span class="dot-leader"></span></div></div><div class="s1-itag">24i</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24j" data-group="adj"><div class="s1-main"><div class="s1-num">24j</div><div class="s1-desc"><span>Housing deduction from Form 2555</span><span class="dot-leader"></span></div></div><div class="s1-itag">24j</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" data-line="24k" data-group="adj"><div class="s1-main"><div class="s1-num">24k</div><div class="s1-desc"><span>Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)</span><span class="dot-leader"></span></div></div><div class="s1-itag">24k</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+      <div class="s1-row has-inner" style="min-height:42px;" data-line="24z" data-group="adj"><div class="s1-main" style="flex-direction:column;align-items:stretch;gap:2px;"><div style="display:flex;align-items:center;"><div class="s1-num">24z</div><span>Other adjustments. List type and amount:</span></div><input type="text" class="inline-input" style="margin-left:28px;" /></div><div class="s1-itag">24z</div><div class="s1-iamt"><input type="text" inputmode="decimal" /></div><div class="s1-tag empty-tag"></div><div class="s1-amt gray-amt"></div></div>
+
+      <div class="s1-row" data-line="25" data-group="tot"><div class="s1-main"><div class="s1-num">25</div><div class="s1-desc"><span>Total other adjustments. Add lines 24a through 24z</span><span class="dot-leader"></span></div></div><div class="s1-tag">25</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+      <div class="s1-row s1-row-tall s1-row-last" data-line="26" data-group="tot"><div class="s1-main"><div class="s1-num">26</div><div class="s1-desc"><span>Add lines 11 through 23 and 25. These are your <strong>adjustments to income.</strong> Enter here and on Form 1040, 1040-SR, or 1040-NR, line 10</span><span class="dot-leader"></span></div></div><div class="s1-tag">26</div><div class="s1-amt"><input type="text" inputmode="decimal" /></div></div>
+
+      <div style="text-align:right;font-size:8px;margin-top:4px;font-weight:700;">Schedule 1 (Form 1040) 2026</div>
+    </article>
+  </main>
+
+  <div id="tax-tooltip" class="tax-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-header"><div id="tt-line" class="tt-line"></div><span id="tt-badge" class="tt-badge"></span></div>
+    <p id="tt-desc" class="tt-desc"></p>
+    <div class="tt-meta"><div id="tt-flow"></div></div>
+    <div id="tt-tip" class="tt-tip"></div>
+  </div>
+
+  <script>
+(function () {
+  "use strict";
+  const GROUPS = {
+    inc: { label: "Part I: Additional Income", color: "#1d6fb8", summary: "Lines 1–9 collect additional income sources that total on Line 10 and flow into Form 1040, Line 8." },
+    adj: { label: "Part II: Adjustments", color: "#0f766e", summary: "Lines 11–25 collect above-the-line deductions that total on Line 26 and subtract on Form 1040, Line 10." },
+    tot: { label: "Schedule 1 Totals", color: "#4338ca", summary: "Line 10 → Form 1040 Line 8 (Additional Income). Line 26 → Form 1040 Line 10 (Adjustments to Income)." }
+  };
+
+  const LINE_PILLS = {
+    "1": [{ text: "1099-G", kind: "doc" }],
+    "3": [{ text: "Sch. C", kind: "sch" }],
+    "4": [{ text: "4797 / 4684", kind: "form" }],
+    "5": [{ text: "Sch. E", kind: "sch" }],
+    "6": [{ text: "Sch. F", kind: "sch" }],
+    "7": [{ text: "1099-G", kind: "doc" }],
+    "8b": [{ text: "W-2G", kind: "doc" }],
+    "8c": [{ text: "1099-C", kind: "doc" }],
+    "8d": [{ text: "Form 2555", kind: "form" }],
+    "8e": [{ text: "Form 8853", kind: "form" }],
+    "8f": [{ text: "Form 8889", kind: "form" }],
+    "9": [{ text: "Σ 8a–8z", kind: "calc" }],
+    "10": [{ text: "→ 1040 L8", kind: "to1040" }],
+    "12": [{ text: "Form 2106", kind: "form" }],
+    "13": [{ text: "Form 8889", kind: "form" }],
+    "14": [{ text: "Form 3903", kind: "form" }],
+    "15": [{ text: "Sch. SE", kind: "sch" }],
+    "18": [{ text: "1099-INT", kind: "doc" }],
+    "21": [{ text: "1098-E", kind: "doc" }],
+    "24j": [{ text: "Form 2555", kind: "form" }],
+    "25": [{ text: "Σ 24a–24z", kind: "calc" }],
+    "26": [{ text: "→ 1040 L10", kind: "to1040" }]
+  };
+
+  const LINE_INFO = {
+    "1": { title: "Line 1 — Taxable State/Local Tax Refunds", group: "inc", desc: "Taxable refunds of state/local income taxes if the taxpayer itemized and got a tax benefit in the prior year.", flow: "Adds into Line 10 → Form 1040 Line 8.", tip: "Not taxable if the taxpayer took the Standard Deduction last year." },
+    "2a": { title: "Line 2a — Alimony Received", group: "inc", desc: "Alimony received under divorce agreements executed BEFORE 2019 (and not modified to adopt post-2018 rules).", flow: "Adds into Line 10 → Form 1040 Line 8.", tip: "Enter the original divorce agreement date on Line 2b." },
+    "3": { title: "Line 3 — Business Income or (Loss)", group: "inc", desc: "Net profit or loss from Schedule C (sole proprietor, gig work, 1099-NEC).", flow: "Schedule C → Line 3 → Line 10 → Form 1040 Line 8.", tip: "Profit ≥ $400 also triggers Schedule SE (self-employment tax → Form 1040 Line 23)." },
+    "4": { title: "Line 4 — Other Gains or (Losses)", group: "inc", desc: "Business property sales (Form 4797) or casualty/theft gains (Form 4684).", flow: "Adds into Line 10 → Form 1040 Line 8.", tip: "Check Form 4797 or 4684 box as applicable." },
+    "5": { title: "Line 5 — Rental, Royalties, K-1 (Schedule E)", group: "inc", desc: "Income or loss from rentals, royalties, partnerships, S-corps, estates, and trusts.", flow: "Schedule E → Line 5 → Line 10 → Form 1040 Line 8.", tip: "Always confirm Schedule E is attached." },
+    "6": { title: "Line 6 — Farm Income or (Loss)", group: "inc", desc: "Net profit or loss from farming reported on Schedule F.", flow: "Schedule F → Line 6 → Line 10 → Form 1040 Line 8.", tip: "Check Schedule SE if farm net profit ≥ $400." },
+    "7": { title: "Line 7 — Unemployment Compensation", group: "inc", desc: "Total unemployment compensation from Form 1099-G, Box 1.", flow: "Adds into Line 10 → Form 1040 Line 8.", tip: "Check withholding in 1099-G Box 4 (goes on Form 1040 Line 25b)." },
+    "8b": { title: "Line 8b — Gambling Income", group: "inc", desc: "Gross gambling winnings (W-2G or other winnings).", flow: "Adds into Line 9 → Line 10 → Form 1040 Line 8.", tip: "Gambling losses can only be deducted on Schedule A if itemizing." },
+    "8c": { title: "Line 8c — Cancellation of Debt", group: "inc", desc: "Taxable canceled/forgiven debt (Form 1099-C) unless excluded via Form 982.", flow: "Adds into Line 9 → Line 10 → Form 1040 Line 8.", tip: "Insolvency/bankruptcy exclusions use Form 982." },
+    "8d": { title: "Line 8d — Foreign Earned Income Exclusion", group: "inc", desc: "Negative adjustment in parentheses from Form 2555.", flow: "Subtracts inside Line 9.", tip: "Always enter in parentheses as a negative number." },
+    "8s": { title: "Line 8s — Nontaxable Medicaid Waiver Payments", group: "inc", desc: "Excludes qualified difficulty-of-care payments already included on Form 1040 Line 1a/1d.", flow: "Subtracts inside Line 9.", tip: "Notice the parentheses — it reduces Line 9!" },
+    "9": { title: "Line 9 — Total Other Income", group: "tot", desc: "Sum of Lines 8a through 8z.", flow: "Feeds into Line 10.", tip: "Watch negative entries in parentheses (8a, 8d, 8s)." },
+    "10": { title: "Line 10 — Total Additional Income", group: "tot", desc: "Combines Lines 1–7 and 9.", flow: "Enter here AND on Form 1040, Line 8.", tip: "Key bridge line between Schedule 1 and Form 1040 Page 1." },
+    "11": { title: "Line 11 — Educator Expenses", group: "adj", desc: "Out-of-pocket qualified classroom expenses for eligible K–12 educators.", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Available even when taking the Standard Deduction." },
+    "13": { title: "Line 13 — HSA Deduction", group: "adj", desc: "Deductible Health Savings Account contributions (Form 8889).", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Attach Form 8889." },
+    "15": { title: "Line 15 — Deductible Part of SE Tax", group: "adj", desc: "Deductible half (50%) of self-employment tax from Schedule SE.", flow: "Schedule SE → Line 15 → Line 26 → Form 1040 Line 10.", tip: "Pairs directly with self-employment tax on Form 1040 Line 23." },
+    "17": { title: "Line 17 — Self-Employed Health Insurance", group: "adj", desc: "Health/dental/LTC insurance premiums for eligible self-employed filers.", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Limited to net profit from the business." },
+    "19a": { title: "Line 19a — Alimony Paid", group: "adj", desc: "Alimony paid under pre-2019 divorce agreements. Enter recipient SSN (19b) and date (19c).", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Missing recipient SSN on 19b is a common processing issue." },
+    "20": { title: "Line 20 — IRA Deduction", group: "adj", desc: "Deductible contributions to a Traditional IRA.", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Check MFS lived-apart box if applicable." },
+    "21": { title: "Line 21 — Student Loan Interest Deduction", group: "adj", desc: "Up to $2,500 of qualified student loan interest paid (Form 1098-E).", flow: "Adds into Line 26 → Form 1040 Line 10.", tip: "Not allowed for MFS filing status." },
+    "25": { title: "Line 25 — Total Other Adjustments", group: "tot", desc: "Sum of Lines 24a through 24z.", flow: "Feeds into Line 26.", tip: "Check 24z description if an amount is present." },
+    "26": { title: "Line 26 — Total Adjustments to Income", group: "tot", desc: "Combines Lines 11 through 23 and 25.", flow: "Enter here AND on Form 1040, Line 10 (subtracted from Line 9 to get AGI).", tip: "Key bridge line between Schedule 1 and Form 1040 AGI!" }
+  };
+
+  // --------------------------------------------------------------------------
+  // Black-Printed Schedule 1 Adjustment Reason Codes
+  // Source: Printed Schedule 1 RC sheet (tempFiles/IMG_1188 & IMG_1189)
+  // Clicking any badge copies ONLY the numeric code to the clipboard.
+  // --------------------------------------------------------------------------
+  const LINE_RC_CODES = {
+    "1": [{ label: "State Refund", code: "021" }],
+    "2a": [{ label: "Alimony", code: "021" }],
+    "3": [{ label: "Sch C", code: "012" }],
+    "4": [{ label: "Form 4797", code: "013" }],
+    "5": [{ label: "Sch E", code: "018" }],
+    "6": [{ label: "Sch F", code: "019" }],
+    "7": [{ label: "Unemp", code: "020" }],
+    "9": [{ label: "Other Inc", code: "021" }],
+    "10": [{ label: "To F1040 Ln 8", code: "" }],
+    "11": [{ label: "Educator Exp", code: "030" }],
+    "12": [{ label: "Form 2106", code: "030" }],
+    "13": [{ label: "Form 8889", code: "030" }],
+    "14": [{ label: "Form 3903", code: "030" }],
+    "15": [{ label: "Deduct SE Tax", code: "030" }],
+    "16": [{ label: "SEP/Simple", code: "025" }],
+    "17": [{ label: "SE Health Ins", code: "030" }],
+    "18": [{ label: "Early Withdraw", code: "027" }],
+    "19a": [{ label: "Alimony paid", code: "030" }],
+    "20": [{ label: "IRA Ded", code: "025" }],
+    "21": [{ label: "Student Loan", code: "030" }],
+    "23": [{ label: "MSA Ded", code: "030" }],
+    "25": [{ label: "Other Adj", code: "030" }],
+    "26": [{ label: "To F1040 Ln 10", code: "" }]
+  };
+
+  let toastTimer = null;
+  function showCopyToast(num) {
+    let toast = document.getElementById("copy-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "copy-toast";
+      toast.className = "copy-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = `Copied RC number: ${num}`;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1650);
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    if (cb) cb();
+  }
+
+  function copyNumberOnly(num, btn) {
+    if (!num) return;
+    const onCopied = () => {
+      if (btn) {
+        btn.classList.add("rc-copied");
+        setTimeout(() => btn.classList.remove("rc-copied"), 900);
+      }
+      showCopyToast(num);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(onCopied).catch(() => fallbackCopy(num, onCopied));
+    } else {
+      fallbackCopy(num, onCopied);
+    }
+  }
+
+  document.querySelectorAll(".s1-row[data-line]").forEach((row) => {
+    const items = LINE_RC_CODES[row.dataset.line];
+    if (!items || !items.length) return;
+    const desc = row.querySelector(".s1-desc");
+    if (!desc) return;
+    const strip = document.createElement("span");
+    strip.className = "rc-strip";
+    items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rc-btn";
+      if (item.code) {
+        btn.title = `Click to copy RC number only: ${item.code}`;
+        btn.innerHTML = `<span style="font-family:-apple-system,sans-serif;font-size:6px;opacity:0.86;">${item.label}</span> <span>${item.code}</span>`;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          copyNumberOnly(item.code, btn);
+        });
+      } else {
+        btn.disabled = true;
+        btn.style.cursor = "default";
+        btn.style.opacity = "0.9";
+        btn.textContent = item.label;
+      }
+      strip.appendChild(btn);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(strip, dot.nextSibling);
+    else desc.appendChild(strip);
+  });
+
+  // Inject source pills
+  document.querySelectorAll(".s1-row[data-line]").forEach((row) => {
+    const pills = LINE_PILLS[row.dataset.line];
+    if (!pills) return;
+    const desc = row.querySelector(".s1-desc");
+    if (!desc) return;
+    const wrap = document.createElement("span");
+    wrap.className = "line-pills";
+    pills.forEach((p) => {
+      const el = document.createElement("span");
+      el.className = "src-pill";
+      el.dataset.kind = p.kind;
+      el.textContent = p.text;
+      wrap.appendChild(el);
+    });
+    const dot = desc.querySelector(".dot-leader");
+    if (dot && dot.parentNode) dot.parentNode.insertBefore(wrap, dot);
+    else desc.appendChild(wrap);
+  });
+
+  // Floating drawer controls
+  const fabBtn = document.getElementById("fab-menu-btn");
+  const drawer = document.getElementById("guide-drawer");
+  const closeBtn = document.getElementById("drawer-close-btn");
+  function setOpen(open) {
+    drawer.classList.toggle("is-open", open);
+    fabBtn.setAttribute("aria-expanded", String(open));
+    drawer.setAttribute("aria-hidden", String(!open));
+  }
+  fabBtn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!drawer.classList.contains("is-open")); });
+  closeBtn.addEventListener("click", () => setOpen(false));
+  drawer.addEventListener("click", (e) => e.stopPropagation());
+  drawer.querySelectorAll("a.drawer-btn").forEach((a) => a.addEventListener("click", () => { if ((a.getAttribute("href") || "").startsWith("#")) setOpen(false); }));
+  document.addEventListener("click", () => { if (drawer.classList.contains("is-open")) setOpen(false); });
+
+  document.getElementById("toggle-color-guide").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("color-guide-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Color Guide: On" : "Color Guide: Off";
+  });
+  document.getElementById("toggle-pills").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("pills-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Source Pills: On" : "Source Pills: Off";
+  });
+  document.getElementById("toggle-tooltips").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("tooltips-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "Tooltips: On" : "Tooltips: Off";
+    if (!on) tt.classList.remove("visible");
+  });
+  document.getElementById("toggle-shading").addEventListener("click", (e) => {
+    const off = document.body.classList.toggle("no-field-tint");
+    e.currentTarget.setAttribute("aria-pressed", String(!off));
+    e.currentTarget.textContent = off ? "Field Tint: Off" : "Field Tint: On";
+  });
+  document.getElementById("toggle-rc").addEventListener("click", (e) => {
+    const on = document.body.classList.toggle("rc-on");
+    e.currentTarget.setAttribute("aria-pressed", String(on));
+    e.currentTarget.textContent = on ? "RC / IRM: On" : "RC / IRM: Off";
+  });
+  document.getElementById("clear-form").addEventListener("click", () => {
+    document.querySelectorAll("input").forEach((el) => { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
+  });
+  document.getElementById("print-form").addEventListener("click", () => window.print());
+
+  // Group filter
+  const chips = Array.from(document.querySelectorAll(".guide-chip"));
+  const summary = document.getElementById("guide-summary");
+  let activeGroup = null;
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const k = c.dataset.group;
+    activeGroup = (k === "all" || activeGroup === k) ? null : k;
+    document.body.classList.toggle("has-group-filter", Boolean(activeGroup));
+    document.querySelectorAll(".s1-row[data-group]").forEach((r) => r.classList.toggle("is-group-match", r.dataset.group === activeGroup));
+    chips.forEach((ch) => ch.classList.toggle("active", ch.dataset.group === activeGroup));
+    summary.innerHTML = activeGroup && GROUPS[activeGroup]
+      ? `<strong>${GROUPS[activeGroup].label}:</strong> ${GROUPS[activeGroup].summary}`
+      : `<strong>Schedule 1 Flow:</strong> Part I Total (Line 10) → Form 1040 Line 8 · Part II Total (Line 26) → Form 1040 Line 10.`;
+  }));
+
+  // Tooltip engine
+  const tt = document.getElementById("tax-tooltip");
+  const ttLine = document.getElementById("tt-line");
+  const ttBadge = document.getElementById("tt-badge");
+  const ttDesc = document.getElementById("tt-desc");
+  const ttFlow = document.getElementById("tt-flow");
+  const ttTip = document.getElementById("tt-tip");
+  function posTT(x, y) {
+    const pad = 14, tw = tt.offsetWidth || 325, th = tt.offsetHeight || 140;
+    let l = x + 16, t = y + 14;
+    if (l + tw + pad > window.innerWidth) l = x - tw - 16;
+    if (l < pad) l = pad;
+    if (t + th + pad > window.innerHeight) t = Math.max(pad, y - th - 14);
+    tt.style.left = l + "px"; tt.style.top = t + "px";
+  }
+  document.addEventListener("mouseover", (e) => {
+    if (!document.body.classList.contains("tooltips-on")) return;
+    const row = e.target.closest && e.target.closest(".s1-row[data-line]");
+    const info = row && LINE_INFO[row.dataset.line];
+    if (!info) return tt.classList.remove("visible");
+    const grp = GROUPS[info.group] || { label: "Schedule 1", color: "#1d6fb8" };
+    ttLine.textContent = info.title;
+    ttBadge.textContent = grp.label;
+    ttBadge.style.background = grp.color;
+    tt.style.borderTopColor = grp.color;
+    ttDesc.textContent = info.desc;
+    ttFlow.innerHTML = `<strong>How it connects:</strong> ${info.flow}`;
+    ttTip.innerHTML = `<strong>CSR Tip:</strong> ${info.tip}`;
+    tt.classList.add("visible");
+    posTT(e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", (e) => { if (tt.classList.contains("visible")) posTT(e.clientX, e.clientY); });
+  document.addEventListener("mouseleave", () => tt.classList.remove("visible"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer.classList.contains("is-open")) setOpen(false); });
+})();
+  </script>
+</body>
+</html>

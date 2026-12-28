@@ -1,0 +1,1506 @@
+/* ==========================================================================
+   IRS Form 1040 (2026) — Exact HTML Replica Stylesheet
+   US Letter proportions: 816px × 1056px (8.5in × 11in at 96dpi)
+   ========================================================================== */
+
+:root {
+  --page-w: 816px;
+  --page-h: 1056px;
+  --pad-x: 42px;
+  --pad-top: 20px;
+  --pad-bottom: 16px;
+
+  --ink: #000000;
+  --muted: #222222;
+  --field-tint: #ebf4fa;
+  --field-tint-focus: #dceef8;
+  --blocked-gray: #c9cdd0;
+  --rule-thin: 0.75px solid #000000;
+  --rule-med: 1px solid #000000;
+  --rule-thick: 1.5px solid #000000;
+  --rule-heavy: 2px solid #000000;
+
+  --margin-col-w: 82px;
+  --tag-col-w: 28px;
+  --amt-col-w: 112px;
+  --inner-tag-w: 28px;
+  --inner-amt-w: 102px;
+}
+
+body.no-field-tint {
+  --field-tint: #ffffff;
+  --field-tint-focus: #f4f9fd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #e5e8ec;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   App Toolbar (hidden in print)
+   ========================================================================== */
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #142132;
+  color: #f4f7fb;
+  border-bottom: 1px solid #26384f;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toolbar-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #2f7bb8;
+  color: #ffffff;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.toolbar-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolbar-meta {
+  font-size: 12px;
+  color: #9fb3c9;
+  white-space: nowrap;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  color: #edf3f9;
+  background: #21344b;
+  border: 1px solid #38516e;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.toolbar-btn:hover {
+  background: #2b435f;
+  border-color: #4f6f94;
+}
+
+.toolbar-btn-primary {
+  background: #2f7bb8;
+  border-color: #2f7bb8;
+  font-weight: 600;
+}
+
+.toolbar-btn-primary:hover {
+  background: #26699e;
+  border-color: #26699e;
+}
+
+@media (max-width: 1440px) {
+  .toolbar-meta {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Desk & Form Page Sheet
+   ========================================================================== */
+.desk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 16px 48px;
+}
+
+.form-page {
+  width: var(--page-w);
+  min-height: var(--page-h);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: #000000;
+  font-size: 9px;
+  line-height: 1.15;
+  scroll-margin-top: 62px;
+}
+
+/* ==========================================================================
+   Generic Form Primitives
+   ========================================================================== */
+.bold { font-weight: 700; }
+.ml-3 { margin-left: 3px; }
+.ml-4 { margin-left: 4px; }
+.ml-6 { margin-left: 6px; }
+.ml-8 { margin-left: 8px; }
+.ml-10 { margin-left: 10px; }
+.ml-12 { margin-left: 12px; }
+.ml-24 { margin-left: 24px; }
+.mr-3 { margin-right: 3px; }
+.mr-4 { margin-right: 4px; }
+.mt-1 { margin-top: 2px; }
+.flex-1 { flex: 1 1 auto; min-width: 0; }
+
+input[type="text"],
+input[type="email"] {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #0a2540;
+  background: var(--field-tint);
+  border: none;
+  outline: none;
+  font-size: 10px;
+  line-height: 1;
+  padding: 1px 3px;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+  background: var(--field-tint-focus);
+  box-shadow: inset 0 0 0 1px #5fa4d6;
+}
+
+/* Authentic crisp square IRS checkboxes */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  margin: 0 3px 0 0;
+  border: 0.9px solid #000000;
+  background: var(--field-tint);
+  border-radius: 0;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: -1.5px;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 6.5px;
+  height: 6.5px;
+  background: #000000;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 1.5px solid #2f7bb8;
+  outline-offset: 1px;
+}
+
+.cb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cb-inline {
+  margin: 0 2px;
+  vertical-align: -1.5px;
+}
+
+.cb-right {
+  margin-left: 6px;
+  margin-right: 4px;
+}
+
+.inline-input {
+  height: 13px;
+  padding: 0 3px;
+  vertical-align: middle;
+}
+
+.cell-input {
+  width: 100%;
+  height: 16px;
+  font-size: 10.5px;
+  padding: 1px 4px;
+}
+
+.field-caption {
+  font-size: 8px;
+  line-height: 1.1;
+  padding: 2px 3px 1px;
+  color: #000;
+}
+
+.field-caption-sm {
+  font-size: 7.5px;
+  line-height: 1.05;
+  padding: 1px 3px;
+}
+
+.dot-leader {
+  flex: 1 1 auto;
+  min-width: 8px;
+  height: 1px;
+  margin: 0 4px;
+  align-self: flex-end;
+  margin-bottom: 3px;
+  border-bottom: 1.1px dotted #000;
+}
+
+/* ==========================================================================
+   PAGE 1 HEADER
+   ========================================================================== */
+.p1-header {
+  display: grid;
+  grid-template-columns: 74px 1fr 78px 98px 168px;
+  align-items: end;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 2px;
+  gap: 0;
+}
+
+.p1-form-id {
+  display: flex;
+  align-items: flex-end;
+  line-height: 1;
+  padding-bottom: 1px;
+}
+
+.p1-form-word {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  margin-right: 1px;
+  margin-bottom: 3px;
+}
+
+.p1-form-num {
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.86;
+}
+
+.p1-title-block {
+  padding-left: 6px;
+  padding-bottom: 2px;
+}
+
+.p1-dept {
+  font-size: 7.6px;
+  line-height: 1.2;
+}
+
+.p1-main-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.p1-year-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: var(--rule-med);
+  border-right: var(--rule-med);
+  height: 36px;
+  margin-bottom: -2px;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.year-outline {
+  color: #ffffff;
+  -webkit-text-stroke: 1.15px #000000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.year-solid {
+  color: #000000;
+}
+
+.p1-omb {
+  font-size: 7.7px;
+  text-align: center;
+  padding-bottom: 4px;
+  border-right: var(--rule-med);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.p1-irs-use {
+  font-size: 7.2px;
+  text-align: center;
+  padding-bottom: 4px;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+
+/* Tax Year Row */
+.p1-taxyear-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--rule-med);
+  min-height: 18px;
+  font-size: 8.3px;
+}
+
+.p1-taxyear-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  padding-right: 6px;
+}
+
+.w-taxyear-start { width: 88px; }
+.w-taxyear-end { width: 88px; }
+.w-taxyear-yy { width: 28px; }
+
+.p1-taxyear-right {
+  border-left: var(--rule-med);
+  padding: 2px 2px 2px 8px;
+  font-size: 8px;
+  white-space: nowrap;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Special Indicator Rows */
+.p1-special-rows {
+  border-bottom: var(--rule-med);
+}
+
+.p1-special-row1 {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  border-bottom: var(--rule-thin);
+  font-size: 8.2px;
+  padding: 1px 0;
+}
+
+.p1-deceased-group {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-left: 1px dotted #000;
+  padding-left: 8px;
+}
+
+.date-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 8px;
+  color: #555;
+}
+
+.mini-date {
+  width: 21px;
+  height: 12px;
+  text-align: center;
+  font-size: 7.5px !important;
+  padding: 0 1px !important;
+  background: transparent !important;
+  color: #555 !important;
+}
+
+.mini-year {
+  width: 30px;
+}
+
+.p1-special-row2 {
+  display: grid;
+  grid-template-columns: 234px 1fr;
+  min-height: 16px;
+  font-size: 8.2px;
+}
+
+.p1-other-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 4px 1px 0;
+  border-right: 1px dotted #000;
+}
+
+.p1-other-right {
+  background: var(--field-tint);
+}
+
+/* ==========================================================================
+   PAGE 1 IDENTITY & ADDRESS GRID
+   ========================================================================== */
+.p1-identity {
+  border-bottom: var(--rule-med);
+}
+
+.id-row {
+  display: grid;
+  grid-template-columns: 266px 1fr 150px;
+  border-bottom: var(--rule-thin);
+}
+
+.id-row-last {
+  border-bottom: none;
+}
+
+.id-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 29.5px;
+  border-right: var(--rule-thin);
+}
+
+.id-cell:last-child {
+  border-right: none;
+}
+
+.id-ssn {
+  justify-content: space-between;
+}
+
+.ssn-box {
+  display: flex;
+  align-items: center;
+  height: 17px;
+  background: var(--field-tint);
+  width: 100%;
+}
+
+.ssn-box-inline {
+  width: 120px;
+  height: 16px;
+  border: 0.75px solid #000;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.ssn-part {
+  height: 100%;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 0 2px;
+  background: transparent;
+}
+
+.ssn-3 { width: 35%; }
+.ssn-2 { width: 25%; }
+.ssn-4 { width: 40%; }
+
+.ssn-sep {
+  width: 0;
+  height: 12px;
+  border-left: 1px dashed #333;
+  flex-shrink: 0;
+}
+
+/* Address Block + Right Side Panel */
+.id-addr-wrap {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+}
+
+.id-addr-left {
+  border-right: var(--rule-thin);
+}
+
+.id-addr-left .id-row:nth-child(1) {
+  grid-template-columns: 1fr 56px;
+}
+
+.id-addr-left .id-row:nth-child(2) {
+  grid-template-columns: 1fr 68px 80px;
+}
+
+.id-addr-left .id-row:nth-child(3) {
+  grid-template-columns: 1fr 158px 118px;
+}
+
+.id-addr-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.main-home-box {
+  padding: 2px 3px 3px 4px;
+  border-bottom: var(--rule-thin);
+  font-size: 7.4px;
+  line-height: 1.15;
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+}
+
+.mh-text {
+  position: relative;
+}
+
+.mh-cb {
+  margin: 0 0 0 4px;
+  vertical-align: -2px;
+}
+
+.pec-box {
+  flex: 1;
+  padding: 2px 4px 3px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pec-title {
+  font-size: 7.9px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pec-text {
+  font-size: 7px;
+  line-height: 1.12;
+  margin-top: 1px;
+}
+
+.pec-cbs {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 2px;
+  font-size: 8.5px;
+}
+
+/* ==========================================================================
+   SHARED BAND LAYOUT (Left Margin Label + Main Body)
+   ========================================================================== */
+.p1-band,
+.p2-band {
+  display: grid;
+  grid-template-columns: var(--margin-col-w) 1fr;
+  border-bottom: var(--rule-med);
+}
+
+.band-margin {
+  padding: 3px 5px 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.band-title {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.band-note {
+  font-size: 7.5px;
+  line-height: 1.15;
+  margin-top: 3px;
+}
+
+.band-body {
+  min-width: 0;
+}
+
+/* Filing Status */
+.p1-filing-status .band-body {
+  padding: 2px 0 3px 4px;
+  font-size: 8.3px;
+}
+
+.fs-row1 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.fs-mfs-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.fs-mfs-line {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 1px;
+  padding-left: 14px;
+}
+
+.fs-row2 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fs-hoh-qss {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 156px;
+}
+
+.fs-brace {
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 0.85;
+  margin: -2px 2px 0 -2px;
+  color: #000;
+}
+
+.fs-child-wrap {
+  flex: 1;
+  min-width: 0;
+  font-size: 8.2px;
+}
+
+.fs-child-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+/* Other Information */
+.p1-other-info .band-body {
+  font-size: 7.95px;
+}
+
+.oi-row {
+  border-bottom: var(--rule-thin);
+  padding: 2px 0 2px 4px;
+  line-height: 1.2;
+}
+
+.oi-last {
+  border-bottom: none;
+}
+
+.oi-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.oi-name-input {
+  width: 242px;
+  margin-left: 4px;
+}
+
+.oi-digital {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.oi-digital-text {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.oi-yn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   DEPENDENTS TABLE
+   ========================================================================== */
+.dep-margin {
+  justify-content: flex-start;
+}
+
+.dep-more {
+  margin-top: 14px;
+  font-size: 7.4px;
+  line-height: 1.15;
+}
+
+.dep-more-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 1px;
+}
+
+.dot-leader-inline {
+  display: inline-block;
+  width: 16px;
+  border-bottom: 1.1px dotted #000;
+  margin-bottom: -3px;
+}
+
+.dep-body {
+  border-left: var(--rule-thin);
+}
+
+.dep-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 7.8px;
+}
+
+.dep-col-label { width: 78px; }
+.dep-col { width: calc((100% - 78px) / 4); }
+
+.dep-table th {
+  font-size: 8.1px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 2px;
+  border-bottom: var(--rule-thin);
+  border-right: var(--rule-thin);
+}
+
+.dep-table th:last-child,
+.dep-table td:last-child {
+  border-right: none;
+}
+
+.dep-table td {
+  border-bottom: var(--rule-thin);
+  border-right: var(--rule-thin);
+  padding: 0;
+  vertical-align: middle;
+}
+
+.dep-lbl {
+  padding: 2px 3px !important;
+  font-size: 7.6px;
+  line-height: 1.1;
+}
+
+.dep-lbl-small {
+  font-size: 6.9px;
+}
+
+.dep-table td.dep-text-cell,
+.dep-text-row td:not(.dep-lbl) {
+  background: var(--field-tint);
+}
+
+.dep-input {
+  width: 100%;
+  height: 15px;
+  font-size: 8.8px;
+  padding: 0 3px;
+  background: transparent;
+}
+
+.dep-ssn {
+  display: flex;
+  align-items: center;
+  height: 15px;
+  background: transparent;
+}
+
+.dep-sub {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 3px;
+  font-size: 7.6px;
+}
+
+.dep-sub input[type="checkbox"] {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+}
+
+.dep-two {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 1px;
+  padding: 1.5px 2px;
+  font-size: 6.8px;
+  line-height: 1.04;
+}
+
+.dep-stack {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.dep-stack input[type="checkbox"] {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  margin-top: 1px;
+}
+
+.dep-bottom-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 3px 4px 3px 5px;
+  font-size: 7.5px;
+  line-height: 1.12;
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   MARGIN CALLOUT BOXES
+   ========================================================================== */
+.callout-box {
+  border: 0.9px solid #000;
+  border-radius: 7px;
+  padding: 4px 5px;
+  font-size: 7.4px;
+  line-height: 1.15;
+  width: 76px;
+  background: #fff;
+}
+
+.income-attach {
+  margin-top: 6px;
+  font-size: 7.4px;
+  line-height: 1.18;
+}
+
+.income-no-w2 {
+  margin-top: 4px;
+  font-size: 7.2px;
+  line-height: 1.16;
+}
+
+.callout-schb {
+  margin-top: 66px;
+}
+
+.callout-std {
+  margin-top: 18px;
+  font-size: 7.05px;
+  line-height: 1.12;
+  padding: 4px 4px;
+}
+
+.callout-std-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.callout-std ul {
+  margin: 0;
+  padding-left: 9px;
+}
+
+.callout-std li {
+  margin-bottom: 2.5px;
+}
+
+.callout-eic {
+  margin-top: 60px;
+}
+
+.callout-sch3a {
+  margin-top: 34px;
+}
+
+.refund-dd-note {
+  margin-top: 12px;
+  font-size: 7.3px;
+  line-height: 1.15;
+}
+
+.sign-note {
+  margin-top: 12px;
+  font-size: 7.2px;
+  line-height: 1.15;
+}
+
+/* ==========================================================================
+   NUMBERED LINE ROWS (Income, Tax & Credits, Payments, Refund, Amount Owe)
+   ========================================================================== */
+.lines-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.line-row.no-right-amt .line-desc {
+  padding-right: 0;
+}
+
+.line-row {
+  display: grid;
+  grid-template-columns: 24px 1fr var(--tag-col-w) var(--amt-col-w);
+  min-height: 16.5px;
+  border-bottom: 0.65px solid #e1e6ea;
+  align-items: stretch;
+  font-size: 8.45px;
+}
+
+.line-row.has-gray-col {
+  grid-template-columns: 24px 1fr var(--inner-tag-w) var(--inner-amt-w) var(--tag-col-w) var(--amt-col-w);
+}
+
+.line-row-last {
+  border-bottom: none;
+}
+
+.line-row-tall {
+  min-height: 27px;
+}
+
+/* Slightly tighter line rhythm on Page 2 to match official 38-line density */
+.p2-band .line-row {
+  min-height: 15.2px;
+}
+
+.p2-band .line-row-tall {
+  min-height: 24px;
+}
+
+.p2-band .line-row-former-spouse {
+  min-height: 20px;
+}
+
+.p2-band .dd-row {
+  min-height: 17px;
+}
+
+.p2-band .line-amt input,
+.p2-band .inner-col-amt input {
+  min-height: 14.5px;
+}
+
+.line-num {
+  font-weight: 700;
+  font-size: 8.4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 2px;
+  white-space: nowrap;
+}
+
+.line-desc {
+  display: flex;
+  align-items: center;
+  padding: 0 3px 0 2px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.line-tag,
+.inner-col-tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 8.1px;
+  border-left: var(--rule-thin);
+  border-right: var(--rule-thin);
+  background: #ffffff;
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+}
+
+.line-tag.empty-tag,
+.inner-col-tag.empty-tag {
+  border-bottom-color: transparent;
+}
+
+.line-row.no-right-amt .line-tag.empty-tag {
+  border-left: none;
+  border-right: none;
+}
+
+.line-amt,
+.inner-col-amt {
+  display: flex;
+  align-items: stretch;
+  border-bottom: var(--rule-thin);
+  margin-bottom: -0.6px;
+  background: var(--field-tint);
+}
+
+.line-amt input,
+.inner-col-amt input {
+  width: 100%;
+  height: 100%;
+  min-height: 15.5px;
+  text-align: right;
+  font-size: 9.2px;
+  padding: 0 4px;
+}
+
+.line-amt.blank-amt,
+.inner-col-amt.blank-amt {
+  background: #ffffff;
+  border-bottom-color: transparent;
+}
+
+.line-amt.gray-amt {
+  background: var(--blocked-gray);
+  border-bottom: none;
+  border-left: var(--rule-thin);
+}
+
+.line-row.has-gray-col .line-tag.empty-tag {
+  border-left: none;
+  border-right: none;
+}
+
+/* Split description lines (1i, 2a/2b, 3a/3b, 4a/4b, 5a/5b, 6a/6b) */
+.inner-amt-group {
+  display: inline-flex;
+  align-items: stretch;
+  height: 100%;
+  margin-left: 2px;
+  margin-right: 4px;
+}
+
+.inner-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  font-weight: 700;
+  font-size: 8.1px;
+  border-left: var(--rule-thin);
+  border-right: var(--rule-thin);
+  border-bottom: var(--rule-thin);
+  background: #fff;
+}
+
+.inner-amt,
+.split-amt {
+  width: 82px;
+  height: 100%;
+  min-height: 15.5px;
+  border-bottom: var(--rule-thin) !important;
+  text-align: right;
+  padding: 0 3px;
+}
+
+.split-desc {
+  padding-right: 0;
+}
+
+.split-left {
+  display: flex;
+  align-items: center;
+  width: 158px;
+  flex-shrink: 0;
+}
+
+.split-right {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding-left: 10px;
+}
+
+.sub-num {
+  margin-right: 6px;
+  font-size: 8.4px;
+}
+
+.check-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+}
+
+.w-check-other {
+  width: 58px;
+}
+
+/* Former spouse SSN row inside Payments */
+.line-row-former-spouse {
+  min-height: 22px;
+}
+
+.former-spouse-desc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.9px;
+  line-height: 1.1;
+  padding-right: 4px;
+}
+
+.fs-ssn-text {
+  padding-left: 12px;
+}
+
+/* Age / Blindness grid (Line 12d) */
+.age-blind-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px 2px;
+}
+
+.ab-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ab-who {
+  display: inline-block;
+  width: 38px;
+}
+
+/* ==========================================================================
+   DIRECT DEPOSIT DIGIT BOXES
+   ========================================================================== */
+.dd-row {
+  min-height: 18.5px;
+}
+
+.dd-desc {
+  gap: 2px;
+}
+
+.digit-boxes {
+  display: inline-flex;
+  border: 0.75px solid #000;
+  height: 14px;
+  background: var(--field-tint);
+}
+
+.digit-boxes input {
+  width: 15px;
+  height: 100%;
+  text-align: center;
+  padding: 0;
+  border-right: 0.6px solid #4a5560;
+  font-size: 9px;
+  font-weight: 600;
+  background: transparent;
+}
+
+.digit-boxes input:last-child {
+  border-right: none;
+}
+
+.digit-boxes-wide input {
+  width: 15.5px;
+}
+
+.digit-boxes-pin input {
+  width: 18px;
+}
+
+.digit-boxes-ippin {
+  height: 17px;
+  margin-left: auto;
+}
+
+.digit-boxes-ippin input {
+  width: 16.5px;
+}
+
+.dd-type {
+  display: inline-flex;
+  align-items: center;
+  font-size: 8.2px;
+  margin-left: 4px;
+}
+
+/* ==========================================================================
+   PAGE 2 HEADER & BOTTOM SECTIONS
+   ========================================================================== */
+.p2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: var(--rule-heavy);
+  padding-bottom: 2px;
+  margin-bottom: 0;
+  font-size: 8.6px;
+}
+
+.p2-page-num {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Third Party Designee */
+.tpd-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.tpd-top {
+  display: flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-bottom: var(--rule-thin);
+  font-size: 8.3px;
+  min-height: 18px;
+}
+
+.tpd-bottom {
+  display: grid;
+  grid-template-columns: 1fr 145px 228px;
+  min-height: 27px;
+}
+
+.tpd-cell {
+  display: flex;
+  align-items: center;
+  border-right: var(--rule-thin);
+  padding-right: 4px;
+}
+
+.tpd-cell:last-child {
+  border-right: none;
+  justify-content: space-between;
+}
+
+/* Sign Here */
+.sign-jurat {
+  font-size: 7.35px;
+  line-height: 1.15;
+  padding: 2px 4px 3px;
+  border-bottom: var(--rule-thin);
+}
+
+.sign-row {
+  display: grid;
+  grid-template-columns: 1.55fr 0.6fr 1.05fr 188px;
+  border-bottom: var(--rule-thin);
+  min-height: 26px;
+}
+
+.sign-row-last {
+  grid-template-columns: 1.55fr 2.15fr;
+  border-bottom: none;
+  min-height: 21px;
+}
+
+.sign-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: var(--rule-thin);
+}
+
+.sign-cell:last-child {
+  border-right: none;
+}
+
+.sign-ippin {
+  padding: 1px 3px 2px;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ippin-label {
+  font-size: 6.8px;
+  line-height: 1.06;
+}
+
+/* Paid Preparer Use Only */
+.prep-row {
+  display: grid;
+  grid-template-columns: 1fr 176px;
+  border-bottom: var(--rule-thin);
+  min-height: 19px;
+}
+
+.prep-row-1 {
+  grid-template-columns: 1.25fr 1.55fr 0.55fr 0.6fr 86px;
+  min-height: 26px;
+}
+
+.prep-row-last {
+  border-bottom: none;
+}
+
+.prep-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: var(--rule-thin);
+}
+
+.prep-cell:last-child {
+  border-right: none;
+}
+
+.prep-self {
+  padding: 1px 3px;
+  justify-content: flex-start;
+  font-size: 7.9px;
+}
+
+.prep-firm-wide,
+.prep-firm-side {
+  flex-direction: row;
+  align-items: center;
+  padding: 0 3px 0 3px;
+  gap: 4px;
+}
+
+.field-caption-inline {
+  font-size: 7.9px;
+  white-space: nowrap;
+}
+
+.cell-input-inline {
+  flex: 1;
+  min-width: 0;
+  height: 15px;
+}
+
+/* ==========================================================================
+   PAGE FOOTERS
+   ========================================================================== */
+.form-footer {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 7.6px;
+  line-height: 1.1;
+}
+
+.footer-form-num {
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.footer-created {
+  font-size: 7px;
+  color: #333;
+  margin-left: 2px;
+}
+
+.footer-freefile {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.freefile-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #1d4e7a;
+  color: #ffffff;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 8px;
+  border-radius: 8px;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Phase 2 Ready Subtle Hover (disabled by default until Phase 2 toggle)
+   ========================================================================== */
+body.learning-mode [data-line]:hover {
+  outline: 1px dashed rgba(47, 123, 184, 0.55);
+}
+
+/* ==========================================================================
+   Print Styles — Prints as exact 2-page US Letter Form 1040
+   ========================================================================== */
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+
+  .app-toolbar {
+    display: none !important;
+  }
+
+  .desk {
+    padding: 0;
+    gap: 0;
+  }
+
+  .form-page {
+    box-shadow: none;
+    width: 8.5in;
+    height: 11in;
+    min-height: 11in;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .form-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
