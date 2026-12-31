@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDRS Combined Study Guide: DDBCK, DDBKD, IMFOBT, IMFOLE, IMFOLI, IMFOLR, IMFOLT, INOLES</title>
+    <!-- Tailwind CSS for responsive layout and modern UI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter for UI, JetBrains Mono for 3270 terminal feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .font-terminal {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        /* Category Color Tokens */
+        .cat-cmd  { color: #38bdf8; }       /* Cyan: Commands & Headers */
+        .cat-id   { color: #facc15; }       /* Yellow: Identifiers & DLNs */
+        .cat-addr { color: #f472b6; }       /* Pink: Address & Entity Fields */
+        .cat-dt   { color: #4ade80; }       /* Green: Dates & Cycles */
+        .cat-amt  { color: #34d399; }       /* Emerald: Balances & Amounts */
+        .cat-gold { color: #fbbf24; }       /* Amber/Gold: Return Amounts */
+        .cat-flg  { color: #d8b4fe; }       /* Purple: Indicators & Codes */
+        .cat-tc   { color: #fb923c; }       /* Orange: TCs, Notes & Tags */
+        .cat-ret  { color: #2dd4bf; }       /* Teal: Schedules & Return Lines */
+        .cat-hdr  { color: #94a3b8; }       /* Slate: Column Headers & Labels */
+
+        /* DDBCK & DDBKD PRE-based terminal tokens */
+        .idrs-token-pre {
+            cursor: help;
+            border-radius: 3px;
+            padding: 0 2px;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.28);
+        }
+        .idrs-token-pre:hover,
+        .idrs-token-pre:focus {
+            background-color: rgba(56, 189, 248, 0.22);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+            outline: none;
+        }
+
+        /* Exact 3270 character-matrix grid renderer */
+        .matrix-screen {
+            display: flex;
+            flex-direction: column;
+            width: fit-content;
+            min-width: 100%;
+            font-size: 12px;
+            line-height: 1.65;
+            user-select: text;
+        }
+        @media (min-width: 640px) {
+            .matrix-screen {
+                font-size: 13px;
+            }
+        }
+        .matrix-row {
+            display: grid;
+            grid-template-columns: repeat(var(--cols, 84), 1ch);
+            white-space: nowrap;
+            width: fit-content;
+            position: relative;
+        }
+        .matrix-cell {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1ch;
+            height: 1.65em;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .matrix-screen.show-guides .matrix-cell {
+            box-shadow: inset 1px 0 0 rgba(56, 189, 248, 0.12);
+        }
+        .matrix-screen.show-guides .matrix-cell[data-col-mod-8="0"] {
+            box-shadow: inset 1px 0 0 rgba(56, 189, 248, 0.34);
+        }
+        .matrix-screen.show-guides .matrix-row:hover {
+            background-color: rgba(148, 163, 184, 0.06);
+        }
+        .matrix-cell.idrs-token {
+            cursor: help;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.32);
+        }
+        .matrix-cell.idrs-token-start {
+            border-top-left-radius: 3px;
+            border-bottom-left-radius: 3px;
+        }
+        .matrix-cell.idrs-token-end {
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        .matrix-cell.idrs-token:hover,
+        .matrix-cell.idrs-token:focus {
+            background-color: rgba(56, 189, 248, 0.25);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+            outline: none;
+            z-index: 2;
+        }
+
+        /* Custom scrollbar for terminal */
+        .terminal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 4px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Jump pill active state */
+        .jump-pill.active {
+            background-color: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.8);
+            color: #e0f2fe;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+        }
+
+        /* Command section scroll margin so sticky nav never overlaps */
+        .cmd-section {
+            scroll-margin-top: 118px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .cmd-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .terminal-card {
+                background: #0b101b !important;
+                color: #f8fafc !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                box-shadow: none !important;
+            }
+            .notes-card {
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body id="top" class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+                        IDRS Combined Study Guide
+                    </h1>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-xs font-medium text-sky-300">
+                        8 Unique Commands
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                        PII Redacted / Dummy Data Only
+                    </span>
+                </div>
+                <p class="mt-1 text-sm text-slate-400">
+                    Unified 3270/terminal reference combining DDBCK, DDBKD, IMFOBT, IMFOLE, IMFOLI, IMFOLR, IMFOLT, and INOLES (duplicate INOLES files deduplicated). Hover, Tab, or tap any highlighted field for details.
+                </p>
+            </div>
+            <div class="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                    type="button"
+                    id="btn-expand-all-notes"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3.5 py-2 text-sm font-medium text-slate-100 transition"
+                >
+                    Toggle All Notes
+                </button>
+                <button
+                    type="button"
+                    onclick="window.print()"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-600 hover:bg-sky-500 px-4 py-2 text-sm font-medium text-white transition"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/>
+                    </svg>
+                    Print / Save as PDF
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Top Navigation Bar + Command Jump Pills + Quick Search -->
+    <nav id="sticky-nav" aria-label="Command jump navigation" class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 terminal-scroll" id="jump-pills">
+                <a href="#cmd-ddbkd" data-cmd="DDBCK" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">DDBCK</a>
+                <a href="#cmd-ddbkd-x" data-cmd="DDBKD" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">DDBKD</a>
+                <a href="#cmd-imfobt" data-cmd="IMFOBT" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">IMFOBT</a>
+                <a href="#cmd-imfole" data-cmd="IMFOLE" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">IMFOLE</a>
+                <a href="#cmd-imfoli" data-cmd="IMFOLI" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">IMFOLI</a>
+                <a href="#cmd-imfolr" data-cmd="IMFOLR" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">IMFOLR</a>
+                <a href="#cmd-imfolt" data-cmd="IMFOLT" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">IMFOLT</a>
+                <a href="#cmd-inoles" data-cmd="INOLES" class="jump-pill shrink-0 rounded-full border border-slate-700 bg-slate-800/90 hover:border-sky-400 hover:text-sky-200 px-3 py-1 text-xs font-terminal font-semibold text-slate-200 transition">INOLES</a>
+            </div>
+            <div class="relative shrink-0 w-full md:w-64">
+                <input
+                    type="search"
+                    id="cmd-search"
+                    placeholder="Filter commands or keywords..."
+                    aria-label="Filter commands or keywords"
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 outline-none transition"
+                >
+                <span id="filter-count" class="hidden text-[10px] font-terminal text-sky-400 mt-1 block md:hidden"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-8">
+
+        <!-- Command Quick-Reference Summary (One-Line Clickable Rows) -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                <div>
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-sky-400">Command Quick-Reference Summary</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Click any one-line summary below to jump straight to that command's interactive 3270 screen.</p>
+                </div>
+                <span id="desktop-filter-status" class="text-xs font-terminal text-slate-400">Showing 8 of 8 commands</span>
+            </div>
+            <div id="quick-ref-list" class="divide-y divide-slate-800/90 rounded-xl border border-slate-800 bg-slate-950/70 overflow-hidden">
+                <a href="#cmd-ddbkd" data-summary-cmd="DDBCK" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">DDBCK</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">Dependent Database Check: primary taxpayer, dependents, birth/death dates, filing status, credit flags, and Form 8862 reminder.</span>
+                </a>
+                <a href="#cmd-ddbkd-x" data-summary-cmd="DDBKD" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">DDBKD</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">Dependent cross-reference: DMI demographics, FCR registry, KIDLINK parent-child links, and DUPTIN TIN usage.</span>
+                </a>
+                <a href="#cmd-imfobt" data-summary-cmd="IMFOBT" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">IMFOBT</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">Individual Master File Tax Module: status, statutes (CSED/ASED/RSED), balances, indicators, and TC rows.</span>
+                </a>
+                <a href="#cmd-imfole" data-summary-cmd="IMFOLE" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">IMFOLE</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">IMF Entity Module: mailing address, freeze/ID-theft/credit indicators, ACTC/AOTC, CY chain, and entity TC rows.</span>
+                </a>
+                <a href="#cmd-imfoli" data-summary-cmd="IMFOLI" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">IMFOLI</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">IMF Index: entity summary, freeze/audit flags, total assessed balance, and posted tax-module directory.</span>
+                </a>
+                <a href="#cmd-imfolr" data-summary-cmd="IMFOLR" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">IMFOLR</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">IMF Posted TC 150 Return: schedules, CSED/cycle details, and summary income, tax, and credit lines.</span>
+                </a>
+                <a href="#cmd-imfolt" data-summary-cmd="IMFOLT" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">IMFOLT</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">IMF Tax Module transcript lookup: statutes, balances, indicators, and posted TC history.</span>
+                </a>
+                <a href="#cmd-inoles" data-summary-cmd="INOLES" class="quick-row flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm hover:bg-sky-500/10 transition group">
+                    <span class="font-terminal font-bold text-sky-400 w-16 shrink-0">INOLES</span>
+                    <span class="text-slate-300 truncate group-hover:text-white">IMF Name Line / Entity Cross-Reference: current and prior name lines, address history, DOB/DOD, and entity flags.</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Color Legend -->
+        <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Shared Color Legend</h2>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-sky-400 inline-block"></span><span class="text-slate-200 font-medium">Command &amp; Header</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-yellow-400 inline-block"></span><span class="text-slate-200 font-medium">Identifiers &amp; DLN</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-pink-400 inline-block"></span><span class="text-slate-200 font-medium">Address Lines</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-green-400 inline-block"></span><span class="text-slate-200 font-medium">Dates &amp; Cycles</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block"></span><span class="text-slate-200 font-medium">Balances &amp; Credits</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-purple-300 inline-block"></span><span class="text-slate-200 font-medium">Flags &amp; Status</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-orange-400 inline-block"></span><span class="text-slate-200 font-medium">TCs, Notes &amp; Tags</span></div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-teal-300 inline-block"></span><span class="text-slate-200 font-medium">Schedules &amp; Return Lines</span></div>
+            </div>
+        </section>
+
+        <!-- Empty Search State -->
+        <div id="empty-filter-state" class="hidden rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center">
+            <p class="text-sm text-slate-300 font-medium">No IDRS commands matched your filter.</p>
+            <button type="button" id="btn-reset-filter" class="mt-3 rounded-lg bg-sky-600 hover:bg-sky-500 px-4 py-2 text-xs font-medium text-white transition">
+                Clear Filter
+            </button>
+        </div>
+
+        <!-- 1. DDBCK -->
+        <section id="cmd-ddbkd" data-cmd="DDBCK" data-keywords="ddbck dependent database check primary dependents birth death filing status credit flags eic ctc form 8862" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">DDBCK</span>
+                        <span class="text-sm font-normal text-slate-400">Dependent Database Check</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="DDBCK"></span>
+                    <button type="button" data-copy-cmd="DDBCK" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: DDBCK (Sample / Training Mode)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <pre class="font-terminal text-[13px] sm:text-[14px] leading-[1.85] text-slate-200 whitespace-pre m-0"><span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ddbck">DDBCK</span> <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="cmd-ssn">SSN-00-0000</span> <span class="idrs-token-pre cat-cmd" tabindex="0" data-scope="DDBCK" data-tip="mft-period">30202412</span>
+
+   <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="dln">DLN:DLN-00000000000000</span>   <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="orig-rtn">ORIG RTN:20250224</span>   <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="cl-rcvddt">CL-RCVDDT:</span>          <span class="idrs-token-pre cat-flg" tabindex="0" data-scope="DDBCK" data-tip="fs4">FS:4</span>  <span class="idrs-token-pre cat-flg" tabindex="0" data-scope="DDBCK" data-tip="fs-amend">FS/AMEND:</span>
+      <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ssn-retrn">SSN/RETRN</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ssn-amend">SSN/AMEND</span>   <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="nc">N/C</span>  <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="birth-dt">BIRTH-DT</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="death-dt">DEATH-DT</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="eic">EIC</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ex-dp">EX/DP</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ctc">CTC</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ccc">CCC</span>  <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="edcr">EDCR</span> <span class="idrs-token-pre cat-hdr font-semibold" tabindex="0" data-scope="DDBCK" data-tip="adpt">ADPT</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="prim">PRIM</span>  <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="row-ssn">000000001</span>             <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="nc">SMPL</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="birth-dt">19900101</span> <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="death-dt">00000000</span>                             <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="adpt">CR</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="secd">SECD</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH1</span>   <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="row-ssn">000000002</span>             <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="nc">SMPL</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="birth-dt">20100210</span> <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="death-dt">00000000</span>  <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="eic">Y</span>   <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ex-dp">Y</span>     <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ctc">Y</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH2</span>   <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="row-ssn">000000003</span>             <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="nc">SMPL</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="birth-dt">20170515</span> <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="death-dt">00000000</span>  <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="eic">Y</span>   <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ex-dp">Y</span>     <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ctc">Y</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH3</span>   <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="row-ssn">000000004</span>             <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBCK" data-tip="nc">SMPL</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="birth-dt">20200610</span> <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="death-dt">00000000</span>  <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="eic">Y</span>   <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ex-dp">Y</span>     <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBCK" data-tip="ctc">Y</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH4</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH5</span>
+<span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBCK" data-tip="ch">CH6</span>
+
+<span class="idrs-token-pre cat-tc font-semibold" tabindex="0" data-scope="DDBCK" data-tip="claim-rcvd">CLAIM RCVD DATES:</span>
+<span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBCK" data-tip="claim-rcvd">YYYYMMDD</span> <span class="cat-tc">(NEW A/R) Add   IF WORKING</span> <span class="idrs-token-pre cat-tc font-semibold" tabindex="0" data-scope="DDBCK" data-tip="form-8862">FORM 8862</span> <span class="cat-tc">INPUT RECEIVED DATE</span></pre>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="DDBCK">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="DDBCK" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (DDBCK)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="DDBCK">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="DDBCK">
+                    <textarea rows="3" data-notes-key="idrs_ddbck_study_notes_v1" placeholder="Notes for DDBCK..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="DDBCK" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="DDBCK" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. DDBKD -->
+        <section id="cmd-ddbkd-x" data-cmd="DDBKD" data-keywords="ddbkd dependent cross reference dmi fcr registry kidlink duptin custody parent" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">DDBKD</span>
+                        <span class="text-sm font-normal text-slate-400">Dependent Cross-Reference (DMI / FCR / KIDLINK / DUPTIN)</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="DDBKD"></span>
+                    <button type="button" data-copy-cmd="DDBKD" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: DDBKD (Sample / Training Mode)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <pre class="font-terminal text-[13px] sm:text-[14px] leading-[1.85] text-slate-200 whitespace-pre m-0"><span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBKD" data-tip="ddbkd">DDBKD</span> <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="cmd-ssn">SN-00-CHLD</span>
+
+   <span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBKD" data-tip="dmi-data">DMI DATA</span>      <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="dob-label">DATE OF BIRTH:</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBKD" data-tip="dob-val">2010/01/01</span>        <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="upd-label">UPDATE DATE:</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBKD" data-tip="upd-val">2010/01/15</span>
+                 <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="dod-label">DATE OF DEATH:</span>  <span class="idrs-token-pre cat-dt" tabindex="0" data-scope="DDBKD" data-tip="dod-val">0000/00/00</span>        <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="cit-label">CITIZENSHIP:</span>  <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBKD" data-tip="cit-val">A (Citizen)</span>
+                 <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="nc-label">CURRENT N/C:</span>    <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="nc-val">SMPL-CHD</span>
+
+   <span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBKD" data-tip="fcr-data">FCR DATA</span>      <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBKD" data-tip="txyr-label">TXYR /CASE TYPE:</span> <span class="idrs-token-pre cat-flg" tabindex="0" data-scope="DDBKD" data-tip="txyr-2025">2025 N</span>            <span class="idrs-token-pre cat-flg" tabindex="0" data-scope="DDBKD" data-tip="txyr-2024">2024 N</span>            <span class="idrs-token-pre cat-flg" tabindex="0" data-scope="DDBKD" data-tip="txyr-2023">2023 N</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="cust-label">CUSTODY PARENT:</span>  <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="noncust-label">NON-CUST PARENT:</span> <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="father-ssn">SSN-00-0DAD</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="father-ssn">SSN-00-0DAD</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="father-ssn">SSN-00-0DAD</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="putative-label">PUTATIVE FATHER:</span> <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="putative-val">[blank]</span>
+
+   <span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBKD" data-tip="kidlink">KIDLINK</span>       <span class="idrs-token-pre cat-hdr" tabindex="0" data-scope="DDBKD" data-tip="child-label">CHILD NAME:</span>      <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="child-val">SMPL FIRST LAST (CHD)</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="mother-label">MOTHERS SSN/NAME</span> <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-val">SMPL MUM NAME</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="father-label">FATHERS SSN/NAME</span> <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="father-ssn">SSN-00-0DAD</span>       <span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="father-val">SMPL DAD NAME</span>
+
+   <span class="idrs-token-pre cat-cmd font-semibold" tabindex="0" data-scope="DDBKD" data-tip="duptin">DUPTIN</span>        <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBKD" data-tip="ty-2025">TY 2025 USES</span>     <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBKD" data-tip="ty-2024">TY 2024 USES</span>     <span class="idrs-token-pre cat-flg font-semibold" tabindex="0" data-scope="DDBKD" data-tip="ty-2023">TY 2023 USES</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="prim-tag">PRIM-</span><span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>  <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="prim-tag">PRIM-</span><span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="mother-ssn">SSN-00-0MUM</span>  <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="depd-tag">DEPD-</span><span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="child-ssn">SN-00-CHLD</span>
+                 <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="depd-tag">DEPD-</span><span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="child-ssn">SN-00-CHLD</span>  <span class="idrs-token-pre cat-tc" tabindex="0" data-scope="DDBKD" data-tip="depd-tag">DEPD-</span><span class="idrs-token-pre cat-id" tabindex="0" data-scope="DDBKD" data-tip="child-ssn">SN-00-CHLD</span></pre>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="DDBKD">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="DDBKD" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (DDBKD)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="DDBKD">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="DDBKD">
+                    <textarea rows="3" data-notes-key="idrs_ddbkd_study_notes_v1" placeholder="Notes for DDBKD..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="DDBKD" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="DDBKD" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. IMFOBT -->
+        <section id="cmd-imfobt" data-cmd="IMFOBT" data-keywords="imfobt individual master file tax module csed ased rsed balances 150 806 846 971 766 768" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">IMFOBT</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Tax Module (Statutes, Balances &amp; TC Rows)</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="IMFOBT"></span>
+                    <button type="button" data-guides-cmd="IMFOBT" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="IMFOBT" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: IMFOBT (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-IMFOBT" class="font-terminal matrix-screen" role="region" aria-label="IMFOBT 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="IMFOBT">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="IMFOBT" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (IMFOBT)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="IMFOBT">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="IMFOBT">
+                    <textarea rows="3" data-notes-key="idrs_imfobt_study_notes_v1" placeholder="Notes for IMFOBT..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="IMFOBT" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="IMFOBT" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. IMFOLE -->
+        <section id="cmd-imfole" data-cmd="IMFOLE" data-keywords="imfole entity module address indicators actc aotc cy chain 150 971 152" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">IMFOLE</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Entity Module (Address, Credits, CY Chain &amp; TCs)</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="IMFOLE"></span>
+                    <button type="button" data-guides-cmd="IMFOLE" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="IMFOLE" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: IMFOLE (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-IMFOLE" class="font-terminal matrix-screen" role="region" aria-label="IMFOLE 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="IMFOLE">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="IMFOLE" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (IMFOLE)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="IMFOLE">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="IMFOLE">
+                    <textarea rows="3" data-notes-key="idrs_imfole_study_notes_v1" placeholder="Notes for IMFOLE..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="IMFOLE" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="IMFOLE" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. IMFOLI -->
+        <section id="cmd-imfoli" data-cmd="IMFOLI" data-keywords="imfoli index entity summary freeze audit flags total assessed balance mft txpd" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">IMFOLI</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Index (Entity Summary &amp; Module Table)</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="IMFOLI"></span>
+                    <button type="button" data-guides-cmd="IMFOLI" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="IMFOLI" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: IMFOLI (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-IMFOLI" class="font-terminal matrix-screen" role="region" aria-label="IMFOLI 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="IMFOLI">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="IMFOLI" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (IMFOLI)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="IMFOLI">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="IMFOLI">
+                    <textarea rows="3" data-notes-key="idrs_imfoli_study_notes_v1" placeholder="Notes for IMFOLI..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="IMFOLI" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="IMFOLI" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. IMFOLR -->
+        <section id="cmd-imfolr" data-cmd="IMFOLR" data-keywords="imfolr posted tc 150 return schedules csed wages agi total tax aptc ptc" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">IMFOLR</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Posted TC 150 Return (Schedules &amp; Return Lines)</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="IMFOLR"></span>
+                    <button type="button" data-guides-cmd="IMFOLR" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="IMFOLR" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: IMFOLR (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-IMFOLR" class="font-terminal matrix-screen" role="region" aria-label="IMFOLR 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="IMFOLR">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="IMFOLR" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (IMFOLR)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="IMFOLR">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="IMFOLR">
+                    <textarea rows="3" data-notes-key="idrs_imfolr_study_notes_v1" placeholder="Notes for IMFOLR..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="IMFOLR" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="IMFOLR" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. IMFOLT -->
+        <section id="cmd-imfolt" data-cmd="IMFOLT" data-keywords="imfolt tax module transcript lookup statutes balances indicators tc history 150 806 846 971" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">IMFOLT</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Tax Module Transcript Lookup</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="IMFOLT"></span>
+                    <button type="button" data-guides-cmd="IMFOLT" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="IMFOLT" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: IMFOLT (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-IMFOLT" class="font-terminal matrix-screen" role="region" aria-label="IMFOLT 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="IMFOLT">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="IMFOLT" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (IMFOLT)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="IMFOLT">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="IMFOLT">
+                    <textarea rows="3" data-notes-key="idrs_imfolt_notes_v1" placeholder="Notes for IMFOLT..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="IMFOLT" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="IMFOLT" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. INOLES -->
+        <section id="cmd-inoles" data-cmd="INOLES" data-keywords="inoles name line entity cross reference prior address history dob dod flags" class="cmd-section space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                        <span class="font-terminal text-sky-400">INOLES</span>
+                        <span class="text-sm font-normal text-slate-400">IMF Name Line / Entity Cross-Reference</span>
+                    </h2>
+                </div>
+                <div class="no-print flex items-center gap-2">
+                    <span class="status-badge text-xs font-terminal text-emerald-400 hidden" data-status-for="INOLES"></span>
+                    <button type="button" data-guides-cmd="INOLES" aria-pressed="false" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Grid Guides</button>
+                    <button type="button" data-copy-cmd="INOLES" class="rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-200 transition">Copy Sample</button>
+                </div>
+            </div>
+
+            <div class="terminal-card rounded-2xl bg-[#0b101b] border border-slate-700/80 shadow-xl overflow-hidden">
+                <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs font-terminal text-slate-400">
+                    <span>IDRS-EMULATOR :: INOLES (3270 Matrix)</span>
+                    <span class="text-slate-500 hidden sm:inline">Hover, Tab, or tap fields</span>
+                </div>
+                <div class="terminal-scroll overflow-x-auto p-5 sm:p-6">
+                    <div id="matrix-INOLES" class="font-terminal matrix-screen" role="region" aria-label="INOLES 3270 screen"></div>
+                </div>
+            </div>
+
+            <div class="notes-card no-print bg-slate-900 border border-slate-800 rounded-xl p-4" data-notes-panel="INOLES">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" data-toggle-notes="INOLES" class="text-sm font-semibold text-white hover:text-sky-300 transition flex items-center gap-2">
+                        <span>My Study Notes (INOLES)</span>
+                        <span class="text-xs font-normal text-slate-400">localStorage</span>
+                    </button>
+                    <span class="text-xs text-emerald-400 opacity-0 transition-opacity" data-notes-status="INOLES">Saved!</span>
+                </div>
+                <div class="mt-2.5 hidden" data-notes-body="INOLES">
+                    <textarea rows="3" data-notes-key="idrs_inoles_notes_v1" placeholder="Notes for INOLES..." class="w-full rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-500 text-slate-100 placeholder-slate-500 p-3 text-sm outline-none"></textarea>
+                    <div class="mt-2 flex gap-2">
+                        <button type="button" data-save-notes="INOLES" class="rounded-lg bg-sky-600 hover:bg-sky-500 px-3 py-1.5 text-xs font-medium text-white">Save</button>
+                        <button type="button" data-clear-notes="INOLES" class="rounded-lg bg-slate-800 hover:bg-rose-900/60 border border-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer + Back to Top -->
+    <footer class="no-print border-t border-slate-800/80 py-5 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <span>Combined IDRS Study Guide • Zero real taxpayer data (strictly redacted dummy placeholders).</span>
+            <a href="#top" class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 px-3.5 py-2 text-slate-200 font-medium transition">
+                ↑ Back to Top
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating Tooltip Popup -->
+    <div
+        id="tooltip-popup"
+        role="tooltip"
+        class="fixed z-50 pointer-events-none opacity-0 transition-opacity duration-150 max-w-xs sm:max-w-sm rounded-xl bg-slate-900/95 backdrop-blur-md border border-slate-600/80 shadow-2xl p-3.5 text-sm"
+    >
+        <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="tooltip-title" class="font-bold text-white font-terminal text-xs sm:text-sm"></span>
+            <span id="tooltip-badge" class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300"></span>
+        </div>
+        <p id="tooltip-body" class="text-slate-300 text-xs leading-relaxed"></p>
+    </div>
+
+    <script>
+        // Scoped tooltip dictionary per command
+        const SCOPED_TOOLTIPS = {
+            DDBCK: {
+                ddbck: { title: 'DDBCK', badge: 'Command', body: 'Dependent Database Check: quick lookup of taxpayer, dependents, filing status, and credit flags.' },
+                'cmd-ssn': { title: 'SSN-00-0000', badge: 'Identifier', body: 'Masked primary SSN placeholder entered after DDBCK.' },
+                'mft-period': { title: '30202412', badge: 'Tax Period', body: 'MFT 30 (Form 1040) + Tax Period 202412 (Calendar Year 2024).' },
+                dln: { title: 'DLN', badge: 'Identifier', body: 'Masked Document Locator Number placeholder.' },
+                'orig-rtn': { title: 'ORIG RTN', badge: 'Date', body: 'Original return received/processed date (YYYYMMDD sample).' },
+                'cl-rcvddt': { title: 'CL-RCVDDT', badge: 'Date', body: 'Claim received date when an amended return or claim is logged.' },
+                fs4: { title: 'FS:4', badge: 'Status', body: 'Filing Status 4 = Head of Household.' },
+                'fs-amend': { title: 'FS/AMEND', badge: 'Status', body: 'Filing status on an amended return, if filed.' },
+                'ssn-retrn': { title: 'SSN/RETRN', badge: 'Column', body: 'SSN/ITIN reported on the original return.' },
+                'ssn-amend': { title: 'SSN/AMEND', badge: 'Column', body: 'SSN reported on an amended return.' },
+                nc: { title: 'N/C', badge: 'Identifier', body: 'Name Control (masked as SMPL).' },
+                'birth-dt': { title: 'BIRTH-DT', badge: 'Date', body: 'Date of birth in YYYYMMDD format (sample).' },
+                'death-dt': { title: 'DEATH-DT', badge: 'Date', body: 'Date of death (00000000 = none on record).' },
+                eic: { title: 'EIC', badge: 'Credit Flag', body: 'Earned Income Credit indicator (Y = claimed).' },
+                'ex-dp': { title: 'EX/DP', badge: 'Credit Flag', body: 'Exemption / Dependent indicator (Y = claimed).' },
+                ctc: { title: 'CTC', badge: 'Credit Flag', body: 'Child Tax Credit indicator (Y = claimed).' },
+                ccc: { title: 'CCC', badge: 'Credit Flag', body: 'Child and Dependent Care Credit flag.' },
+                edcr: { title: 'EDCR', badge: 'Credit Flag', body: 'Education Credit flag.' },
+                adpt: { title: 'ADPT', badge: 'Credit Flag', body: 'Adoption Credit / CR flag.' },
+                prim: { title: 'PRIM', badge: 'Row', body: 'Primary taxpayer.' },
+                secd: { title: 'SECD', badge: 'Row', body: 'Secondary taxpayer (spouse).' },
+                ch: { title: 'CH1-CH6', badge: 'Row', body: 'Child/dependent slots 1 through 6.' },
+                'row-ssn': { title: 'Sample SSN', badge: 'Masked', body: 'Placeholder SSN for study only.' },
+                'claim-rcvd': { title: 'CLAIM RCVD DATES', badge: 'Note', body: 'Enter received date in YYYYMMDD format for new A/R claims.' },
+                'form-8862': { title: 'FORM 8862', badge: 'Form', body: 'Information To Claim Certain Credits After Disallowance; input received date.' }
+            },
+            DDBKD: {
+                ddbkd: { title: 'DDBKD', badge: 'Command', body: 'Dependent cross-reference combining DMI, FCR, KIDLINK, and DUPTIN.' },
+                'cmd-ssn': { title: 'SN-00-CHLD', badge: 'Identifier', body: 'Child placeholder SSN for study.' },
+                'dmi-data': { title: 'DMI DATA', badge: 'Section', body: 'Demographic / Master File identity details.' },
+                'dob-label': { title: 'DATE OF BIRTH', badge: 'Field', body: 'Birth date field label.' },
+                'dob-val': { title: '2010/01/01', badge: 'Date', body: 'Dummy child birth date.' },
+                'upd-label': { title: 'UPDATE DATE', badge: 'Field', body: 'Last DMI update label.' },
+                'upd-val': { title: '2010/01/15', badge: 'Date', body: 'Dummy update date.' },
+                'dod-label': { title: 'DATE OF DEATH', badge: 'Field', body: 'Death date field label.' },
+                'dod-val': { title: '0000/00/00', badge: 'Date', body: 'No date of death recorded.' },
+                'cit-label': { title: 'CITIZENSHIP', badge: 'Field', body: 'Citizenship status label.' },
+                'cit-val': { title: 'A (Citizen)', badge: 'Flag', body: 'U.S. citizen indicator.' },
+                'nc-label': { title: 'CURRENT N/C', badge: 'Field', body: 'Current Name Control label.' },
+                'nc-val': { title: 'SMPL-CHD', badge: 'Masked', body: 'Masked child Name Control.' },
+                'fcr-data': { title: 'FCR DATA', badge: 'Section', body: 'Federal Case Registry child-support/case records across tax years.' },
+                'txyr-label': { title: 'TXYR /CASE TYPE', badge: 'Column', body: 'Tax year and FCR case type.' },
+                'txyr-2025': { title: '2025 N', badge: 'Code', body: 'TY 2025 FCR entry.' },
+                'txyr-2024': { title: '2024 N', badge: 'Code', body: 'TY 2024 FCR entry.' },
+                'txyr-2023': { title: '2023 N', badge: 'Code', body: 'TY 2023 FCR entry.' },
+                'cust-label': { title: 'CUSTODY PARENT', badge: 'Role', body: 'Custodial parent in FCR.' },
+                'noncust-label': { title: 'NON-CUST PARENT', badge: 'Role', body: 'Non-custodial parent in FCR.' },
+                'putative-label': { title: 'PUTATIVE FATHER', badge: 'Role', body: 'Optional putative father slot.' },
+                'putative-val': { title: '[blank]', badge: 'Empty', body: 'No putative father populated.' },
+                kidlink: { title: 'KIDLINK', badge: 'Section', body: 'Links child name to parent SSNs and names.' },
+                'child-label': { title: 'CHILD NAME', badge: 'Field', body: 'Child name label.' },
+                'child-val': { title: 'SMPL FIRST LAST (CHD)', badge: 'Masked', body: 'Dummy child name.' },
+                'child-ssn': { title: 'SN-00-CHLD', badge: 'Masked', body: 'Dummy child SSN.' },
+                'mother-label': { title: 'MOTHERS SSN/NAME', badge: 'Role', body: 'Mother SSN and name.' },
+                'mother-val': { title: 'SMPL MUM NAME', badge: 'Masked', body: 'Dummy mother name.' },
+                'father-label': { title: 'FATHERS SSN/NAME', badge: 'Role', body: 'Father SSN and name.' },
+                'father-val': { title: 'SMPL DAD NAME', badge: 'Masked', body: 'Dummy father name.' },
+                'mother-ssn': { title: 'SSN-00-0MUM', badge: 'Masked', body: 'Dummy mother SSN (verify against transcripts in real work).' },
+                'father-ssn': { title: 'SSN-00-0DAD', badge: 'Masked', body: 'Dummy father SSN.' },
+                duptin: { title: 'DUPTIN', badge: 'Section', body: 'Duplicate TIN usage across tax years.' },
+                'ty-2025': { title: 'TY 2025 USES', badge: 'Year', body: 'TIN usage in TY 2025.' },
+                'ty-2024': { title: 'TY 2024 USES', badge: 'Year', body: 'TIN usage in TY 2024.' },
+                'ty-2023': { title: 'TY 2023 USES', badge: 'Year', body: 'TIN usage in TY 2023.' },
+                'prim-tag': { title: 'PRIM-', badge: 'Tag', body: 'Primary taxpayer slot indicator.' },
+                'depd-tag': { title: 'DEPD-', badge: 'Tag', body: 'Dependent slot indicator.' }
+            },
+            IMFOBT: {
+                imfobt: { title: 'IMFOBT', badge: 'Command', body: 'IMF Tax Module display showing status, statutes, balances, and TC rows.' },
+                'cmd-tin': { title: 'SSN-00-0CHD', badge: 'Masked', body: 'Dummy TIN placeholder.' },
+                'tax-mod': { title: 'YYYYMMP01', badge: 'Key', body: 'Tax period and module view.' },
+                'imf-mod': { title: 'IMF TAX MODULE', badge: 'Header', body: 'Individual Master File tax module.' },
+                'nm-ctrl': { title: 'NM CTRL', badge: 'Header', body: 'Name Control label.' },
+                'nm-ctrl-val': { title: 'SMPL DAILY', badge: 'Masked', body: 'Dummy Name Control.' },
+                'dln-hdr': { title: 'DLN', badge: 'Masked', body: 'Dummy Document Locator Number.' },
+                'spsssn': { title: 'SPSSSN', badge: 'Header', body: 'Spouse SSN slot.' },
+                'up-cyc': { title: 'UP-CYC', badge: 'Cycle', body: 'Update cycle label.' },
+                'up-cyc-val': { title: '0000', badge: 'Cycle', body: 'Dummy update cycle.' },
+                'tp-name': { title: 'SAMPLE TAXPAYER', badge: 'Masked', body: 'Dummy taxpayer name.' },
+                'tot-ex': { title: 'TOT EXEMPTIONS', badge: 'Header', body: 'Total exemptions label.' },
+                'tot-ex-val': { title: '00', badge: 'Value', body: 'Dummy count.' },
+                bfs: { title: 'BFS', badge: 'Header', body: 'Filing/module summary indicator.' },
+                fsc: { title: 'FSC', badge: 'Status', body: 'Filing Status Code.' },
+                'fsc-val': { title: '1', badge: 'Code', body: 'Sample FSC.' },
+                status: { title: 'STATUS', badge: 'Status', body: 'Module status code.' },
+                'status-val': { title: '12', badge: 'Code', body: 'Sample status.' },
+                'status-dt': { title: 'STATUS DATE', badge: 'Date', body: 'Status effective date label.' },
+                aims: { title: 'AIMS', badge: 'Flag', body: 'Audit Information Management System flag.' },
+                next_csed: { title: 'NEXT CSED', badge: 'Statute', body: 'Next Collection Statute Expiration Date.' },
+                last_csed: { title: 'LAST CSED', badge: 'Statute', body: 'Latest CSED on module.' },
+                first_csed: { title: 'FIRST CSED', badge: 'Statute', body: 'Earliest CSED on module.' },
+                'csed-dt': { title: '01-01-2035', badge: 'Date', body: 'Dummy CSED date.' },
+                ased: { title: 'ASED', badge: 'Statute', body: 'Assessment Statute Expiration Date.' },
+                'ased-dt': { title: '01-01-2028', badge: 'Date', body: 'Dummy ASED date.' },
+                rsed: { title: 'RSED', badge: 'Statute', body: 'Refund Statute Expiration Date.' },
+                'rsed-dt': { title: '01-01-2028', badge: 'Date', body: 'Dummy RSED date.' },
+                freeze: { title: 'FREEZE', badge: 'Flag', body: 'Freeze indicator (- = none).' },
+                assessd_bal: { title: 'ASSESSD BAL', badge: 'Balance', body: 'Assessed balance.' },
+                settl_date: { title: 'SETTL DATE', badge: 'Date', body: 'Settlement date.' },
+                lien: { title: 'LIEN', badge: 'Flag', body: 'Federal tax lien flag.' },
+                tot_interst: { title: 'TOT INTERST', badge: 'Balance', body: 'Total interest.' },
+                interest_date: { title: 'INTEREST DATE', badge: 'Date', body: 'Interest computation date.' },
+                bwi: { title: 'BWI', badge: 'Flag', body: 'Backup withholding indicator.' },
+                int_assessd: { title: 'INT ASSESSD', badge: 'Balance', body: 'Interest assessed.' },
+                disaster_rdd: { title: 'DISASTER RDD', badge: 'Flag', body: 'Disaster declaration/RDD field.' },
+                disasterstart: { title: 'DISASTERSTART', badge: 'Flag', body: 'Disaster start field.' },
+                int_paid: { title: 'INT PAID', badge: 'Balance', body: 'Interest paid.' },
+                ftp_total: { title: 'FTP TOTAL', badge: 'Balance', body: 'Failure-to-Pay penalty total.' },
+                govrn_sc: { title: 'GOVRN SC', badge: 'Code', body: 'Governing source code.' },
+                hist_lc: { title: 'HIST LC', badge: 'Code', body: 'Historical location code.' },
+                bwnc: { title: 'BWNC', badge: 'Flag', body: 'Backup withholding notice counter.' },
+                cc81: { title: 'CC81', badge: 'Flag', body: 'Condition code 81.' },
+                cc85: { title: 'CC85', badge: 'Flag', body: 'Condition code 85.' },
+                feb15: { title: 'FEB15', badge: 'Flag', body: 'PATH Act / early-filer hold indicator.' },
+                ftp_assessd: { title: 'FTP ASSESSD', badge: 'Balance', body: 'FTP penalty assessed.' },
+                math_in: { title: 'MATH IN', badge: 'Flag', body: 'Math error indicator.' },
+                tda_copy: { title: 'TDA COPY', badge: 'Flag', body: 'TDA copy indicator.' },
+                tc914: { title: 'TC914', badge: 'Flag', body: 'TC 914 activity indicator.' },
+                indicators: { title: 'INDICATORS', badge: 'Section', body: 'Module-level processing flags.' },
+                caf: { title: 'CAF', badge: 'Flag', body: 'Centralized Authorization File flag.' },
+                'eft-ind': { title: 'EFT-IND', badge: 'Flag', body: 'Electronic funds transfer indicator.' },
+                ddrc: { title: 'DDRC', badge: 'Code', body: 'Direct deposit/refund code.' },
+                'pdc-cd': { title: 'PDC-CD', badge: 'Code', body: 'Payment/processing code.' },
+                sbnd: { title: 'SBND1-3', badge: 'Flag', body: 'Special bond/indicator slots.' },
+                mefbi: { title: 'MEFBI', badge: 'Flag', body: 'Modernized e-File indicator.' },
+                ardi: { title: 'ARDI', badge: 'Flag', body: 'Account/return indicator.' },
+                'settl-cyc': { title: 'SETTL CYC', badge: 'Cycle', body: 'Settlement cycle.' },
+                'rfnd-frz': { title: 'RFND FRZ', badge: 'Flag', body: 'Refund freeze indicator.' },
+                'levy-971': { title: 'LEVY-971-IND', badge: 'Flag', body: 'Levy/971 indicator.' },
+                epe: { title: 'EPE', badge: 'Flag', body: 'Elective payment indicator.' },
+                fta: { title: 'FTA', badge: 'Flag', body: 'First-Time Abate indicator.' },
+                tc150bnk: { title: 'TC150BNK-IND', badge: 'Flag', body: 'Bank indicator for TC 150.' },
+                'tc-col': { title: 'TC', badge: 'Column', body: 'Transaction code.' },
+                'dt-col': { title: 'DATE', badge: 'Column', body: 'Posting/effective date.' },
+                'amt-col': { title: 'AMOUNT', badge: 'Column', body: 'Dollar amount (- = credit).' },
+                'cyc-col': { title: 'CYCLE', badge: 'Column', body: 'Processing cycle.' },
+                'dln-col': { title: 'DLN', badge: 'Column', body: 'Document Locator Number.' },
+                'var-col': { title: 'VARIABLE DATA', badge: 'Column', body: 'Extra transaction details.' },
+                'tc-150': { title: 'TC 150', badge: 'TC', body: 'Original tax return posted.' },
+                'tc-806': { title: 'TC 806', badge: 'TC', body: 'Withholding credit posted.' },
+                'tc-846': { title: 'TC 846', badge: 'TC', body: 'Refund issued.' },
+                'tc-971': { title: 'TC 971', badge: 'TC', body: 'Miscellaneous action or notice.' },
+                'tc-766': { title: 'TC 766', badge: 'TC', body: 'Refundable credit generated.' },
+                'tc-768': { title: 'TC 768', badge: 'TC', body: 'Earned Income Credit generated.' },
+                'amt-zero': { title: '.00', badge: 'Amount', body: 'Zero amount.' },
+                'amt-cr': { title: 'Credit (-)', badge: 'Amount', body: 'Credit amount.' },
+                'amt-dr': { title: 'Debit / Refund', badge: 'Amount', body: 'Refund/debit amount.' },
+                'sample-dt': { title: '01012025', badge: 'Date', body: 'Dummy date.' },
+                'cyc-val': { title: 'YYYYWWNN', badge: 'Cycle', body: 'Dummy cycle.' },
+                'zero-ind': { title: '0', badge: 'Flag', body: 'Zero/inactive indicator.' },
+                'var-recv': { title: 'RECEIVED-DATE', badge: 'Var', body: 'Return received date.' },
+                'var-rfnd-int': { title: 'RFND-INT', badge: 'Var', body: 'Refund interest.' },
+                'var-dd': { title: 'DD:9', badge: 'Var', body: 'Direct deposit indicator.' },
+                'var-rsn': { title: 'RSN', badge: 'Masked', body: 'Masked reason code.' },
+                'var-rtn': { title: 'RTN', badge: 'Masked', body: 'Masked routing number.' },
+                'var-rfnd-pay': { title: 'RFND-PAY-DATE', badge: 'Var', body: 'Refund pay date.' },
+                'var-acct-type': { title: 'ACCT-TYPE:S', badge: 'Var', body: 'Account type indicator.' },
+                'var-bnk': { title: 'ACCT-SAMPLE-0000', badge: 'Masked', body: 'Masked account placeholder.' },
+                'var-memo': { title: 'MEMO', badge: 'Var', body: 'Memo amount.' },
+                'var-misc': { title: 'MISC', badge: 'Masked', body: 'Masked miscellaneous text.' },
+                'var-act-cd': { title: 'ACT-CD', badge: 'Var', body: 'Action code.' },
+                act_cd: { title: 'ACT-CD', badge: 'Var', body: 'Action code.' },
+                act_696: { title: 'ACT-CD: 696', badge: 'Code', body: 'Sample action code 696.' },
+                misc_note: { title: 'MISCE0000000000', badge: 'Masked', body: 'Masked miscellaneous note.' },
+                'var-ref': { title: 'REF-NUM', badge: 'Var', body: 'Credit reference number.' }
+            },
+            IMFOLE: {
+                imfole: { title: 'IMFOLE', badge: 'Command', body: 'IMF Entity Module showing address, indicators, credits, and entity TCs.' },
+                'cmd-tin': { title: 'SSN-00-0CHD', badge: 'Masked', body: 'Dummy SSN placeholder.' },
+                'page-mod': { title: 'P01', badge: 'Key', body: 'Entity screen page.' },
+                'imf-entity': { title: 'IMF ENTITY MODULE', badge: 'Header', body: 'Entity-level Master File view.' },
+                'nm-ctrl': { title: 'NM CTRL', badge: 'Header', body: 'Name Control label.' },
+                'nm-ctrl-val': { title: 'SMPL TEST', badge: 'Masked', body: 'Dummy Name Control.' },
+                'tp-name': { title: 'SAMPLE TAXPAYER', badge: 'Masked', body: 'Dummy taxpayer name.' },
+                'spouse-ssn': { title: 'SPOUSE SSN', badge: 'Header', body: 'Spouse SSN field.' },
+                'up-cyc': { title: 'UP-CYC', badge: 'Cycle', body: 'Update cycle label.' },
+                'addr-street': { title: '000 SAMPLE RD', badge: 'Address', body: 'Dummy street.' },
+                'addr-city': { title: 'SAMPLE CITY', badge: 'Address', body: 'Dummy city.' },
+                'addr-zip': { title: 'XX 00000-0000-000', badge: 'Address', body: 'Dummy state/ZIP.' },
+                fcc: { title: 'FCC', badge: 'Field', body: 'Foreign country code.' },
+                'addr-chg': { title: 'ADDR CHG', badge: 'Date', body: 'Address change cycle.' },
+                'scr-ssn-cd': { title: 'SCR SSN CD', badge: 'Code', body: 'Security SSN code.' },
+                'inds-low': { title: 'INDS: LOW', badge: 'Flag', body: 'Entity indicator summary.' },
+                'ent-frz': { title: 'ENT FREEZE CDS', badge: 'Flag', body: 'Entity freeze codes.' },
+                'inv-ssn': { title: 'INV SSN RFND CD', badge: 'Code', body: 'Invalid SSN refund code.' },
+                mfr: { title: 'MFR', badge: 'Code', body: 'Master File Tax code.' },
+                'cyc-ret-posted': { title: 'CYCLE RET POSTED', badge: 'Cycle', body: 'Return posting cycle.' },
+                tc148: { title: 'TC148 HOLD ON MF', badge: 'Flag', body: 'TC 148 hold flag.' },
+                'minister-se': { title: 'MINISTER SE CD', badge: 'Code', body: 'Minister SE code.' },
+                fod: { title: 'FOD', badge: 'Code', body: 'Foreign operations indicator.' },
+                'latest-ret': { title: 'LATEST RET FILED', badge: 'Period', body: 'Most recent return year.' },
+                'prim-loc': { title: 'PRIMARY LOC', badge: 'Code', body: 'Primary location code.' },
+                'fiscal-yr': { title: 'FISCAL YR/MO', badge: 'Period', body: 'Fiscal year month.' },
+                aims: { title: 'AIMS', badge: 'Flag', body: 'AIMS flag.' },
+                'filing-cond': { title: 'FILING COND CD', badge: 'Code', body: 'Filing condition code.' },
+                'collect-loc': { title: 'COLLECT LOC', badge: 'Code', body: 'Collection location.' },
+                eic: { title: 'EIC', badge: 'Flag', body: 'EIC indicator.' },
+                disaster: { title: 'DISASTER', badge: 'Flag', body: 'Disaster indicator.' },
+                fsc: { title: 'FSC', badge: 'Status', body: 'Filing status code.' },
+                'filing-loc': { title: 'FILING LOC CD', badge: 'Code', body: 'Filing location code.' },
+                combat: { title: 'COMBAT / CONFLICT', badge: 'Flag', body: 'Combat/conflict indicator.' },
+                ero: { title: 'ERO', badge: 'Flag', body: 'ERO indicator.' },
+                llc: { title: 'LLC', badge: 'Flag', body: 'LLC flag.' },
+                eftps: { title: 'EFTPS', badge: 'Flag', body: 'EFTPS enrollment flag.' },
+                'math-err': { title: 'MATH ERR', badge: 'Flag', body: 'Math error flag.' },
+                'es-tx-dscrp': { title: 'ES TX DSCRP CD', badge: 'Code', body: 'Estimated tax discrepancy code.' },
+                'ira-codes': { title: 'IRA FILING CODES', badge: 'Code', body: 'IRA filing indicators.' },
+                'bod-clt': { title: 'BOD CLT CD', badge: 'Code', body: 'BOD collection code.' },
+                'not-cz-txpd': { title: 'NOT CZ TXPD', badge: 'Period', body: 'Combat-zone tax period.' },
+                'eic-recrt': { title: 'EIC RECRT TXPD', badge: 'Period', body: 'EIC recertification period.' },
+                'eitc-elg': { title: 'EITC ELG TXPD', badge: 'Period', body: 'EITC eligibility period.' },
+                nypta: { title: 'NYPTA / BFS CD', badge: 'Code', body: 'Program/offset codes.' },
+                'id-theft': { title: 'ID THEFT 1-3', badge: 'Flag', body: 'Identity theft indicators.' },
+                'ip-pin': { title: 'IP PIN', badge: 'Security', body: 'Identity Protection PIN flag.' },
+                vodv: { title: 'VODV', badge: 'Flag', body: 'Verification indicator.' },
+                'itin-scd': { title: 'ITIN SCD', badge: 'Code', body: 'ITIN status code.' },
+                'r45-yr': { title: '45R YR1 / YR2', badge: 'Credit', body: 'IRC 45R credit years.' },
+                'death-dt': { title: 'DEATH DT', badge: 'Date', body: 'Date of death.' },
+                'auth-id': { title: 'AUTH-ID', badge: 'ID', body: 'Authorization ID.' },
+                actc: { title: 'ACTC', badge: 'Credit', body: 'Additional Child Tax Credit eligibility/recapture.' },
+                'bod-cd': { title: 'BOD CD / TA', badge: 'Code', body: 'BOD code and TA indicator.' },
+                aotc: { title: 'AOTC', badge: 'Credit', body: 'American Opportunity Tax Credit eligibility/recapture.' },
+                'pdc-id': { title: 'PDC-ID / RLEX', badge: 'Code', body: 'Processing ID and RLEX flag.' },
+                fatca: { title: 'FATCA', badge: 'Flag', body: 'FATCA indicator.' },
+                fta: { title: 'FTA', badge: 'Flag', body: 'First-Time Abate flag.' },
+                'cy-chain': { title: 'CY to CY-6', badge: 'History', body: 'Multi-year entity indicators.' },
+                'tc-150': { title: 'TC 150', badge: 'TC', body: 'Posted return.' },
+                'tc-971': { title: 'TC 971', badge: 'TC', body: 'Miscellaneous action/notice.' },
+                'tc-152': { title: 'TC 152', badge: 'TC', body: 'Entity/name/address posting.' },
+                'ac-0050': { title: 'AC:0050 BOD:WI', badge: 'Code', body: 'Action code 0050 with WI BOD.' },
+                'ac-0801': { title: 'AC:0801', badge: 'Code', body: 'Daily eligible note.' },
+                'nl-ch-yrs': { title: 'NL-CH-YRS', badge: 'Var', body: 'Name/line change years.' },
+                'dln-dummy': { title: 'DLN', badge: 'Masked', body: 'Dummy DLN.' },
+                'cyc-dummy': { title: 'Cycle', badge: 'Masked', body: 'Dummy cycle.' }
+            },
+            IMFOLI: {
+                imfoli: { title: 'IMFOLI', badge: 'Command', body: 'IMF Index listing entity summary, flags, total assessed balance, and modules.' },
+                'cmd-ssn': { title: 'SSN-00-0CHD', badge: 'Masked', body: 'Dummy SSN.' },
+                'page-mod': { title: 'P01', badge: 'Key', body: 'Index page.' },
+                'imf-index': { title: 'IMF INDEX', badge: 'Header', body: 'Module directory.' },
+                'nm-ctrl': { title: 'NM CTRL', badge: 'Header', body: 'Name Control label.' },
+                'nm-ctrl-val': { title: 'SMPL TEST', badge: 'Masked', body: 'Dummy Name Control.' },
+                'up-cyc': { title: 'UP-CYC', badge: 'Cycle', body: 'Update cycle.' },
+                'tp-name': { title: 'SAMPLE TAXPAYER', badge: 'Masked', body: 'Dummy name.' },
+                'entity-mf-active': { title: 'ENTITY MF ACTIVE', badge: 'Flag', body: 'Active entity status/cycle.' },
+                'freeze-codes': { title: 'FREEZE CODES', badge: 'Flag', body: 'Entity freeze codes.' },
+                'audit-history': { title: 'AUDIT HISTORY', badge: 'Flag', body: 'Audit history indicator.' },
+                vestigial: { title: 'VESTIGIAL', badge: 'Flag', body: 'Legacy entity indicator.' },
+                'total-assessed-bal': { title: 'TOTAL ASSESSED BAL', badge: 'Balance', body: 'Sum of active module assessed balances.' },
+                'active-mods-note': { title: 'ACTIVE TAX MODS', badge: 'Note', body: 'Clarifies balance rollup.' },
+                'hdr-mf': { title: 'MF', badge: 'Group', body: 'Master File columns.' },
+                'hdr-int-frz': { title: 'INTEREST FREEZE', badge: 'Group', body: 'Balance, computation date, and freeze codes.' },
+                'hdr-posted': { title: 'POSTED', badge: 'Group', body: 'Return and adjustment posting columns.' },
+                'hdr-stat': { title: 'STAT', badge: 'Group', body: 'Status history column.' },
+                'col-mft': { title: 'MFT', badge: 'Column', body: 'Master File Tax code (30 = Form 1040).' },
+                'col-txpd': { title: 'TXPD', badge: 'Column', body: 'Tax period (YYYYMM).' },
+                'col-fsc': { title: 'FSC', badge: 'Column', body: 'Filing status code.' },
+                'col-act': { title: 'ACT', badge: 'Column', body: 'Activity/cycle indicator.' },
+                'col-tif': { title: 'TIF', badge: 'Column', body: 'Taxpayer Information File flag.' },
+                'col-mod-bal': { title: 'TOTAL MOD BALANCE', badge: 'Balance', body: 'Module balance.' },
+                'col-comp-dte': { title: 'COMP DTE', badge: 'Date', body: 'Computation date.' },
+                'col-codes': { title: 'CODES', badge: 'Flag', body: 'Module freeze/interest codes.' },
+                'col-return': { title: 'RETURN', badge: 'Posting', body: 'Return posting status (P MEF).' },
+                'col-adj': { title: 'ADJ', badge: 'Posting', body: 'Adjustment indicator.' },
+                'col-his': { title: 'HIS', badge: 'Status', body: 'History status code.' }
+            },
+            IMFOLR: {
+                imfolr: { title: 'IMFOLR', badge: 'Command', body: 'IMF Posted TC 150 Return details, schedules, CSED, and summary lines.' },
+                'cmd-ssn': { title: 'SSN-00-0CHD', badge: 'Masked', body: 'Dummy SSN.' },
+                'tax-mod': { title: 'YYYYMMP01', badge: 'Key', body: 'Module key.' },
+                'imf-posted': { title: 'IMF POSTED TC150 RETURN', badge: 'Header', body: 'Posted return summary.' },
+                'nm-ctrl': { title: 'NM CTRL', badge: 'Header', body: 'Name Control.' },
+                'nm-ctrl-val': { title: 'SMPL TEST', badge: 'Masked', body: 'Dummy Name Control.' },
+                'dln-val': { title: 'DLN', badge: 'Masked', body: 'Dummy DLN.' },
+                'up-cyc': { title: 'UP-CYC', badge: 'Cycle', body: 'Update cycle.' },
+                'math-err': { title: 'MATH ERR', badge: 'Flag', body: 'Math error flag.' },
+                cycle: { title: 'CYCLE', badge: 'Cycle', body: 'Posting cycle.' },
+                'self-cnt': { title: 'SELF', badge: 'Count', body: 'Self count.' },
+                'sched-c': { title: 'SCHEDULE C', badge: 'Schedule', body: 'Business profit/loss flag.' },
+                checkbox: { title: 'CHECKBOX', badge: 'Flag', body: 'Checkbox indicator.' },
+                'posting-dt': { title: 'POSTING DATE', badge: 'Date', body: 'Return posting date.' },
+                'spouse-cnt': { title: 'SPOUSE', badge: 'Count', body: 'Spouse count.' },
+                'sched-d': { title: 'SCHEDULE D', badge: 'Schedule', body: 'Capital gains/losses flag.' },
+                naics: { title: 'NAICS CODE', badge: 'Code', body: 'Business activity code.' },
+                'ftp-start': { title: 'FTP START DT', badge: 'Date', body: 'FTP start date.' },
+                'children-home': { title: 'CHILDREN HOME', badge: 'Count', body: 'Children at home.' },
+                'sched-f': { title: 'SCHEDULE F', badge: 'Schedule', body: 'Farming profit/loss flag.' },
+                'prep-codes': { title: 'PREPARER CODES', badge: 'Code', body: 'Preparer code.' },
+                'ret-process': { title: 'RET PROCESS', badge: 'Status', body: 'Return processing status.' },
+                'children-away': { title: 'CHILDREN AWAY', badge: 'Count', body: 'Children away.' },
+                'form-2555': { title: 'FORM 2555', badge: 'Form', body: 'Foreign earned income flag.' },
+                'delinq-mos': { title: 'DELINQUENT MOS', badge: 'Flag', body: 'Delinquent months.' },
+                csed: { title: 'CSED', badge: 'Statute', body: 'Collection Statute Expiration Date.' },
+                'parents-home': { title: 'PARENTS AT HOME', badge: 'Count', body: 'Parents at home.' },
+                issc: { title: 'ISSC', badge: 'Code', body: 'Status code.' },
+                preparer: { title: 'PREPARER', badge: 'Flag', body: 'Preparer field.' },
+                'pol-checkoff': { title: 'POLITICAL CHECKOFF', badge: 'Flag', body: 'Checkoff flag.' },
+                'other-children': { title: 'OTHER CHILDREN', badge: 'Count', body: 'Other children.' },
+                cissc: { title: 'CISSC', badge: 'Code', body: 'Companion status code.' },
+                'bus-ein': { title: 'BUSINESS EIN', badge: 'ID', body: 'Business EIN.' },
+                'elderly-credits': { title: 'ELDERLY CREDITS', badge: 'Credit', body: 'Elderly credit flag.' },
+                'other-exemptns': { title: 'OTHER EXEMPTNS', badge: 'Count', body: 'Other exemptions.' },
+                'high-inc': { title: 'HIGH-INC', badge: 'Flag', body: 'High-income flag.' },
+                'sched-f-ein': { title: 'SCHEDL F EIN', badge: 'ID', body: 'Schedule F EIN.' },
+                'es-tax-forg': { title: 'ES TAX FORGIVENESS', badge: 'Flag', body: 'Forgiveness percentage.' },
+                'eic-ex': { title: 'EIC EXEMPTION', badge: 'Credit', body: 'EIC exemption.' },
+                'es-disc': { title: 'ES DISC', badge: 'Flag', body: 'Disclaimer flag.' },
+                ccc: { title: 'CCC', badge: 'Code', body: 'Child care code.' },
+                'es-penlty': { title: 'ES PENLTY EXCPTN 5', badge: 'Flag', body: 'Penalty exception 5.' },
+                f8913: { title: 'F8913 IND', badge: 'Form', body: 'Form 8913 flag.' },
+                'inds-ccc': { title: 'INDS:CCC', badge: 'Flag', body: 'CCC indicator.' },
+                'new-tpi': { title: 'NEW TPI CLASS', badge: 'Code', body: 'Classification code.' },
+                'amt-pos': { title: 'Positive Amount', badge: 'Amount', body: 'Sample dollar amount.' },
+                'amt-cr': { title: 'Credit (-)', badge: 'Amount', body: 'Credit amount.' },
+                'amt-zero': { title: '.00', badge: 'Amount', body: 'Zero amount.' },
+                'line-wages': { title: 'WAGES', badge: 'Line', body: 'Wages, salaries, tips.' },
+                'line-tot-tax': { title: 'TOTAL TAX', badge: 'Line', body: 'Total tax liability.' },
+                'line-withholding': { title: 'WITHHOLDNG', badge: 'Line', body: 'Tax withheld.' },
+                'line-int-inc': { title: 'INTRST INC', badge: 'Line', body: 'Interest income.' },
+                'line-tent-tax': { title: 'TENTTAX CMP', badge: 'Line', body: 'Tentative tax.' },
+                'line-remittance': { title: 'REMITTANCE', badge: 'Line', body: 'Payment remitted.' },
+                'line-itemzd': { title: 'ITEMZD DED', badge: 'Line', body: 'Itemized deductions.' },
+                'line-tottax-ira': { title: 'TOTTAX -IRA', badge: 'Line', body: 'Total tax minus IRA adjustment.' },
+                'line-cred-elec': { title: 'CRED ELEC', badge: 'Line', body: 'Credit line.' },
+                'line-txble-inc': { title: 'TXBLE INC', badge: 'Line', body: 'Taxable income.' },
+                'line-se-tax': { title: 'SE TAX', badge: 'Line', body: 'Self-employment tax.' },
+                'line-advnd-eic': { title: 'ADVND EIC', badge: 'Line', body: 'Advance EIC (legacy).' },
+                'line-t-pos-inc': { title: 'T. POS INC', badge: 'Line', body: 'Total positive income.' },
+                'line-agi': { title: 'AGI', badge: 'Line', body: 'Adjusted Gross Income.' },
+                'line-es-tx-cre': { title: 'ES TX CRE', badge: 'Line', body: 'Estimated tax credit.' },
+                'line-net-inv-in': { title: 'NET INV IN', badge: 'Line', body: 'Net investment income.' },
+                'line-tot-aptc': { title: 'TOTAL APTC', badge: 'Line', body: 'Advance Premium Tax Credit.' },
+                'line-es-tx-bse': { title: 'ES TX BSE', badge: 'Line', body: 'Estimated tax base.' },
+                'line-net-inv-tx': { title: 'NET INV TX', badge: 'Line', body: 'Net Investment Income Tax.' },
+                'line-tot-ptc': { title: 'TOTAL PTC', badge: 'Line', body: 'Premium Tax Credit.' },
+                'line-py-es-txb': { title: 'PY ES TXB', badge: 'Line', body: 'Prior-year ES tax base.' },
+                'line-ss-add-cmp': { title: 'SS ADD CMP', badge: 'Line', body: 'Additional Medicare/SS tax.' },
+                'line-aptc-repmt': { title: 'APTC REPMT', badge: 'Line', body: 'APTC repayment.' },
+                'line-trec-fthb': { title: 'TREC FTHB', badge: 'Line', body: 'First-Time Homebuyer recapture.' }
+            },
+            IMFOLT: {
+                imfolt: { title: 'IMFOLT', badge: 'Command', body: 'IMF Tax Module transcript lookup with statutes, balances, flags, and TC rows.' },
+                'cmd-tin': { title: 'SSN-00-0CHD', badge: 'Masked', body: 'Dummy TIN.' },
+                'tax-mod': { title: 'YYYYMMP01', badge: 'Key', body: 'Module key.' },
+                'imf-mod': { title: 'IMF TAX MODULE', badge: 'Header', body: 'IMF tax module.' },
+                'nm-ctrl': { title: 'NM CTRL', badge: 'Header', body: 'Name Control.' },
+                'nm-ctrl-val': { title: 'SMPL TEST', badge: 'Masked', body: 'Dummy Name Control.' },
+                'dln-hdr': { title: 'DLN', badge: 'Masked', body: 'Dummy DLN.' },
+                'dln-tx-1': { title: 'DLN-00001', badge: 'Masked', body: 'Dummy transaction DLN.' },
+                'dln-tx-2': { title: 'DLN-00002', badge: 'Masked', body: 'Dummy transaction DLN.' },
+                spsssn: { title: 'SPSSSN', badge: 'Header', body: 'Spouse SSN slot.' },
+                'up-cyc': { title: 'UP-CYC', badge: 'Cycle', body: 'Update cycle.' },
+                'tp-name': { title: 'SAMPLE TAXPAYER', badge: 'Masked', body: 'Dummy name.' },
+                'tot-ex': { title: 'TOT EXEMPTIONS', badge: 'Header', body: 'Total exemptions.' },
+                bfs: { title: 'BFS', badge: 'Header', body: 'Module indicator.' },
+                fsc: { title: 'FSC', badge: 'Status', body: 'Filing Status Code.' },
+                status: { title: 'STATUS', badge: 'Status', body: 'Module status.' },
+                'status-dt': { title: 'STATUS DATE', badge: 'Date', body: 'Status date.' },
+                aims: { title: 'AIMS', badge: 'Flag', body: 'AIMS flag.' },
+                'next-csed': { title: 'NEXT CSED', badge: 'Statute', body: 'Next CSED.' },
+                'last-csed': { title: 'LAST CSED', badge: 'Statute', body: 'Last CSED.' },
+                'first-csed': { title: 'FIRST CSED', badge: 'Statute', body: 'First CSED.' },
+                ased: { title: 'ASED', badge: 'Statute', body: 'Assessment statute date.' },
+                rsed: { title: 'RSED', badge: 'Statute', body: 'Refund statute date.' },
+                freeze: { title: 'FREEZE', badge: 'Flag', body: 'Freeze indicator.' },
+                'assessd-bal': { title: 'ASSESSD BAL', badge: 'Balance', body: 'Assessed balance.' },
+                'settl-dt': { title: 'SETTL DATE', badge: 'Date', body: 'Settlement date.' },
+                lien: { title: 'LIEN', badge: 'Flag', body: 'Lien flag.' },
+                'tot-int': { title: 'TOT INTERST', badge: 'Balance', body: 'Total interest.' },
+                'int-dt': { title: 'INTEREST DATE', badge: 'Date', body: 'Interest date.' },
+                bwi: { title: 'BWI', badge: 'Flag', body: 'Backup withholding flag.' },
+                'int-assessd': { title: 'INT ASSESSD', badge: 'Balance', body: 'Interest assessed.' },
+                'disaster-rdd': { title: 'DISASTER RDD', badge: 'Flag', body: 'Disaster RDD.' },
+                'disaster-start': { title: 'DISASTERSTART', badge: 'Flag', body: 'Disaster start.' },
+                'int-paid': { title: 'INT PAID', badge: 'Balance', body: 'Interest paid.' },
+                'ftp-tot': { title: 'FTP TOTAL', badge: 'Balance', body: 'FTP penalty total.' },
+                'govrn-sc': { title: 'GOVRN SC', badge: 'Code', body: 'Governing source code.' },
+                'hist-lc': { title: 'HIST LC', badge: 'Code', body: 'Historical location code.' },
+                bwnc: { title: 'BWNC', badge: 'Flag', body: 'BWNC flag.' },
+                cc81: { title: 'CC81', badge: 'Flag', body: 'CC81 flag.' },
+                cc85: { title: 'CC85', badge: 'Flag', body: 'CC85 flag.' },
+                'ftp-ass': { title: 'FTP ASSESSD', badge: 'Balance', body: 'FTP assessed.' },
+                'math-in': { title: 'MATH IN', badge: 'Flag', body: 'Math error flag.' },
+                'tda-copy': { title: 'TDA COPY', badge: 'Flag', body: 'TDA copy flag.' },
+                tc914: { title: 'TC914', badge: 'Flag', body: 'TC 914 flag.' },
+                indicators: { title: 'INDICATORS', badge: 'Section', body: 'Module indicators.' },
+                caf: { title: 'CAF', badge: 'Flag', body: 'CAF flag.' },
+                'eft-ind': { title: 'EFT-IND', badge: 'Flag', body: 'EFT indicator.' },
+                ddrc: { title: 'DDRC', badge: 'Code', body: 'DDRC code.' },
+                'pdc-cd': { title: 'PDC-CD', badge: 'Code', body: 'PDC code.' },
+                sbnd1: { title: 'SBND1', badge: 'Flag', body: 'Bond slot 1.' },
+                sbnd2: { title: 'SBND2', badge: 'Flag', body: 'Bond slot 2.' },
+                sbnd3: { title: 'SBND3', badge: 'Flag', body: 'Bond slot 3.' },
+                mefbi: { title: 'MEFBI', badge: 'Flag', body: 'MEF indicator.' },
+                ardi: { title: 'ARDI', badge: 'Flag', body: 'ARDI flag.' },
+                'settl-cyc': { title: 'SETTL CYC', badge: 'Cycle', body: 'Settlement cycle.' },
+                feb15: { title: 'FEB15', badge: 'Flag', body: 'February 15 hold flag.' },
+                'rfnd-frz': { title: 'RFND FRZ', badge: 'Flag', body: 'Refund freeze flag.' },
+                'levy-971': { title: 'LEVY-971-IND', badge: 'Flag', body: 'Levy/971 flag.' },
+                epe: { title: 'EPE', badge: 'Flag', body: 'EPE flag.' },
+                fta: { title: 'FTA', badge: 'Flag', body: 'FTA flag.' },
+                tc150bnk: { title: 'TC150BNK-IND', badge: 'Flag', body: 'TC 150 bank flag.' },
+                'tc-col': { title: 'TC', badge: 'Column', body: 'Transaction code.' },
+                'dt-col': { title: 'DATE', badge: 'Column', body: 'Date.' },
+                'amt-col': { title: 'AMOUNT', badge: 'Column', body: 'Amount.' },
+                'cyc-col': { title: 'CYCLE', badge: 'Column', body: 'Cycle.' },
+                'dln-col': { title: 'DLN', badge: 'Column', body: 'DLN.' },
+                'var-col': { title: 'VARIABLE DATA', badge: 'Column', body: 'Variable data.' },
+                'tc-150': { title: 'TC 150', badge: 'TC', body: 'Return posted.' },
+                'tc-806': { title: 'TC 806', badge: 'TC', body: 'Withholding credit.' },
+                'tc-846': { title: 'TC 846', badge: 'TC', body: 'Refund issued.' },
+                'tc-971': { title: 'TC 971', badge: 'TC', body: 'Miscellaneous action/notice.' },
+                'amt-zero': { title: '.00', badge: 'Amount', body: 'Zero.' },
+                'amt-cr': { title: '5.00-', badge: 'Amount', body: 'Credit.' },
+                'amt-pos': { title: '5.00', badge: 'Amount', body: 'Positive amount.' },
+                'cyc-val': { title: 'YYYYWWN', badge: 'Cycle', body: 'Dummy cycle.' },
+                'dt-0101': { title: '01012025', badge: 'Date', body: 'Dummy date.' },
+                'dt-0102': { title: '01022025', badge: 'Date', body: 'Dummy date.' },
+                'var-recv': { title: 'RECEIVED-DATE', badge: 'Var', body: 'Received date.' },
+                'var-rfnd-int': { title: 'RFND-INT', badge: 'Var', body: 'Refund interest.' },
+                'var-dd': { title: 'DD:9', badge: 'Var', body: 'Direct deposit flag.' },
+                'var-rsn': { title: 'RSN', badge: 'Masked', body: 'Masked reason code.' },
+                'var-rfnd-pay': { title: 'RFND-PAY-DATE', badge: 'Var', body: 'Refund pay date.' },
+                'var-memo': { title: 'MEMO', badge: 'Var', body: 'Memo amount.' },
+                'var-misc': { title: 'MISCE0000000000', badge: 'Masked', body: 'Masked note.' },
+                'act-696': { title: 'ACT-CD: 696', badge: 'Code', body: 'Sample action code 696.' },
+                'act-995': { title: 'ACT-CD: 995', badge: 'Code', body: 'Sample action code 995.' }
+            },
+            INOLES: {
+                cmd: { title: 'INOLES SSN-00-0CHD', badge: 'Command', body: 'IMF Name Line / Entity Cross-Reference with redacted dummy SSN.' },
+                cur_nc: { title: 'CURRENT IMF N/C', badge: 'ID', body: 'Current IMF Name Control (dummy: SMPL).' },
+                loc_cd: { title: 'LOC CD', badge: 'Location', body: 'Entity location code (dummy: 0000).' },
+                luc: { title: 'LUC', badge: 'Date', body: 'Last Update Cycle/Date (dummy: YYYYMMDD).' },
+                addr_cyc: { title: 'ADDRESS UPDATE CYC', badge: 'Date', body: 'Address update cycle (dummy: YYYYWWC).' },
+                erp: { title: 'ERP', badge: 'Flag', body: 'Entity/Return processing indicator.' },
+                name_line: { title: 'SAMPLE TAXPAYER', badge: 'Masked', body: 'Redacted taxpayer name line.' },
+                prior_nc: { title: 'PRIOR IMF NAMELINES', badge: 'Header', body: 'Prior IMF name lines section.' },
+                itin_stat: { title: 'ITIN STATUS', badge: 'Flag', body: 'ITIN status indicator.' },
+                addr_line: { title: 'Address Line', badge: 'Address', body: 'Redacted street/city/state/ZIP placeholder.' },
+                taxyr_fsc: { title: 'TAXYR / FSC', badge: 'Status', body: 'Tax year and Filing Status Code.' },
+                prim_txpr: { title: 'PRIM TXPR NAMLN', badge: 'Header', body: 'Primary taxpayer name line reference.' },
+                ssa_nc: { title: 'SSA N/C', badge: 'ID', body: 'SSA Name Control (dummy: SMPL).' },
+                dob: { title: 'UPDT / DOB / DOD', badge: 'Dates', body: 'Update date, birth date, and death date (00000000 = none).' },
+                debt_ind: { title: 'Entity Flags', badge: 'Flags', body: 'Scrambled SSN flag, MFR, FYM, and debt indicator.' },
+                eitc_ind: { title: 'BOD & EITC IND', badge: 'Flags', body: 'BOD code, client code, and EITC indicator.' }
+            }
+        };
+
+        // Matrix definitions for 3270 screens (IMFOBT, IMFOLE, IMFOLI, IMFOLR, IMFOLT, INOLES)
+        const MATRIX_DEFS = {
+            IMFOBT: {
+                cols: 84,
+                sampleLines: [
+                    'IMFOBTSSN-00-0CHD YYYYMMP01  IMF TAX MODULE              NM CTRL:SMPL TEST',
+                    'DLN-000-000-00000-0                                   SPSSSN        UP-CYC:0000',
+                    'SAMPLE TAXPAYER                                         TOT EXEMPTIONS:00 BFS  :',
+                    '                                              FSC:1 STATUS:12 STATUS DATE:01012025 AIMS :0',
+                    'NEXT CSED:01-01-2035  ASSESSD BAL:         .00                        SETTL DATE:01012025 LIEN :',
+                    'LAST CSED:01-01-2035  TOT INTERST:         .00                        INTEREST DATE:01012025 BWI :',
+                    'FIRST CSED:01-01-2035 INT ASSESSD:         .00                        DISASTER RDD :      BWNC :0',
+                    '      ASED:01-01-2028  INT PAID:         .00                        DISASTERSTART:      CC81 :0',
+                    '      RSED:01-01-2028  FTP TOTAL:         .00                        GOVRN SC:18 HIST LC:75 CC85 :0',
+                    '      FREEZE:   -     FTP ASSESSD:         .00                        MATH IN: TDA COPY:   TC914:0',
+                    'INDICATORS:                                                              CAF  :',
+                    'EFT-IND:0 DDRC:10 PDC-CD:00 SBND1:00 SBND2:00 SBND3:00 MEFBI:0          ARDI :0',
+                    'SETTL CYC:YYYYWWNN FEB15 RFND FRZ:0 LEVY-971-IND:0  EPE:0 FTA:1 TC150BNK-IND:0',
+                    'TC  DATE       AMOUNT     CYCLE     DLN                 VARIABLE DATA',
+                    '150 01012025        .00 YYYYWWNN DLN-000-000-00000-0 RECEIVED-DATE: 01012025',
+                    '806 01012025     8.00- YYYYWWNN DLN-000-000-00000-0',
+                    '846 01012025     8.00  YYYYWWNN DLN-000-000-00000-0 RFND-INT:               .00',
+                    '          DD:9 RSN:RSN-000000000000000 RTN:RTN-000000000 RFND-PAY-DATE:01012025',
+                    '          ACCT-TYPE:S                              ACCT-SAMPLE-0000',
+                    '971 01012025        .00 YYYYWWNN DLN-001-000-00000-0 MEMO:                  8.00',
+                    '          MISC-SAMPLE-0000000000                   ACT-CD: 696',
+                    '971 01012025        .00 YYYYWWNN DLN-002-000-00000-0 ACT-CD: 995',
+                    '',
+                    '150 01012025        .00 YYYYWWNN DLN-003-000-00000-0 RECEIVED-DATE: 01012025',
+                    '971 01012025        .00 YYYYWWNN DLN-004-000-00000-0 ACT-CD: 152',
+                    '                                                   MISC-NONWORKLOAD',
+                    '766 01012025  2,235.00- YYYYWWNN DLN-003-000-00000-0 REF-NUM:336',
+                    '768 01012025  7,830.00- YYYYWWNN DLN-003-000-00000-0',
+                    '971 01012025        .00 YYYYWWNN DLN-005-000-00000-0 ACT-CD: 995',
+                    '846 01012025 10,065.00 YYYYWWNN DLN-003-000-00000-0 RFND-INT:               .00',
+                    '          DD:9 RSN:RSN-000000000000000             RFND-PAY-DATE:01012025',
+                    '971 01012025        .00 YYYYWWNN DLN-006-000-00000-0 MEMO:             10,065.00',
+                    '                     MISCE0000000000                        ACT-CD: 696'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'IMFOBT', cls: 'cat-cmd', tip: 'imfobt', bold: true },
+                        { col: 7, text: 'SSN-00-0CHD', cls: 'cat-id', tip: 'cmd-tin' },
+                        { col: 20, text: 'YYYYMMP01', cls: 'cat-cmd', tip: 'tax-mod' },
+                        { col: 32, text: 'IMF TAX MODULE', cls: 'cat-cmd', tip: 'imf-mod', bold: true },
+                        { col: 60, text: 'NM CTRL:', cls: 'cat-hdr', tip: 'nm-ctrl' },
+                        { col: 68, text: 'SMPL TEST', cls: 'cat-id', tip: 'nm-ctrl-val' }
+                    ],
+                    [
+                        { col: 1, text: 'DLN-000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 45, text: 'SPSSSN', cls: 'cat-hdr', tip: 'spsssn' },
+                        { col: 63, text: 'UP-CYC:', cls: 'cat-hdr', tip: 'up-cyc' },
+                        { col: 70, text: '0000', cls: 'cat-dt', tip: 'up-cyc-val' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'tp-name', bold: true },
+                        { col: 52, text: 'TOT EXEMPTIONS:', cls: 'cat-hdr', tip: 'tot-ex' },
+                        { col: 67, text: '00', cls: 'cat-flg', tip: 'tot-ex-val' },
+                        { col: 70, text: 'BFS  :', cls: 'cat-hdr', tip: 'bfs' }
+                    ],
+                    [
+                        { col: 47, text: 'FSC:', cls: 'cat-hdr', tip: 'fsc' },
+                        { col: 51, text: '1', cls: 'cat-flg', tip: 'fsc-val' },
+                        { col: 53, text: 'STATUS:', cls: 'cat-hdr', tip: 'status' },
+                        { col: 60, text: '12', cls: 'cat-flg', tip: 'status-val' },
+                        { col: 63, text: 'STATUS DATE:', cls: 'cat-hdr', tip: 'status-dt' },
+                        { col: 75, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' }
+                    ],
+                    [
+                        { col: 1, text: 'NEXT CSED:', cls: 'cat-hdr', tip: 'next_csed' },
+                        { col: 11, text: '01-01-2035', cls: 'cat-dt', tip: 'csed-dt' },
+                        { col: 23, text: 'ASSESSD BAL:', cls: 'cat-hdr', tip: 'assessd_bal' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'SETTL DATE:', cls: 'cat-hdr', tip: 'settl_date' },
+                        { col: 70, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 79, text: 'LIEN :', cls: 'cat-hdr', tip: 'lien' }
+                    ],
+                    [
+                        { col: 1, text: 'LAST CSED:', cls: 'cat-hdr', tip: 'last_csed' },
+                        { col: 11, text: '01-01-2035', cls: 'cat-dt', tip: 'csed-dt' },
+                        { col: 23, text: 'TOT INTERST:', cls: 'cat-hdr', tip: 'tot_interst' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'INTEREST DATE:', cls: 'cat-hdr', tip: 'interest_date' },
+                        { col: 72, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' }
+                    ],
+                    [
+                        { col: 1, text: 'FIRST CSED:', cls: 'cat-hdr', tip: 'first_csed' },
+                        { col: 12, text: '01-01-2035', cls: 'cat-dt', tip: 'csed-dt' },
+                        { col: 23, text: 'INT ASSESSD:', cls: 'cat-hdr', tip: 'int_assessd' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'DISASTER RDD :', cls: 'cat-hdr', tip: 'disaster_rdd' },
+                        { col: 78, text: 'BWNC:0', cls: 'cat-flg', tip: 'bwnc' }
+                    ],
+                    [
+                        { col: 7, text: 'ASED:', cls: 'cat-hdr', tip: 'ased' },
+                        { col: 12, text: '01-01-2028', cls: 'cat-dt', tip: 'ased-dt' },
+                        { col: 23, text: 'INT PAID:', cls: 'cat-hdr', tip: 'int_paid' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'DISASTERSTART:', cls: 'cat-hdr', tip: 'disasterstart' },
+                        { col: 78, text: 'CC81:0', cls: 'cat-flg', tip: 'cc81' }
+                    ],
+                    [
+                        { col: 7, text: 'RSED:', cls: 'cat-hdr', tip: 'rsed' },
+                        { col: 12, text: '01-01-2028', cls: 'cat-dt', tip: 'rsed-dt' },
+                        { col: 23, text: 'FTP TOTAL:', cls: 'cat-hdr', tip: 'ftp_total' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'GOVRN SC:18', cls: 'cat-flg', tip: 'govrn_sc' },
+                        { col: 71, text: 'CC85:0', cls: 'cat-flg', tip: 'cc85' }
+                    ],
+                    [
+                        { col: 7, text: 'FREEZE:   -', cls: 'cat-flg', tip: 'freeze' },
+                        { col: 23, text: 'FTP ASSESSD:', cls: 'cat-hdr', tip: 'ftp_assessd' },
+                        { col: 35, text: '         .00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 59, text: 'MATH IN:', cls: 'cat-hdr', tip: 'math_in' },
+                        { col: 68, text: 'TDA COPY:', cls: 'cat-hdr', tip: 'tda_copy' },
+                        { col: 78, text: 'TC914:0', cls: 'cat-flg', tip: 'tc914' }
+                    ],
+                    [
+                        { col: 1, text: 'INDICATORS:', cls: 'cat-hdr', tip: 'indicators', bold: true },
+                        { col: 71, text: 'CAF  :', cls: 'cat-hdr', tip: 'caf' }
+                    ],
+                    [
+                        { col: 1, text: 'EFT-IND:0', cls: 'cat-flg', tip: 'eft-ind' },
+                        { col: 11, text: 'DDRC:10', cls: 'cat-flg', tip: 'ddrc' },
+                        { col: 19, text: 'PDC-CD:00', cls: 'cat-flg', tip: 'pdc-cd' },
+                        { col: 29, text: 'SBND1:00 SBND2:00 SBND3:00', cls: 'cat-flg', tip: 'sbnd' },
+                        { col: 57, text: 'MEFBI:0', cls: 'cat-flg', tip: 'mefbi' },
+                        { col: 74, text: 'ARDI :0', cls: 'cat-flg', tip: 'ardi' }
+                    ],
+                    [
+                        { col: 1, text: 'SETTL CYC:YYYYWWNN', cls: 'cat-dt', tip: 'settl-cyc' },
+                        { col: 20, text: 'FEB15', cls: 'cat-flg', tip: 'feb15' },
+                        { col: 26, text: 'RFND FRZ:0', cls: 'cat-flg', tip: 'rfnd-frz' },
+                        { col: 37, text: 'LEVY-971-IND:0', cls: 'cat-flg', tip: 'levy-971' },
+                        { col: 54, text: 'EPE:0 FTA:1 TC150BNK-IND:0', cls: 'cat-flg', tip: 'tc150bnk' }
+                    ],
+                    [
+                        { col: 1, text: 'TC  DATE       AMOUNT     CYCLE     DLN                 VARIABLE DATA', cls: 'cat-hdr', bold: true }
+                    ],
+                    [
+                        { col: 1, text: '150', cls: 'cat-tc', tip: 'tc-150', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 17, text: '.00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 21, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 30, text: 'DLN-000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 50, text: 'RECEIVED-DATE: 01012025', cls: 'cat-tc', tip: 'var-recv' }
+                    ],
+                    [
+                        { col: 1, text: '806', cls: 'cat-tc', tip: 'tc-806', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 15, text: '8.00-', cls: 'cat-amt', tip: 'amt-cr' },
+                        { col: 21, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 30, text: 'DLN-000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' }
+                    ],
+                    [
+                        { col: 1, text: '846', cls: 'cat-tc', tip: 'tc-846', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 15, text: '8.00', cls: 'cat-amt', tip: 'amt-dr' },
+                        { col: 21, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 30, text: 'DLN-000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 50, text: 'RFND-INT:               .00', cls: 'cat-tc', tip: 'var-rfnd-int' }
+                    ],
+                    [
+                        { col: 11, text: 'DD:9', cls: 'cat-tc', tip: 'var-dd' },
+                        { col: 16, text: 'RSN:RSN-000000000000000', cls: 'cat-id', tip: 'var-rsn' },
+                        { col: 50, text: 'RFND-PAY-DATE:01012025', cls: 'cat-tc', tip: 'var-rfnd-pay' }
+                    ],
+                    [
+                        { col: 1, text: '971', cls: 'cat-tc', tip: 'tc-971', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 17, text: '.00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 21, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 30, text: 'DLN-001-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 50, text: 'MEMO:                  8.00', cls: 'cat-tc', tip: 'var-memo' }
+                    ],
+                    [
+                        { col: 11, text: 'MISC-SAMPLE-0000000000', cls: 'cat-tc', tip: 'var-misc' },
+                        { col: 50, text: 'ACT-CD: 696', cls: 'cat-tc', tip: 'var-act-cd' }
+                    ],
+                    [
+                        { col: 1, text: '766', cls: 'cat-tc', tip: 'tc-766', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 13, text: '2,235.00-', cls: 'cat-amt', tip: 'amt-cr' },
+                        { col: 23, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 32, text: 'DLN-003-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 52, text: 'REF-NUM:336', cls: 'cat-tc', tip: 'var-ref' }
+                    ],
+                    [
+                        { col: 1, text: '768', cls: 'cat-tc', tip: 'tc-768', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'sample-dt' },
+                        { col: 13, text: '7,830.00-', cls: 'cat-amt', tip: 'amt-cr' },
+                        { col: 23, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 32, text: 'DLN-003-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' }
+                    ],
+                    [
+                        { col: 22, text: 'MISCE0000000000', cls: 'cat-tc', tip: 'misc_note' },
+                        { col: 59, text: 'ACT-CD:', cls: 'cat-hdr', tip: 'act_cd' },
+                        { col: 67, text: '696', cls: 'cat-tc', tip: 'act_696' }
+                    ]
+                ]
+            },
+            IMFOLE: {
+                cols: 92,
+                sampleLines: [
+                    'IMFOLE SSN-00-0CHD P01         IMF ENTITY MODULE           NM CTRL:SMPL TEST',
+                    'SAMPLE TAXPAYER                              SPOUSE SSN:             UP-CYC:0000',
+                    '000 SAMPLE RD',
+                    'SAMPLE CITY                  XX 00000-0000-000  FCC:   ADDR CHG:YYYYWW  SCR SSN CD:',
+                    'INDS: LOW',
+                    'ENT FREEZE CDS:              INV SSN RFND CD:1   MFR: 13  CYCLE RET POSTED:YYYYWWNN',
+                    'ACTC ELG TXPD:000000  ACTC RECRT CD:00  ACTC RECRT TXPD:000000 BOD CD:WI TA:0',
+                    'AOTC ELG TXPD:000000  AOTC RECRT CD:00  AOTC RECRT TXPD:000000 PDC-ID:    RLEX:0',
+                    'AMP:    ALP:    FATCA:0 FTA CY:1 CY-1:1 CY-2:0 CY-3:0 CY-4:0 CY-5:0 CY-6:0',
+                    'TRANS  DATE        CYCLE      DLN                 VARIABLE DATA',
+                    '150                YYYYWWNN   000000-000-00000-0  ADDR-CH',
+                    '971  01-01-2025    YYYYWWNN   000000-000-00000-0  AC:0050 BOD:WI',
+                    '971  01-01-2025    YYYYWWNN   000000-000-00000-0  AC:0801 MISC:DAILY ELIGIBLE',
+                    '152                YYYYWWNN   000000-000-00000-0  NL-CH-YRS:YYYY'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'IMFOLE', cls: 'cat-cmd', tip: 'imfole', bold: true },
+                        { col: 8, text: 'SSN-00-0CHD', cls: 'cat-id', tip: 'cmd-tin' },
+                        { col: 20, text: 'P01', cls: 'cat-cmd', tip: 'page-mod' },
+                        { col: 32, text: 'IMF ENTITY MODULE', cls: 'cat-cmd', tip: 'imf-entity', bold: true },
+                        { col: 58, text: 'NM CTRL:', cls: 'cat-hdr', tip: 'nm-ctrl' },
+                        { col: 66, text: 'SMPL TEST', cls: 'cat-id', tip: 'nm-ctrl-val' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'tp-name', bold: true },
+                        { col: 45, text: 'SPOUSE SSN:', cls: 'cat-hdr', tip: 'spouse-ssn' },
+                        { col: 68, text: 'UP-CYC:0000', cls: 'cat-dt', tip: 'up-cyc' }
+                    ],
+                    [
+                        { col: 1, text: '000 SAMPLE RD', cls: 'cat-addr', tip: 'addr-street' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE CITY', cls: 'cat-addr', tip: 'addr-city' },
+                        { col: 30, text: 'XX 00000-0000-000', cls: 'cat-addr', tip: 'addr-zip' },
+                        { col: 49, text: 'FCC:', cls: 'cat-hdr', tip: 'fcc' },
+                        { col: 56, text: 'ADDR CHG:YYYYWW', cls: 'cat-dt', tip: 'addr-chg' },
+                        { col: 73, text: 'SCR SSN CD:', cls: 'cat-hdr', tip: 'scr-ssn-cd' }
+                    ],
+                    [
+                        { col: 1, text: 'INDS: LOW', cls: 'cat-flg', tip: 'inds-low' }
+                    ],
+                    [
+                        { col: 1, text: 'ENT FREEZE CDS:', cls: 'cat-hdr', tip: 'ent-frz' },
+                        { col: 30, text: 'INV SSN RFND CD:1', cls: 'cat-flg', tip: 'inv-ssn' },
+                        { col: 50, text: 'MFR: 13', cls: 'cat-flg', tip: 'mfr' },
+                        { col: 59, text: 'CYCLE RET POSTED:YYYYWWNN', cls: 'cat-dt', tip: 'cyc-ret-posted' }
+                    ],
+                    [
+                        { col: 1, text: 'ACTC ELG TXPD:000000  ACTC RECRT CD:00  ACTC RECRT TXPD:000000 BOD CD:WI TA:0', cls: 'cat-flg', tip: 'actc' }
+                    ],
+                    [
+                        { col: 1, text: 'AOTC ELG TXPD:000000  AOTC RECRT CD:00  AOTC RECRT TXPD:000000 PDC-ID:    RLEX:0', cls: 'cat-flg', tip: 'aotc' }
+                    ],
+                    [
+                        { col: 1, text: 'AMP:    ALP:    FATCA:0 FTA CY:1 CY-1:1 CY-2:0 CY-3:0 CY-4:0 CY-5:0 CY-6:0', cls: 'cat-flg', tip: 'cy-chain' }
+                    ],
+                    [
+                        { col: 1, text: 'TRANS  DATE        CYCLE      DLN                 VARIABLE DATA', cls: 'cat-hdr', bold: true }
+                    ],
+                    [
+                        { col: 1, text: '150', cls: 'cat-tc', tip: 'tc-150', bold: true },
+                        { col: 20, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-dummy' },
+                        { col: 31, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-dummy' },
+                        { col: 52, text: 'ADDR-CH', cls: 'cat-tc', tip: 'tc-152' }
+                    ],
+                    [
+                        { col: 1, text: '971  01-01-2025', cls: 'cat-tc', tip: 'tc-971' },
+                        { col: 20, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-dummy' },
+                        { col: 31, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-dummy' },
+                        { col: 52, text: 'AC:0050 BOD:WI', cls: 'cat-tc', tip: 'ac-0050' }
+                    ],
+                    [
+                        { col: 1, text: '971  01-01-2025', cls: 'cat-tc', tip: 'tc-971' },
+                        { col: 20, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-dummy' },
+                        { col: 31, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-dummy' },
+                        { col: 52, text: 'AC:0801 MISC:DAILY ELIGIBLE', cls: 'cat-tc', tip: 'ac-0801' }
+                    ],
+                    [
+                        { col: 1, text: '152', cls: 'cat-tc', tip: 'tc-152', bold: true },
+                        { col: 20, text: 'YYYYWWNN', cls: 'cat-dt', tip: 'cyc-dummy' },
+                        { col: 31, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-dummy' },
+                        { col: 52, text: 'NL-CH-YRS:YYYY', cls: 'cat-tc', tip: 'nl-ch-yrs' }
+                    ]
+                ]
+            },
+            IMFOLI: {
+                cols: 90,
+                sampleLines: [
+                    'IMFOLI SSN-00-0CHD P01         IMF INDEX                   NM CTRL:SMPL TEST',
+                    '                                                           UP-CYC:0000',
+                    'SAMPLE TAXPAYER',
+                    'ENTITY MF ACTIVE:0000  FREEZE CODES:  -    AUDIT HISTORY: NO  VESTIGIAL: NO',
+                    'TOTAL ASSESSED BAL:   .00  (TOTAL OF ACTIVE TAX MODS ASSESSED BALS)',
+                    '                   MF                               INTEREST FREEZE      POSTED      STAT',
+                    'MFT TXPD   FSC ACT TIF  TOTAL MOD BALANCE  COMP DTE CODES       RETURN      ADJ HIS',
+                    '30  202412  1  2405 NO          .00        20250101  -           P MEF      NO  12',
+                    '30  202512  1  4605 NO          .00        20260101  -           P MEF      YES 12'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'IMFOLI', cls: 'cat-cmd', tip: 'imfoli', bold: true },
+                        { col: 8, text: 'SSN-00-0CHD', cls: 'cat-id', tip: 'cmd-ssn' },
+                        { col: 20, text: 'P01', cls: 'cat-cmd', tip: 'page-mod' },
+                        { col: 30, text: 'IMF INDEX', cls: 'cat-cmd', tip: 'imf-index', bold: true },
+                        { col: 52, text: 'NM CTRL:', cls: 'cat-hdr', tip: 'nm-ctrl' },
+                        { col: 60, text: 'SMPL TEST', cls: 'cat-id', tip: 'nm-ctrl-val' }
+                    ],
+                    [
+                        { col: 60, text: 'UP-CYC:0000', cls: 'cat-dt', tip: 'up-cyc' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'tp-name', bold: true }
+                    ],
+                    [
+                        { col: 1, text: 'ENTITY MF ACTIVE:0000  FREEZE CODES: -    AUDIT HISTORY: NO  VESTIGIAL: NO', cls: 'cat-flg', tip: 'entity-mf-active' }
+                    ],
+                    [
+                        { col: 1, text: 'TOTAL ASSESSED BAL:', cls: 'cat-hdr', tip: 'total-assessed-bal' },
+                        { col: 23, text: '.00', cls: 'cat-amt', tip: 'total-assessed-bal', bold: true },
+                        { col: 28, text: '(TOTAL OF ACTIVE TAX MODS ASSESSED BALS)', cls: 'cat-hdr', tip: 'active-mods-note' }
+                    ],
+                    [
+                        { col: 20, text: 'MF', cls: 'cat-hdr', tip: 'hdr-mf', bold: true },
+                        { col: 54, text: 'INTEREST FREEZE', cls: 'cat-hdr', tip: 'hdr-int-frz', bold: true },
+                        { col: 75, text: 'POSTED', cls: 'cat-hdr', tip: 'hdr-posted', bold: true },
+                        { col: 87, text: 'STAT', cls: 'cat-hdr', tip: 'hdr-stat', bold: true }
+                    ],
+                    [
+                        { col: 1, text: 'MFT TXPD   FSC ACT TIF  TOTAL MOD BALANCE  COMP DTE CODES       RETURN      ADJ HIS', cls: 'cat-hdr', bold: true }
+                    ],
+                    [
+                        { col: 1, text: '30', cls: 'cat-flg', tip: 'col-mft', bold: true },
+                        { col: 5, text: '202412', cls: 'cat-dt', tip: 'col-txpd' },
+                        { col: 13, text: '1', cls: 'cat-flg', tip: 'col-fsc' },
+                        { col: 16, text: '2405', cls: 'cat-flg', tip: 'col-act' },
+                        { col: 21, text: 'NO', cls: 'cat-flg', tip: 'col-tif' },
+                        { col: 39, text: '.00', cls: 'cat-amt', tip: 'col-mod-bal' },
+                        { col: 48, text: '20250101', cls: 'cat-dt', tip: 'col-comp-dte' },
+                        { col: 58, text: '-', cls: 'cat-flg', tip: 'col-codes' },
+                        { col: 70, text: 'P MEF', cls: 'cat-tc', tip: 'col-return', bold: true },
+                        { col: 81, text: 'NO', cls: 'cat-tc', tip: 'col-adj' },
+                        { col: 85, text: '12', cls: 'cat-tc', tip: 'col-his' }
+                    ],
+                    [
+                        { col: 1, text: '30', cls: 'cat-flg', tip: 'col-mft', bold: true },
+                        { col: 5, text: '202512', cls: 'cat-dt', tip: 'col-txpd' },
+                        { col: 13, text: '1', cls: 'cat-flg', tip: 'col-fsc' },
+                        { col: 16, text: '4605', cls: 'cat-flg', tip: 'col-act' },
+                        { col: 21, text: 'NO', cls: 'cat-flg', tip: 'col-tif' },
+                        { col: 39, text: '.00', cls: 'cat-amt', tip: 'col-mod-bal' },
+                        { col: 48, text: '20260101', cls: 'cat-dt', tip: 'col-comp-dte' },
+                        { col: 58, text: '-', cls: 'cat-flg', tip: 'col-codes' },
+                        { col: 70, text: 'P MEF', cls: 'cat-tc', tip: 'col-return', bold: true },
+                        { col: 81, text: 'YES', cls: 'cat-tc', tip: 'col-adj', bold: true },
+                        { col: 85, text: '12', cls: 'cat-tc', tip: 'col-his' }
+                    ]
+                ]
+            },
+            IMFOLR: {
+                cols: 90,
+                sampleLines: [
+                    'IMFOLRSSN-00-0CHD YYYYMMP01 IMF POSTED TC150 RETURN NM CTRL:SMPL TEST',
+                    '000000-000-00000-0                                   UP-CYC:0000',
+                    'SCHEDULE C:N            CHECKBOX       :       POSTING DATE:MM-DD-YYYY SPOUSE:0',
+                    'SCHEDULE D:N            NAICS CODE     :       FTP START DT:MM-DD-YYYY CHILDREN HOME: 0',
+                    'SCHEDULE F:N            PREPARER CODES :       RET PROCESS :           CHILDREN AWAY: 0',
+                    'FORM 2555 :N            DELINQUENT MOS :       CSED        :MM-DD-YYYY PARENTS AT HOME: 0',
+                    'INDS:CCC\'P\'                                                            NEW TPI CLASS:72',
+                    'WAGES             2,000.00 TOTAL TAX                     .00 WITHHOLDNG          5.00-',
+                    'T. POS INC        2,000.00 AGI                      2,000.00 ES TX CRE              .00',
+                    'NET INV TX             .00 TOTAL PTC                     .00 PY ES TXB              .00',
+                    'SS ADD CMP             .00 APTC REPMT                    .00 TREC FTHB              .00'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'IMFOLR', cls: 'cat-cmd', tip: 'imfolr', bold: true },
+                        { col: 7, text: 'SSN-00-0CHD', cls: 'cat-id', tip: 'cmd-ssn' },
+                        { col: 19, text: 'YYYYMMP01', cls: 'cat-cmd', tip: 'tax-mod' },
+                        { col: 30, text: 'IMF POSTED TC150 RETURN', cls: 'cat-cmd', tip: 'imf-posted', bold: true },
+                        { col: 56, text: 'NM CTRL:SMPL TEST', cls: 'cat-id', tip: 'nm-ctrl-val' }
+                    ],
+                    [
+                        { col: 1, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-val' },
+                        { col: 56, text: 'UP-CYC:0000', cls: 'cat-dt', tip: 'up-cyc' }
+                    ],
+                    [
+                        { col: 1, text: 'SCHEDULE C:N', cls: 'cat-ret', tip: 'sched-c' },
+                        { col: 25, text: 'CHECKBOX       :', cls: 'cat-flg', tip: 'checkbox' },
+                        { col: 48, text: 'POSTING DATE:MM-DD-YYYY', cls: 'cat-dt', tip: 'posting-dt' },
+                        { col: 74, text: 'SPOUSE:0', cls: 'cat-flg', tip: 'spouse-cnt' }
+                    ],
+                    [
+                        { col: 1, text: 'SCHEDULE D:N', cls: 'cat-ret', tip: 'sched-d' },
+                        { col: 25, text: 'NAICS CODE     :', cls: 'cat-flg', tip: 'naics' },
+                        { col: 48, text: 'FTP START DT:MM-DD-YYYY', cls: 'cat-dt', tip: 'ftp-start' },
+                        { col: 74, text: 'CHILDREN HOME: 0', cls: 'cat-flg', tip: 'children-home' }
+                    ],
+                    [
+                        { col: 1, text: 'SCHEDULE F:N', cls: 'cat-ret', tip: 'sched-f' },
+                        { col: 25, text: 'PREPARER CODES :', cls: 'cat-flg', tip: 'prep-codes' },
+                        { col: 48, text: 'RET PROCESS :', cls: 'cat-hdr', tip: 'ret-process' },
+                        { col: 74, text: 'CHILDREN AWAY: 0', cls: 'cat-flg', tip: 'children-away' }
+                    ],
+                    [
+                        { col: 1, text: 'FORM 2555 :N', cls: 'cat-ret', tip: 'form-2555' },
+                        { col: 25, text: 'DELINQUENT MOS :', cls: 'cat-flg', tip: 'delinq-mos' },
+                        { col: 48, text: 'CSED        :MM-DD-YYYY', cls: 'cat-dt', tip: 'csed' },
+                        { col: 74, text: 'PARENTS AT HOME: 0', cls: 'cat-flg', tip: 'parents-home' }
+                    ],
+                    [
+                        { col: 1, text: 'INDS:CCC\'P\'', cls: 'cat-flg', tip: 'inds-ccc', bold: true },
+                        { col: 72, text: 'NEW TPI CLASS:72', cls: 'cat-flg', tip: 'new-tpi' }
+                    ],
+                    [
+                        { col: 1, text: 'WAGES', cls: 'cat-ret', tip: 'line-wages', bold: true },
+                        { col: 19, text: '2,000.00', cls: 'cat-gold', tip: 'amt-pos' },
+                        { col: 28, text: 'TOTAL TAX', cls: 'cat-ret', tip: 'line-tot-tax', bold: true },
+                        { col: 50, text: '.00', cls: 'cat-gold', tip: 'amt-zero' },
+                        { col: 54, text: 'WITHHOLDNG', cls: 'cat-ret', tip: 'line-withholding', bold: true },
+                        { col: 75, text: '5.00-', cls: 'cat-gold', tip: 'amt-cr' }
+                    ],
+                    [
+                        { col: 1, text: 'T. POS INC', cls: 'cat-ret', tip: 'line-t-pos-inc', bold: true },
+                        { col: 19, text: '2,000.00', cls: 'cat-gold', tip: 'amt-pos' },
+                        { col: 28, text: 'AGI', cls: 'cat-ret', tip: 'line-agi', bold: true },
+                        { col: 45, text: '2,000.00', cls: 'cat-gold', tip: 'amt-pos' },
+                        { col: 54, text: 'ES TX CRE', cls: 'cat-ret', tip: 'line-es-tx-cre' },
+                        { col: 77, text: '.00', cls: 'cat-gold', tip: 'amt-zero' }
+                    ],
+                    [
+                        { col: 1, text: 'NET INV TX', cls: 'cat-ret', tip: 'line-net-inv-tx' },
+                        { col: 24, text: '.00', cls: 'cat-gold', tip: 'amt-zero' },
+                        { col: 28, text: 'TOTAL PTC', cls: 'cat-ret', tip: 'line-tot-ptc' },
+                        { col: 50, text: '.00', cls: 'cat-gold', tip: 'amt-zero' },
+                        { col: 54, text: 'PY ES TXB', cls: 'cat-ret', tip: 'line-py-es-txb' },
+                        { col: 77, text: '.00', cls: 'cat-gold', tip: 'amt-zero' }
+                    ],
+                    [
+                        { col: 1, text: 'SS ADD CMP', cls: 'cat-ret', tip: 'line-ss-add-cmp' },
+                        { col: 24, text: '.00', cls: 'cat-gold', tip: 'amt-zero' },
+                        { col: 28, text: 'APTC REPMT', cls: 'cat-ret', tip: 'line-aptc-repmt' },
+                        { col: 50, text: '.00', cls: 'cat-gold', tip: 'amt-zero' },
+                        { col: 54, text: 'TREC FTHB', cls: 'cat-ret', tip: 'line-trec-fthb' },
+                        { col: 77, text: '.00', cls: 'cat-gold', tip: 'amt-zero' }
+                    ]
+                ]
+            },
+            IMFOLT: {
+                cols: 86,
+                sampleLines: [
+                    'IMFOLTSSN-00-0CHD YYYYMMP01  IMF TAX MODULE              NM CTRL:SMPL TEST',
+                    '000000-000-00000-0                       SPSSSN              UP-CYC:0000',
+                    'NEXT  CSED:01-01-2035 ASSESSD BAL:           .00 SETTL DATE:01012025 LIEN :',
+                    '      ASED:01-01-2028 INT PAID:            .00 DISASTERSTART:        CC81 :0',
+                    '      RSED:01-01-2028 FTP TOTAL:           .00 GOVRN SC:18 HIST LC:75 CC85 :0',
+                    'EFT-IND:0 DDRC:10 PDC-CD:00 SBND1:00 SBND2:00 SBND3:00 MEFBI:0          ARDI :0',
+                    'TC  DATE        AMOUNT      CYCLE     DLN                 VARIABLE DATA',
+                    '150 01012025           .00  YYYYWWN 000000-000-00000-0 RECEIVED-DATE: 01012025',
+                    '806 01022025        5.00- YYYYWWN 000000-000-00000-0',
+                    '846 01012025        5.00  YYYYWWN 000000-000-00000-0 RFND-INT:             .00',
+                    '971 01022025           .00  YYYYWWN 000000-000-00001-0 MEMO:                5.00',
+                    '971 01012025           .00  YYYYWWN 000000-000-00002-0 ACT-CD: 995'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'IMFOLT', cls: 'cat-cmd', tip: 'imfolt', bold: true },
+                        { col: 7, text: 'SSN-00-0CHD', cls: 'cat-id', tip: 'cmd-tin' },
+                        { col: 19, text: 'YYYYMMP01', cls: 'cat-cmd', tip: 'tax-mod' },
+                        { col: 30, text: 'IMF TAX MODULE', cls: 'cat-cmd', tip: 'imf-mod', bold: true },
+                        { col: 58, text: 'NM CTRL:SMPL TEST', cls: 'cat-id', tip: 'nm-ctrl-val' }
+                    ],
+                    [
+                        { col: 1, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 41, text: 'SPSSSN', cls: 'cat-hdr', tip: 'spsssn' },
+                        { col: 61, text: 'UP-CYC:0000', cls: 'cat-dt', tip: 'up-cyc' }
+                    ],
+                    [
+                        { col: 1, text: 'NEXT  CSED:01-01-2035', cls: 'cat-dt', tip: 'next-csed' },
+                        { col: 23, text: 'ASSESSD BAL:           .00', cls: 'cat-amt', tip: 'assessd-bal' },
+                        { col: 50, text: 'SETTL DATE:01012025', cls: 'cat-dt', tip: 'settl-dt' }
+                    ],
+                    [
+                        { col: 7, text: 'ASED:01-01-2028', cls: 'cat-dt', tip: 'ased' },
+                        { col: 23, text: 'INT PAID:            .00', cls: 'cat-amt', tip: 'int-paid' },
+                        { col: 72, text: 'CC81 :0', cls: 'cat-flg', tip: 'cc81' }
+                    ],
+                    [
+                        { col: 7, text: 'RSED:01-01-2028', cls: 'cat-dt', tip: 'rsed' },
+                        { col: 23, text: 'FTP TOTAL:           .00', cls: 'cat-amt', tip: 'ftp-tot' },
+                        { col: 50, text: 'GOVRN SC:18', cls: 'cat-flg', tip: 'govrn-sc' },
+                        { col: 73, text: 'CC85 :0', cls: 'cat-flg', tip: 'cc85' }
+                    ],
+                    [
+                        { col: 1, text: 'EFT-IND:0 DDRC:10 PDC-CD:00 SBND1:00 SBND2:00 SBND3:00 MEFBI:0          ARDI :0', cls: 'cat-flg', tip: 'eft-ind' }
+                    ],
+                    [
+                        { col: 1, text: 'TC  DATE        AMOUNT      CYCLE     DLN                 VARIABLE DATA', cls: 'cat-hdr', bold: true }
+                    ],
+                    [
+                        { col: 1, text: '150', cls: 'cat-tc', tip: 'tc-150', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'dt-0101' },
+                        { col: 21, text: '.00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 26, text: 'YYYYWWN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 34, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 53, text: 'RECEIVED-DATE: 01012025', cls: 'cat-tc', tip: 'var-recv' }
+                    ],
+                    [
+                        { col: 1, text: '806', cls: 'cat-tc', tip: 'tc-806', bold: true },
+                        { col: 5, text: '01022025', cls: 'cat-dt', tip: 'dt-0102' },
+                        { col: 19, text: '5.00-', cls: 'cat-amt', tip: 'amt-cr' },
+                        { col: 25, text: 'YYYYWWN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 33, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' }
+                    ],
+                    [
+                        { col: 1, text: '846', cls: 'cat-tc', tip: 'tc-846', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'dt-0101' },
+                        { col: 19, text: '5.00', cls: 'cat-amt', tip: 'amt-pos' },
+                        { col: 25, text: 'YYYYWWN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 33, text: '000000-000-00000-0', cls: 'cat-id', tip: 'dln-hdr' },
+                        { col: 52, text: 'RFND-INT:             .00', cls: 'cat-tc', tip: 'var-rfnd-int' }
+                    ],
+                    [
+                        { col: 1, text: '971', cls: 'cat-tc', tip: 'tc-971', bold: true },
+                        { col: 5, text: '01022025', cls: 'cat-dt', tip: 'dt-0102' },
+                        { col: 21, text: '.00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 26, text: 'YYYYWWN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 34, text: '000000-000-00001-0', cls: 'cat-id', tip: 'dln-tx-1' },
+                        { col: 53, text: 'MEMO:                5.00', cls: 'cat-tc', tip: 'var-memo' }
+                    ],
+                    [
+                        { col: 1, text: '971', cls: 'cat-tc', tip: 'tc-971', bold: true },
+                        { col: 5, text: '01012025', cls: 'cat-dt', tip: 'dt-0101' },
+                        { col: 21, text: '.00', cls: 'cat-amt', tip: 'amt-zero' },
+                        { col: 26, text: 'YYYYWWN', cls: 'cat-dt', tip: 'cyc-val' },
+                        { col: 34, text: '000000-000-00002-0', cls: 'cat-id', tip: 'dln-tx-2' },
+                        { col: 53, text: 'ACT-CD: 995', cls: 'cat-tc', tip: 'act-995' }
+                    ]
+                ]
+            },
+            INOLES: {
+                cols: 86,
+                sampleLines: [
+                    'INOLESSN-00-0CHD           CURRENT IMF N/C SMPL  LOC CD 0000    LUC YYYYMMDD',
+                    'CURRENT IMF NAMELINE                                 ADDRESS UPDATE CYC YYYYWWC ERP NP',
+                    'SAMPLE TAXPAYER                                      PRIOR IMF NAMELINES  ITIN STATUS',
+                    '000 SAMPLE RD                                        TAXYR YYYY FSC 0',
+                    'SAMPLE CITY                      XX 00000-0000 000  SAMPLE TAXPAYER',
+                    'TAXYR YYYY FSC 0                                     PRIM TXPR NAMLN',
+                    '                                                     SAMPLE TAXPAYER',
+                    '',
+                    'IMF N/C  SMPL',
+                    'SSA N/C  SMPL',
+                    '   UPDT MMDDYYYY DOB MMDDYYYY DOD 00000000',
+                    'SCRAMBLED SSN 00 MFR 00 FYM 00 DEBT IND N',
+                    'BOD CD XX BOD CLIENT CD        EITC IND 0'
+                ],
+                rows: [
+                    [
+                        { col: 1, text: 'INOLESSN-00-0CHD', cls: 'cat-cmd', tip: 'cmd', bold: true },
+                        { col: 27, text: 'CURRENT IMF N/C SMPL', cls: 'cat-id', tip: 'cur_nc' },
+                        { col: 53, text: 'LOC CD 0000', cls: 'cat-amt', tip: 'loc_cd' },
+                        { col: 69, text: 'LUC YYYYMMDD', cls: 'cat-dt', tip: 'luc' }
+                    ],
+                    [
+                        { col: 1, text: 'CURRENT IMF NAMELINE', cls: 'cat-hdr', tip: 'prior_nc' },
+                        { col: 53, text: 'ADDRESS UPDATE CYC YYYYWWC', cls: 'cat-dt', tip: 'addr_cyc' },
+                        { col: 81, text: 'ERP NP', cls: 'cat-flg', tip: 'erp' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'name_line' },
+                        { col: 53, text: 'PRIOR IMF NAMELINES', cls: 'cat-hdr', tip: 'prior_nc' },
+                        { col: 73, text: 'ITIN STATUS', cls: 'cat-hdr', tip: 'itin_stat' }
+                    ],
+                    [
+                        { col: 1, text: '000 SAMPLE RD', cls: 'cat-addr', tip: 'addr_line' },
+                        { col: 53, text: 'TAXYR YYYY FSC 0', cls: 'cat-dt', tip: 'taxyr_fsc' }
+                    ],
+                    [
+                        { col: 1, text: 'SAMPLE CITY', cls: 'cat-addr', tip: 'addr_line' },
+                        { col: 34, text: 'XX 00000-0000 000', cls: 'cat-addr', tip: 'addr_line' },
+                        { col: 53, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'name_line' }
+                    ],
+                    [
+                        { col: 1, text: 'TAXYR YYYY FSC 0', cls: 'cat-dt', tip: 'taxyr_fsc' },
+                        { col: 53, text: 'PRIM TXPR NAMLN', cls: 'cat-hdr', tip: 'prim_txpr' }
+                    ],
+                    [
+                        { col: 53, text: 'SAMPLE TAXPAYER', cls: 'cat-id', tip: 'name_line' }
+                    ],
+                    [],
+                    [
+                        { col: 1, text: 'IMF N/C  SMPL', cls: 'cat-id', tip: 'cur_nc' }
+                    ],
+                    [
+                        { col: 1, text: 'SSA N/C  SMPL', cls: 'cat-id', tip: 'ssa_nc' }
+                    ],
+                    [
+                        { col: 4, text: 'UPDT MMDDYYYY DOB MMDDYYYY DOD 00000000', cls: 'cat-dt', tip: 'dob' }
+                    ],
+                    [
+                        { col: 1, text: 'SCRAMBLED SSN 00 MFR 00 FYM 00 DEBT IND N', cls: 'cat-flg', tip: 'debt_ind' }
+                    ],
+                    [
+                        { col: 1, text: 'BOD CD XX BOD CLIENT CD        EITC IND 0', cls: 'cat-flg', tip: 'eitc_ind' }
+                    ]
+                ]
+            }
+        };
+
+        // Render 3270 character-matrix screens
+        function renderMatrix(cmd) {
+            const def = MATRIX_DEFS[cmd];
+            const el = document.getElementById(`matrix-${cmd}`);
+            if (!def || !el) return;
+
+            const maxCols = def.cols || 84;
+            el.style.setProperty('--cols', String(maxCols));
+            const frag = document.createDocumentFragment();
+
+            def.rows.forEach((runs, rIdx) => {
+                const rowEl = document.createElement('div');
+                rowEl.className = 'matrix-row';
+                rowEl.dataset.row = String(rIdx);
+
+                if (!runs || runs.length === 0) {
+                    const spacer = document.createElement('span');
+                    spacer.className = 'matrix-cell';
+                    spacer.setAttribute('aria-hidden', 'true');
+                    spacer.textContent = '\u00A0';
+                    rowEl.appendChild(spacer);
+                    frag.appendChild(rowEl);
+                    return;
+                }
+
+                const cellsByCol = new Map();
+                let cursor = 0;
+
+                runs.forEach((run) => {
+                    const startCol = typeof run.col === 'number' ? Math.max(0, run.col - 1) : cursor;
+                    const chars = Array.from(run.text);
+                    chars.forEach((ch, idx) => {
+                        const colIdx = startCol + idx;
+                        const cell = document.createElement('span');
+                        cell.className = `matrix-cell ${run.cls || 'cat-hdr'}`;
+                        cell.dataset.col = String(colIdx);
+                        cell.dataset.colMod8 = String(colIdx % 8);
+                        cell.textContent = ch === ' ' ? '\u00A0' : ch;
+                        if (run.bold) cell.classList.add('font-semibold');
+                        if (run.tip && ch !== ' ') {
+                            cell.classList.add('idrs-token');
+                            cell.setAttribute('data-scope', cmd);
+                            cell.setAttribute('data-tip', run.tip);
+                            if (idx === 0) {
+                                cell.tabIndex = 0;
+                                cell.classList.add('idrs-token-start');
+                            }
+                            if (idx === chars.length - 1) {
+                                cell.classList.add('idrs-token-end');
+                            }
+                        } else {
+                            cell.setAttribute('aria-hidden', 'true');
+                        }
+                        cellsByCol.set(colIdx, cell);
+                    });
+                    cursor = startCol + chars.length;
+                });
+
+                for (let c = 0; c < maxCols; c++) {
+                    if (cellsByCol.has(c)) {
+                        rowEl.appendChild(cellsByCol.get(c));
+                    } else {
+                        const blank = document.createElement('span');
+                        blank.className = 'matrix-cell cat-hdr';
+                        blank.dataset.col = String(c);
+                        blank.dataset.colMod8 = String(c % 8);
+                        blank.setAttribute('aria-hidden', 'true');
+                        blank.textContent = '\u00A0';
+                        rowEl.appendChild(blank);
+                    }
+                }
+                frag.appendChild(rowEl);
+            });
+
+            el.replaceChildren(frag);
+        }
+
+        Object.keys(MATRIX_DEFS).forEach(renderMatrix);
+
+        // Tooltip logic
+        const tooltip = document.getElementById('tooltip-popup');
+        const tooltipTitle = document.getElementById('tooltip-title');
+        const tooltipBadge = document.getElementById('tooltip-badge');
+        const tooltipBody = document.getElementById('tooltip-body');
+        let activeToken = null;
+
+        function hideTooltip() {
+            tooltip.classList.remove('opacity-100');
+            tooltip.classList.add('opacity-0');
+            activeToken = null;
+        }
+
+        function positionTooltip(el, clientX, clientY) {
+            const rect = el.getBoundingClientRect();
+            const ttRect = tooltip.getBoundingClientRect();
+            const pad = 12;
+
+            let left = (typeof clientX === 'number' ? clientX : rect.left + rect.width / 2) - ttRect.width / 2;
+            let top = (typeof clientY === 'number' ? clientY : rect.top) - ttRect.height - 14;
+            if (top < pad) top = (typeof clientY === 'number' ? clientY + 20 : rect.bottom + 10);
+            if (left < pad) left = pad;
+            if (left + ttRect.width > window.innerWidth - pad) left = window.innerWidth - ttRect.width - pad;
+
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+        }
+
+        function showTooltip(el, clientX, clientY) {
+            const scope = el.getAttribute('data-scope');
+            const key = el.getAttribute('data-tip');
+            const info = SCOPED_TOOLTIPS[scope]?.[key];
+            if (!info) return;
+
+            tooltipTitle.textContent = info.title;
+            tooltipBadge.textContent = info.badge;
+            tooltipBody.textContent = info.body;
+            tooltip.classList.remove('opacity-0');
+            tooltip.classList.add('opacity-100');
+            positionTooltip(el, clientX, clientY);
+            activeToken = el;
+        }
+
+        document.querySelectorAll('.idrs-token, .idrs-token-pre').forEach(tok => {
+            tok.addEventListener('mouseenter', e => showTooltip(tok, e.clientX, e.clientY));
+            tok.addEventListener('mousemove', e => {
+                if (activeToken === tok) positionTooltip(tok, e.clientX, e.clientY);
+            });
+            tok.addEventListener('mouseleave', hideTooltip);
+            tok.addEventListener('focus', () => showTooltip(tok));
+            tok.addEventListener('blur', hideTooltip);
+            tok.addEventListener('click', e => {
+                e.stopPropagation();
+                if (activeToken === tok) hideTooltip();
+                else showTooltip(tok, e.clientX, e.clientY);
+            });
+        });
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.idrs-token, .idrs-token-pre')) hideTooltip();
+        });
+
+        // Grid guides toggle per command
+        document.querySelectorAll('[data-guides-cmd]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-guides-cmd');
+                const matrixEl = document.getElementById(`matrix-${cmd}`);
+                if (!matrixEl) return;
+                const enabled = matrixEl.classList.toggle('show-guides');
+                btn.setAttribute('aria-pressed', String(enabled));
+                btn.classList.toggle('border-sky-400/70', enabled);
+                btn.classList.toggle('text-sky-300', enabled);
+            });
+        });
+
+        // Copy sample per command
+        const PRE_SAMPLES = {
+            DDBCK: [
+                'DDBCK SSN-00-0000 30202412',
+                '   DLN:DLN-00000000000000   ORIG RTN:20250224   CL-RCVDDT:          FS:4  FS/AMEND:',
+                '      SSN/RETRN SSN/AMEND   N/C  BIRTH-DT DEATH-DT EIC EX/DP CTC CCC  EDCR ADPT',
+                'PRIM  000000001             SMPL  19900101 00000000                             CR',
+                'CH1   000000002             SMPL  20100210 00000000  Y   Y     Y',
+                'CLAIM RCVD DATES: YYYYMMDD (NEW A/R) Add   IF WORKING FORM 8862 INPUT RECEIVED DATE'
+            ].join('\n'),
+            DDBKD: [
+                'DDBKD SN-00-CHLD',
+                '   DMI DATA      DATE OF BIRTH:  2010/01/01        UPDATE DATE:  2010/01/15',
+                '   FCR DATA      TXYR /CASE TYPE: 2025 N            2024 N            2023 N',
+                '   KIDLINK       CHILD NAME:      SMPL FIRST LAST (CHD)',
+                '   DUPTIN        TY 2025 USES     TY 2024 USES     TY 2023 USES'
+            ].join('\n')
+        };
+
+        function flashCmdStatus(cmd, msg) {
+            const badge = document.querySelector(`[data-status-for="${cmd}"]`);
+            if (!badge) return;
+            badge.textContent = msg;
+            badge.classList.remove('hidden');
+            clearTimeout(badge._t);
+            badge._t = setTimeout(() => badge.classList.add('hidden'), 1800);
+        }
+
+        document.querySelectorAll('[data-copy-cmd]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-copy-cmd');
+                const text = PRE_SAMPLES[cmd] || (MATRIX_DEFS[cmd]?.sampleLines || []).join('\n');
+                try {
+                    const helper = document.createElement('textarea');
+                    helper.value = text;
+                    helper.setAttribute('readonly', '');
+                    helper.style.position = 'fixed';
+                    helper.style.opacity = '0';
+                    document.body.appendChild(helper);
+                    helper.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(helper);
+                    flashCmdStatus(cmd, 'Copied!');
+                } catch {
+                    flashCmdStatus(cmd, 'Copy failed');
+                }
+            });
+        });
+
+        // Per-command localStorage study notes
+        document.querySelectorAll('[data-toggle-notes]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-toggle-notes');
+                const body = document.querySelector(`[data-notes-body="${cmd}"]`);
+                if (body) body.classList.toggle('hidden');
+            });
+        });
+
+        let allNotesOpen = false;
+        document.getElementById('btn-expand-all-notes')?.addEventListener('click', () => {
+            allNotesOpen = !allNotesOpen;
+            document.querySelectorAll('[data-notes-body]').forEach(body => {
+                body.classList.toggle('hidden', !allNotesOpen);
+            });
+        });
+
+        document.querySelectorAll('[data-notes-key]').forEach(ta => {
+            const key = ta.getAttribute('data-notes-key');
+            try {
+                const saved = localStorage.getItem(key);
+                if (saved !== null) ta.value = saved;
+            } catch {}
+            ta.addEventListener('input', () => {
+                try { localStorage.setItem(key, ta.value); } catch {}
+            });
+        });
+
+        document.querySelectorAll('[data-save-notes]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-save-notes');
+                const ta = document.querySelector(`[data-notes-body="${cmd}"] textarea`);
+                const status = document.querySelector(`[data-notes-status="${cmd}"]`);
+                if (!ta) return;
+                try {
+                    localStorage.setItem(ta.getAttribute('data-notes-key'), ta.value);
+                    if (status) {
+                        status.textContent = 'Saved!';
+                        status.classList.remove('opacity-0');
+                        clearTimeout(status._t);
+                        status._t = setTimeout(() => status.classList.add('opacity-0'), 1600);
+                    }
+                } catch {}
+            });
+        });
+
+        document.querySelectorAll('[data-clear-notes]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cmd = btn.getAttribute('data-clear-notes');
+                const ta = document.querySelector(`[data-notes-body="${cmd}"] textarea`);
+                const status = document.querySelector(`[data-notes-status="${cmd}"]`);
+                if (!ta) return;
+                ta.value = '';
+                try { localStorage.removeItem(ta.getAttribute('data-notes-key')); } catch {}
+                if (status) {
+                    status.textContent = 'Cleared';
+                    status.classList.remove('opacity-0');
+                    clearTimeout(status._t);
+                    status._t = setTimeout(() => status.classList.add('opacity-0'), 1600);
+                }
+            });
+        });
+
+        // Quick search / filter across commands
+        const searchInput = document.getElementById('cmd-search');
+        const emptyState = document.getElementById('empty-filter-state');
+        const desktopStatus = document.getElementById('desktop-filter-status');
+        const mobileCount = document.getElementById('filter-count');
+
+        function applyFilter(query) {
+            const q = query.trim().toLowerCase();
+            const sections = document.querySelectorAll('.cmd-section');
+            const summaryRows = document.querySelectorAll('.quick-row');
+            const pills = document.querySelectorAll('.jump-pill');
+            let visible = 0;
+
+            sections.forEach(sec => {
+                const cmd = (sec.getAttribute('data-cmd') || '').toLowerCase();
+                const kw = (sec.getAttribute('data-keywords') || '').toLowerCase();
+                const match = !q || cmd.includes(q) || kw.includes(q);
+                sec.classList.toggle('hidden', !match);
+                if (match) visible++;
+            });
+
+            summaryRows.forEach(row => {
+                const cmd = (row.getAttribute('data-summary-cmd') || '').toLowerCase();
+                const text = row.textContent.toLowerCase();
+                row.classList.toggle('hidden', !q || cmd.includes(q) || text.includes(q));
+            });
+
+            pills.forEach(pill => {
+                const cmd = (pill.getAttribute('data-cmd') || '').toLowerCase();
+                const sec = document.querySelector(`.cmd-section[data-cmd="${pill.getAttribute('data-cmd')}"]`);
+                const isHidden = sec ? sec.classList.contains('hidden') : false;
+                pill.classList.toggle('opacity-40', isHidden);
+            });
+
+            emptyState?.classList.toggle('hidden', visible > 0);
+            const label = `Showing ${visible} of ${sections.length} commands`;
+            if (desktopStatus) desktopStatus.textContent = label;
+            if (mobileCount) {
+                mobileCount.textContent = label;
+                mobileCount.classList.toggle('hidden', !q);
+            }
+        }
+
+        searchInput?.addEventListener('input', e => applyFilter(e.target.value));
+        document.getElementById('btn-reset-filter')?.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            applyFilter('');
+        });
+
+        // Active section highlight on scroll
+        const sections = Array.from(document.querySelectorAll('.cmd-section'));
+        const pills = Array.from(document.querySelectorAll('.jump-pill'));
+
+        function updateActivePill() {
+            const scrollPos = window.scrollY + 150;
+            let currentCmd = sections[0]?.getAttribute('data-cmd');
+            for (const sec of sections) {
+                if (sec.hidden || sec.classList.contains('hidden')) continue;
+                if (sec.offsetTop <= scrollPos) currentCmd = sec.getAttribute('data-cmd');
+            }
+            pills.forEach(pill => {
+                const active = pill.getAttribute('data-cmd') === currentCmd;
+                pill.classList.toggle('active', active);
+                if (active) {
+                    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActivePill, { passive: true });
+        updateActivePill();
+    </script>
+</body>
+</html>

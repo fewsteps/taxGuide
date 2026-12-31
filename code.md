@@ -81,6 +81,8 @@ Here is the converted, formatted Markdown version of your PDF (`page_2_5.pdf`):
 | **896** | Going to a different module like MFT number (e.g., retirement penalties, shared responsibility payment); `796` is the credit side |
 | **898** | Debt outside the IRS (e.g., child support, student loans) |
 | **922** | Underreporter activity (AUR) — refer to `21.3.1.5.53` to see what to do |
+| **976** | Duplicate return |
+| **977** | Subsequent/Amended Return — another way of saying `971 10` (the same `971 10` that posted same DLN) |
 
 ---
 
