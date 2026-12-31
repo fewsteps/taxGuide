@@ -28,10 +28,13 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Build site
+        id: build
+        uses: actions/jekyll-build-pages@v1
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ steps.build.outputs.destination }}
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
