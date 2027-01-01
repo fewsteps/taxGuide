@@ -100,23 +100,24 @@ Here is the converted, formatted Markdown version of your PDF (`page_2_5.pdf`):
 
 | Action Code | Description |
 | --- | --- |
-| **001** | TC 150 processed to different tax period or TIN |
-| **002** | TC 976/977 processed to different tax period or TIN |
-| **004** | TC 150 not located, but Form 1040X or Amended Return secured and reprocessed as the original return |
-| **010** | Amended Return/claim forwarded to Accounts Management (to us, our case) |
-| **012** | Amended Return/claim forwarded to Collection |
-| **013** | Amended Return/claim forwarded to Examination |
-| **015** | Amended Return/claim forwarded to Underreporter (AUR) |
-| **017** | Identifies that the return has posted to another tax period or TIN. Input on the re-processible year |
-| **071** | Injured spouse case has been received |
+| **001** | TC **150** processed to **different** tax period or TIN |
+| **002** | TC **976/977** processed to **different** tax period or TIN |
+| **004** | TC **150 not located**, but Form 1040X or Amended Return secured and reprocessed as the original return |
+|TC 972 AC 004 |is used to reverse a TC 971 AC 004(happens: Amended return arrived before the original/Original return was never filed or lost/Unpostable or rejected original)|
+| **010** | Amended Return/claim **forwarded** to **Accounts Management** (to us, our case) |
+| **012** | Amended Return/claim forwarded to **Collection** |
+| **013** | Amended Return/claim forwarded to **Examination** |
+| **015** | Amended Return/claim forwarded to **Underreporter (AUR)** |
+| **017** | Identifies that the **return has posted to another tax period or TIN**. Input on the re-processible year |
+| **071** | **Injured spouse** case has been **received** |
 | **112** | Input the amount of the credit claimed in the `"Freeze-release-AMT"` field when disallowing a retroactive claim for tax year 2017 and prior |
-| **120** | Amended Return/claim in Submission Processing |
-| **270** | Amended Return sent back to originator |
-| **501** | Identity theft case initiated by taxpayer closed |
-| **506** | Identity theft case discovered by IRS closed |
+| **120** | Amended Return/claim in **Submission Processing** |
+| **270** | Amended Return **sent back to originator** |
+| **501** | **Identity theft** case initiated by **taxpayer** closed |
+| **506** | Identity theft case discovered by **IRS** closed |
 | **522** | Initial claim or suspicion of identity theft |
-| **524** | Taxpayer deceased, account locked |
-| **525** | ITIN/SSN mismatch due to employment-related identity theft. Only the wage and income transcript will be stopped from generating |
+| **524** | Taxpayer **deceased, account locked** |
+| **525** | ITIN/SSN **mismatch** due to employment-related identity theft. Only the wage and income transcript will be stopped from generating |
 | **696** | Ignore it |
 | **804** | Letter went out |
 | **976** | Duplicate return |
