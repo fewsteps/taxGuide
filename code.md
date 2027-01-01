@@ -134,6 +134,16 @@ Here is the converted, formatted Markdown version of your PDF (`page_2_5.pdf`):
 
 ## Command Codes
 
+#### INOLES > ENMOD > IMFOLE
+* **INOLES**: verify caller, mirrors Social Security Administration and Master File data
+* **ENMOD**: take action on an active account: Address update/XMEND
+* **IMFOLE**: Master history/account is not in IDRS/TIF
+
+#### TXMOD > IMFOLI > IMFOLT
+* **TXMOD**: 1st stop, IDRS (TIF), use when, SUMRY shows TIF = YES (open balance due, pending adjustment, open audit, or refund freeze).
+* **IMFOLI**: (index/bird's-eye view all yeasr's 1040) |
+* **IMFOLT**:(lifetime transaction history, even for old closed years)
+
 * **`CC SFDISP`:** Check command codes that are assigned to your profile.
 * **`ENMOD`:** Displays the most current entity information for a TP, including pending charges, notices, and letters sent.
 * **`INOLES`:** Master file entity info / valid name checks with Social Security / cross-reference spouse info.
